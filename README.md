@@ -95,6 +95,12 @@ bubbles that do not touch the axis. Self-contact is not detected.
 - **Events.** `events.Monitor(params)` is a callback for `advance`: it records smooth margins every step and logs
   cracks, blowouts, drop-offs and collapses, and the run carries on. Do not trust shapes after a likely crack.
   `Rupture` still stops a run whose wall is too thin to simulate.
+- **Virtual polariscope.** `render/polariscope.py` shows stress as polarized light would: crossed polarizers,
+  circular polarizers, or a full-wave tint plate. `studies/polariscope.py OUT.png SNAPSHOT.npz ...` views saved
+  pieces; `studies/cooling.py` makes two to try. For judging by eye, not for counting fringes. Rays are straight,
+  as in an index-matched tank. Stress-optic constant 2.62e-12 /Pa, converted from Pilkington's float-glass
+  bulletin ATS-129 and the same at all wavelengths. Which way tension shifts the tint colors is ASSUMED.
+  It inherits the gaps in the stress model: no cane or color mismatch, no pipe joint, no cold twisting.
 - **Rupture.** `advance` raises `Rupture` when a wall or neck radius is below `min_thickness`
   (default 0.1 mm, a placeholder to calibrate).
 - **Annealing-point viscosity.** 10^12.0 Pa.s, not the handoff's 10^12.4. No VFT curve fits all three
@@ -111,8 +117,9 @@ bubbles that do not touch the axis. Self-contact is not detected.
 ### Differences between glasses
 
 For now every piece is treated as one glass, and colors are assumed fully compatible: they change only how the
-result looks. This should eventually be modeled systematically. As far as we know other glass simulations ignore
-it, and some of the most interesting effects in real work come from it.
+result looks. This should eventually be modeled systematically. Industrial glass modeling tracks these differences
+closely, so there is literature to draw on; art-focused simulators, as far as we know, neglect them, and some of the
+most interesting effects in studio work come from them.
 
 | Property that differs | Effect to capture |
 | --- | --- |

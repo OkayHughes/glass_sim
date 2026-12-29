@@ -1,6 +1,8 @@
 """Task 8: the blown vessel left on the bench, or annealed. Does it crack, and what stress stays?
 
-    uv run python studies/cooling.py OUT_DIR        # figure in OUT_DIR/cooling.png and .pdf
+    uv run python studies/cooling.py OUT_DIR
+
+Writes cooling.png and .pdf, and snapshots Bench.npz and Annealed.npz for studies/polariscope.py.
 """
 import os
 import sys
@@ -40,7 +42,7 @@ def run(name, h=0.003, dT=15.0):
         c = Controls(dt=np.array(0.1), bcs=boundary_condition(PIPE, vr=0, vz=0, spin=0)[None], env=env,
                      gauge=np.array([0.0, 0, 0, 0]))       # the pipe is open while it cools
         s = step.advance(s, c, P, float(s.t) + 60 * minutes, callback=log, remesh=RemeshOptions(h_max=h))
-    return dict(name=name, h=h, dT=dT, hist=np.array(hist), wall=time.time() - w, x=s.x, tri=s.tri,
+    return dict(name=name, h=h, dT=dT, hist=np.array(hist), wall=time.time() - w, state=s, x=s.x, tri=s.tri,
                 corner=tier_b.principal(tier_b.corner_stress(s)).max(-1),
                 events=[(e.t - t0, e.kind, tuple(e.where), e.value) for e in log.events])
 
@@ -91,3 +93,6 @@ if __name__ == "__main__":
     for r in out:
         print(describe(r))
     figure(out[0], out[1], f"{sys.argv[1]}/cooling")
+    from glass_fem.state import save_snapshot
+    for r in out[:2]:
+        save_snapshot(f"{sys.argv[1]}/{r['name']}.npz", r["state"])
