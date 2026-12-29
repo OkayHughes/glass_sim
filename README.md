@@ -1,0 +1,94 @@
+# glass_fem
+
+Quasi-static viscous glassblowing simulator. The design is in `Glassblowing simulator handoff.md`.
+
+```
+uv sync
+uv run pytest -n 6
+```
+
+## Status
+
+| Stage 1 task | State |
+| --- | --- |
+| 1. Scaffold, materials, state, snapshots | Done |
+| 2. Solid r-z Stokes step, surface tension, cavities, swirl | Done: V1, V2, V3, V4 and V9 pass |
+| 3. r-z remeshing and transfers | Done for one glass and one chart in a single boundary loop |
+| 8. Failure monitors | Tier A (`failure/tier_a.py`) and rupture by minimum thickness; Tier B and the rest not started |
+| 4. Heat: conduction, two-band radiation, environments, cavity gas | Done: V6 passes |
+| 5. Tools: marver, jacks, block, paddle | Done: jacking with remeshing, no penetration |
+| 6. Shell of revolution and comparison with the solid | Done: V5 passes; report in `notebook/shell_vs_solid.tex` |
+| 7, 9 | Not started |
+
+Remeshing is on when `advance` gets `remesh=RemeshOptions(h_max=...)`. Without it, long runs end when
+elements degenerate. It raises `NotImplementedError` for several glasses or charts, and for closed
+bubbles that do not touch the axis. Self-contact is not detected.
+
+## Decisions
+
+- **Volume.** The step constrains end-of-step volume, `det F = 1` tested against each linear pressure
+  function, not the divergence of the velocity. Quadrature is exact, so total volume holds to solver tolerance.
+- **Mesher.** Shewchuk's Triangle, through the `triangle` package. The library restricts commercial use.
+- **Remeshing.** Full rebuild when quality or resolution degrades, not local edits. The boundary is
+  resampled through cubic splines and offset along its normal to restore glass and cavity volumes.
+- **Transfers.** Reference map and twist: fourth order (local RBF with cubic polynomials). Temperature:
+  quadratic, limited to the old element's range, not exactly heat-conserving. Freeze record: nearest node.
+- **Semi-transparent band.** P1 approximation, one extra field on the same mesh. It covers thin walls and
+  thick gathers without a switch. Within 8 C of discrete-ordinates transport over about 260 C of cooling (V6).
+  Refraction and internal reflection are ignored, which overstates losses from thin walls.
+- **Thermal numbers are all PROVISIONAL:** conductivity, heat capacity, absorption (30 per m for clear),
+  band edge (2.8 um), emissivity, and every environment preset. For absorption, start from Rubin (1985),
+  tabulated by the Pilon group at UCLA.
+- **Cavities.** Walls see each other through their mean radiosity and exchange no net radiation with the gas.
+  Gas temperature is solved with the glass; breath enters at `Environment.breath_T`.
+- **Pipe contact.** Gripped (`BONDED`) edges are insulated.
+- **Tools are rings.** `fraction` is the share of the circumference really touched. It scales friction and
+  heat exchange; the normal force acts on the full ring. A marver or paddle here only sets the profile and
+  draws heat. Their other job, restoring axial symmetry, cannot be represented before 3D.
+- **Contact.** Log barrier starting 0.2 mm from the tool (`reach`), so firm contact sits up to that far off
+  the tool surface. A step that ends with a contact point inside a tool is rejected.
+- **Friction and conductance** switch on with contact pressure (half strength at 100 Pa). Tools held still
+  drag against `Controls.omega` and twist the glass; a rolling marver (`roll=1`) does not.
+- **Tool numbers** (slip, conductance, temperature, fraction) are PROVISIONAL. Only poses are controlled,
+  not forces. Tools act on the outer surface, not inside cavities.
+- **Shell.** `shell.make_shell` builds a `ShellState`; `advance` accepts it with the same controls. The
+  meridian is a cubic Hermite curve on a material surface inside the wall, and each quadrature point keeps its
+  inner and outer glass volume forever, so total volume is exact.
+- **Shell dissipation.** `LAYERED` (default) sums over material layers, each keeping its volume, and is exact
+  for uniformly inflating spheres. `BASIC` is the moment form of Batty et al. (2012) and Ribe (2002). It
+  misjudges a chilled skin on a curved wall: by up to 27% at wall/radius 0.2 with a 300 C colder outer skin.
+  Layers fall back to moments where curvature times half thickness nears the point where they would fold.
+- **Shell sources.** Batty et al. and its supplement were read in full. Ribe (2002) is paywalled; its equations
+  were taken from section 8.1 of Ribe's *Theoretical Mantle Dynamics* (HAL hal-02401681), which follows it.
+- **Shell heat.** Columns of 9 levels, clustered at both faces, solved together with conduction along the wall
+  and the solid model's radiation. This is one coupled sparse solve, not separate tridiagonal solves.
+- **Shell or solid.** Shell error becomes visible (1% of radius in outline, 5% in thickness) at wall/radius 0.11
+  under jacks and 0.20 under a paddle, and at 0.33 or more away from tools. Rerun with
+  `uv run python studies/shell_vs_solid.py run DIR/main.npz main`, likewise `steps`, `mesh` and `grip`, then
+  `report DIR`.
+- **Shell limits.** The meridian is not remeshed; one glass and one cavity; no tension on a cut rim. The
+  effect of thickness gradients on face area and through-wall shear is neglected.
+- **Rupture.** `advance` raises `Rupture` when a wall or neck radius is below `min_thickness`
+  (default 0.1 mm, a placeholder to calibrate).
+- **Annealing-point viscosity.** 10^12.0 Pa.s, not the handoff's 10^12.4. No VFT curve fits all three
+  fixpoints within +-6 C at 12.4. This is the commonly cited value, not checked against ASTM C336.
+- **Working point.** 960 C at 10^3 Pa.s is a PROVISIONAL estimate. It sets every forming speed.
+- **Viscosity cap.** Harmonic, `1 / (1/eta + 1/cap)`, so it stays smooth for later gradients.
+- **V4 reference.** `20 gamma / (19 eta R)`, the large viscosity-ratio limit of the small-deformation drop
+  result usually credited to Rallison (1984). Quoted from memory; check it against the paper.
+- **V9 reference.** Slender theory without surface tension or a wall layer. Only the abstract of
+  Stokes, Tuck and Schwartz (2000) was consulted.
+
+## Conventions
+
+- SI units, temperatures in deg C, gas temperatures in K. Coordinates are `(r, z)`.
+- Boundary edges run with the glass on their left. Edge tags: `BONDED`, `FREE`, `CAVITY + k`.
+- Close a cavity with the axis or a plane of constant z. Neither needs edges.
+- `Controls.gauge[k]` is the pressure of an open cavity above ambient. NaN seals it as an ideal gas.
+- `Controls.env` is a thermal `Environment`; None holds temperatures fixed. Its two zones, split at
+  `z_edge`, represent partial insertion in the glory hole. `RemeshOptions.h_surface` resolves chilled skins.
+- `Controls.tools = toolset(jacks(...), ...)`: up to 4 rows. Position is `at` plus `velocity` within the window
+  `during`, in simulation time. Give marvers a `length` so they do not run into the gripped glass.
+- `step(state, controls, params)` is pure. If it fails it returns the input fields with
+  `diag.converged = False`. `advance` adapts dt and raises `StepFailure` with the last good state.
+- State arrays have their true size. Padding to size buckets happens at the JIT boundary in `step.py`.

@@ -1,0 +1,82 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{graphicx,booktabs,amsmath}
+\title{Shell of revolution against the solid model\\\large Stage 1, task 6: exit gate}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+
+\section*{Result}
+Shell error becomes visible at a wall-to-radius ratio of about \textbf{0.1}, set by tools and by the rigid
+pipe grip. Away from both, the layer-by-layer shell stays accurate to about 0.3.
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Operation & Layer by layer & Basic moments \\
+\midrule
+Blowing at uniform temperature & $>0.5$ & $>0.5$ \\
+Blowing with a chilled skin & $>0.5$ & 0.10 \\
+Sagging & 0.33 & 0.30 \\
+Jacks (3\,mm blade radius) & 0.11 & 0.11 \\
+Paddle on the base & 0.20 & 0.20 \\
+\midrule
+With a rigid pipe grip: blow, chilled blow, sag & 0.15, 0.09, 0.13 & 0.12, 0.07, 0.10 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+``Visible'' was set by the project owner: outline off by 1\% of the radius, or thickness off by 5\%, at the
+worst point. Thresholds are interpolated between the ratios that were run.
+
+\section*{Method}
+The piece is a closed-bottom tube, a hemisphere and a 30\,mm straight part, with a mid-surface radius of
+20\,mm. Its top is a symmetry plane, which both models represent identically. The outline error is the
+distance from each point of the shell's outer face to the solid's outer face, over the solid's largest radius.
+Thickness is compared along the shell's normals. Points within the larger of 2\,mm and one wall thickness of
+the top are left out.
+
+Surface tension is off in the jack and paddle cases. With it, the thinnest pieces shrink away
+before the tool reaches them. All material, thermal and tool numbers are provisional.
+
+\section*{Errors at each ratio}
+Each entry is outline error / thickness error in percent.
+
+\begin{center}\small
+\begin{tabular}{llccccccc}
+\toprule
+& & \multicolumn{6}{c}{Wall / radius} & \\
+Operation & Shell & 0.02 & 0.05 & 0.1 & 0.2 & 0.3 & 0.5 & Visible at \\
+\midrule
+\csname @@input\endcsname shell_vs_solid_table.tex 
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}\includegraphics[width=\linewidth]{figures/shell_vs_solid.pdf}\end{center}
+
+\section*{How far to trust it}
+\begin{itemize}
+\item \textbf{Time step.} Doubling the strain allowed per step (2\% to 4\%) changes outline errors by at most
+0.32 points and thickness errors by 0.16. Steps in the tool cases are limited by tool travel, so this
+barely tests them.
+\item \textbf{Mesh.} Halving both meshes moves no layer-by-layer threshold by more than 0.01.
+\item \textbf{Jacks at 0.02} read 1.04\%, just over the limit. That entry changes by 0.37 points on the finer
+mesh, so it is mesh error; the threshold ignores it.
+\item \textbf{Pipe grip.} The solid's whole end face is held, so its wall cannot thin there, while the
+shell's can. The real joint is neither, so these rows are a caution and not a measurement of glass.
+\item \textbf{Tools.} One blade radius and one paddle were run. The jack limit probably scales with wall
+thickness over blade radius as well as over the piece's radius; that was not tested.
+\end{itemize}
+
+\section*{Shell equations and sources}
+For uniform viscosity the basic form is
+$N = 2\eta h(\dot\varepsilon + \mathrm{I}\,\mathrm{tr}\,\dot\varepsilon)$ and
+$|M| = \tfrac{1}{6}\eta h^3(\dot\kappa + \mathrm{I}\,\mathrm{tr}\,\dot\kappa)$. These agree between
+Batty et al.\ (2012, eqs.\ 3--4) and Ribe's \emph{Theoretical Mantle Dynamics} (eqs.\ 8.38--8.39, with the
+coupling tensors set to zero), which follows Ribe (2002). The 2002 paper itself was not available.
+
+For a sphere the dissipation at height $z$ in the wall is proportional to $\eta(z)(1+z/R)^{-4}$ per unit
+mid-surface area, so the term linear in $z$ is $-4\mu_1/R$. The basic form gives $-2\mu_1/R$. The error is of
+the same order as the coupling itself, which is why a chilled skin defeats the basic form.
+\end{document}

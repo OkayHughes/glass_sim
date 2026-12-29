@@ -1,0 +1,21 @@
+[project]
+name = "glass_fem"
+version = "0.1.0"
+description = "Quasi-static viscous glassblowing simulator (stage 1: axisymmetric)"
+requires-python = ">=3.12,<3.13"
+dependencies = ["jax", "numpy", "scipy", "triangle", "matplotlib"]
+
+[dependency-groups]
+dev = ["pytest", "pytest-xdist"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["glass_fem"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+faulthandler_timeout = 60
