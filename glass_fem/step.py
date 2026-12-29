@@ -14,7 +14,7 @@ from . import linalg
 from . import tools as tl
 from . import shell
 from .energies import boundary, contact, solid
-from .failure import tier_a
+from .failure import tier_a, tier_b
 from .materials import viscosity
 from .energies.quadrature import N as SHAPE
 from .mesh.remesh import RemeshError, needs_remesh, size_field
@@ -292,7 +292,7 @@ def _swirl(prob, x, fixed, dtheta, omega):
 
 
 def step(state, controls, params):
-    """Advance one time step: flow, then heat, then the freeze-in record. Pure and deterministic.
+    """Advance one time step: flow, then heat, then the freeze-in record and stress. Pure and deterministic.
 
     If Newton does not converge the input state is returned with diag.converged False.
     """
@@ -324,7 +324,8 @@ def step(state, controls, params):
             return replace(state_in, diag=replace(state_in.diag, converged=np.array(False)))
         out = replace(out, T=T, gas_T=gas_T,
                       diag=replace(diag, max_dT=np.array(np.abs(T - state.T).max())))
-    return replace(out, T_freeze=tier_a.update_freeze_record(out, params))
+    return replace(out, T_freeze=tier_a.update_freeze_record(out, params),
+                   stress=tier_b.update_stress(out, state.T, controls, params, dt))
 
 
 def advance(state, controls, params, t_end, dt_min=1e-6, callback=None, remesh=None,

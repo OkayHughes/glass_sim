@@ -53,6 +53,7 @@ class State:
     chart: np.ndarray      # (n,) reference chart ID
     refX: np.ndarray       # (n, 3) reference coordinates (r, angle, z) in the chart
     T_freeze: np.ndarray   # (n,) freeze-in temperature record, NaN where not frozen
+    stress: np.ndarray     # (m, 7, 4) Pa: rr, zz, theta-theta, rz at quadrature points
     gas_n: np.ndarray      # (MAX_CAVITIES,) mol
     gas_T: np.ndarray      # (MAX_CAVITIES,) K
     reservoir: np.ndarray  # (MAX_CAVITIES,) m^3 of gas outside the mesh (pipe bore)
@@ -97,7 +98,7 @@ def make_state(mesh, T=960.0, glass=0, gas_T=293.15, reservoir=0.0):
         T=np.broadcast_to(np.asarray(T, dtype=float), (n,)).copy(),
         p=np.zeros(n), twist=np.zeros(n), chart=np.zeros(n, dtype=np.int64),
         refX=np.column_stack([x[:, 0], np.zeros(n), x[:, 1]]), T_freeze=np.full(n, np.nan),
-        gas_n=zeros.copy(), gas_T=np.full(MAX_CAVITIES, float(gas_T)),
+        stress=np.zeros((m, 7, 4)), gas_n=zeros.copy(), gas_T=np.full(MAX_CAVITIES, float(gas_T)),
         reservoir=np.broadcast_to(np.asarray(reservoir, dtype=float), (MAX_CAVITIES,)).copy(),
         diag=diag)
 
@@ -129,5 +130,6 @@ def save_snapshot(path, state):
 def load_snapshot(path):
     with np.load(path) as f:
         data = dict(f)
+    data.setdefault("stress", np.zeros((len(data["tri"]), 7, 4)))   # files from before Tier B
     diag = {k[5:]: data.pop(k) for k in list(data) if k.startswith("diag.")}
     return State(diag=Diagnostics(**diag), **data)

@@ -13,6 +13,7 @@ from scipy.spatial import cKDTree
 from .. import tools as tl
 from ..energies import contact
 from ..energies import quadrature as Q
+from ..failure import tier_b
 from ..state import AXIS, BONDED, CAVITY, FREE, SYMMETRY, bucket, pad, replace
 from .generate import _finish
 
@@ -156,6 +157,38 @@ class SizeField(NamedTuple):
             d = np.linalg.norm(q[i:i + 2000, None] - self.points[None], axis=2)
             out[i:i + 2000] = np.minimum(self.h_max, (self.h + self.grading * d).min(axis=1))
         return out
+
+
+class WallSamples(NamedTuple):
+    points: np.ndarray     # (k, 2) on free and cavity surfaces
+    glass: np.ndarray      # thickness of glass behind each point, or distance to the axis
+    hit_r: np.ndarray      # radius where that ray ends: 0 on the axis
+    air: np.ndarray        # clear distance in front of it, inf if nothing faces it
+
+
+def wall_samples(state, opt):
+    """Glass thickness and air gaps around the surface, along its normals."""
+    runs = _runs(state, opt)
+    segs, solid = [], []
+    for r in runs:
+        s = np.linspace(0, r.length, max(8, 2 * (len(r.f.x) - 1)) + 1)
+        if r.edge_tag != BONDED:
+            segs.append((r, s))
+        elif r.node_tag & AXIS:
+            solid.append(r.f(s))
+    walls = [r.f(s) for r, s in segs]
+    A, B = (np.concatenate([w[a:b] for w in walls + solid]) for a, b in ((0, -1), (1, None)))
+    Aw, Bw = (np.concatenate([w[a:b] for w in walls]) for a, b in ((0, -1), (1, None)))
+    mid = [0.5 * (s[:-1] + s[1:]) for _, s in segs]
+    P = np.concatenate([r.f(s) for (r, _), s in zip(segs, mid)])
+    N = np.concatenate([r.normal(s) for (r, _), s in zip(segs, mid)])
+    glass = _ray_distance(P, -N, A, B)
+    hit = np.where(np.isfinite(glass), P[:, 0] - np.where(np.isfinite(glass), glass, 0) * N[:, 0], np.inf)
+    hit = np.where(np.abs(hit) < 1e-6 * np.ptp(state.x[:, 0]), 0.0, hit)
+    air = _ray_distance(P, N, Bw, Aw)           # reversed segments: rays entering glass
+    with np.errstate(divide="ignore", invalid="ignore"):
+        across = np.where(N[:, 0] < -0.3, -2 * P[:, 0] / N[:, 0], np.inf)    # through the axis
+    return WallSamples(P, glass, hit, np.minimum(air, across))
 
 
 def _tool_size(points, opt, tools):
@@ -415,9 +448,11 @@ def remesh(state, opt, size=None):
     p[corner] = np.einsum("na,na->n", bary, state.p[old[:, :3]])[corner]
     smooth = smooth_transfer(state.x, np.column_stack([state.refX, state.twist]), x)
     smooth[(ntag & AXIS) > 0, 0] = 0.0
+    at, where = locate(state.x, state.tri, np.einsum("qa,eai->eqi", Q.N, x[tri]).reshape(-1, 2))
+    stress = tier_b.transfer(state, at, where).reshape(len(tri), -1, 4)
     nearest = old[np.arange(len(x)), N.argmax(axis=1)]
     n = len(x)
     return replace(new, glass=np.full(len(tri), state.glass[0]), T=T, p=p, twist=smooth[:, 3],
                    chart=np.full(n, state.chart[0]), refX=smooth[:, :3],
-                   T_freeze=state.T_freeze[nearest],
+                   T_freeze=state.T_freeze[nearest], stress=stress,
                    diag=replace(state.diag, reaction=np.zeros((n, 2)), torque=np.zeros(n)))

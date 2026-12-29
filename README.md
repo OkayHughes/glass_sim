@@ -14,7 +14,7 @@ uv run pytest -n 6
 | 1. Scaffold, materials, state, snapshots | Done |
 | 2. Solid r-z Stokes step, surface tension, cavities, swirl | Done: V1, V2, V3, V4 and V9 pass |
 | 3. r-z remeshing and transfers | Done for one glass and one chart in a single boundary loop |
-| 8. Failure monitors | Tier A (`failure/tier_a.py`) and rupture by minimum thickness; Tier B and the rest not started |
+| 8. Failure monitors | Done: Tier A, Tier B stress, Weibull risk and event detectors; V7 passes |
 | 4. Heat: conduction, two-band radiation, environments, cavity gas | Done: V6 passes |
 | 5. Tools: marver, jacks, block, paddle | Done: jacking with remeshing, no penetration |
 | 6. Shell of revolution and comparison with the solid | Done: V5 passes; report in `notebook/shell_vs_solid.tex` |
@@ -82,6 +82,19 @@ bubbles that do not touch the axis. Self-contact is not detected.
 - **Render limits.** Solid model only, one chart. Color absorption values are invented, not measured glasses.
 - **Shell limits.** The meridian is not remeshed; one glass and one cavity; no tension on a cut rim. The
   effect of thickness gradients on face area and through-wall shear is neglected.
+- **Stress (Tier B).** Accumulated step by step on the solid mesh, one elastic solve per step while any glass is
+  stiff. The handoff's freeze-in temperature record cannot give permanent stress: in one glass it is the same
+  everywhere, so an evenly cold piece would always read zero. Stress relaxes at the rate `eta(T) / G` instead of
+  switching at a threshold, which covers the core of the handoff's Tier C.
+- **Stress limits.** One relaxation time, which relaxes faster than real glass near the annealing point, so do not
+  design kiln schedules with it. Liquid glass has the solid's expansion coefficient. No shear from twisting. The
+  pipe holds the glass axially but does not resist its shrinking, so stress at the pipe joint is missing.
+  Solid model only.
+- **Crack risk.** Weibull over free and cavity surfaces, summed over principal stresses: 50 MPa, m = 7,
+  10 cm^2, all PROVISIONAL. Risk 0.5 logs a crack.
+- **Events.** `events.Monitor(params)` is a callback for `advance`: it records smooth margins every step and logs
+  cracks, blowouts, drop-offs and collapses, and the run carries on. Do not trust shapes after a likely crack.
+  `Rupture` still stops a run whose wall is too thin to simulate.
 - **Rupture.** `advance` raises `Rupture` when a wall or neck radius is below `min_thickness`
   (default 0.1 mm, a placeholder to calibrate).
 - **Annealing-point viscosity.** 10^12.0 Pa.s, not the handoff's 10^12.4. No VFT curve fits all three
@@ -92,6 +105,32 @@ bubbles that do not touch the axis. Self-contact is not detected.
   result usually credited to Rallison (1984). Quoted from memory; check it against the paper.
 - **V9 reference.** Slender theory without surface tension or a wall layer. Only the abstract of
   Stokes, Tuck and Schwartz (2000) was consulted.
+
+## Open items
+
+### Differences between glasses
+
+For now every piece is treated as one glass, and colors are assumed fully compatible: they change only how the
+result looks. This should eventually be modeled systematically. As far as we know other glass simulations ignore
+it, and some of the most interesting effects in real work come from it.
+
+| Property that differs | Effect to capture |
+| --- | --- |
+| Viscosity at a given temperature | Stiff colors stand proud or resist blowing; soft ones thin, spread and bleed |
+| Expansion, and the temperature where it sets | Permanent stress around canes and overlays; checks and delayed cracks; bends in bi-material canes |
+| Absorption and emission | Dark colors heat and cool faster, so they move differently in the glory hole |
+| Surface tension | Spreading or beading of one glass on another, as in reactive and lace patterns |
+| Density | Slow sinking or floating in long, hot holds |
+
+Where the code stands: `Glasses` already holds these properties per glass ID, and the solid flow, heat and stress
+kernels read them per element. What assumes a single glass:
+
+- `mesh/remesh.py`: no internal interfaces are kept, and stress and temperature would smear across one.
+- `refmap.py` and `render/`: one chart; canes are drawn afterward and do not act on the flow.
+- `shell.py` and `thermal/shell.py`: one glass per shell, with no glass layers through the wall.
+- No interfacial tension between glasses, and no canes too thin for the mesh. Those need an averaged
+  (homogenized) law, with viscosity and thermal strain that depend on the cane direction. Twisted canes also
+  break the r-z symmetry of the stress, so their full effect needs 3D.
 
 ## Conventions
 
