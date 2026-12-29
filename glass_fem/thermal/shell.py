@@ -12,6 +12,7 @@ import scipy.sparse as sp
 
 from .. import linalg
 from ..energies import shell as K
+from ..tools import FIELDS
 from .environment import sample
 from .radiation import ZERO_C, emission
 from .solid import CP_GAS, TOL
@@ -27,7 +28,7 @@ def heat_content(state, params):
     """Integral of rho c_p T, relative to 0 C."""
     from ..step import _batched
     g = params.glasses
-    vol = _batched(K.columns, state.elements, np.zeros((1, 17)), np.zeros((1, 2)))[0]
+    vol = _batched(K.columns, state.elements, np.zeros((1, len(FIELDS))), np.zeros((1, 2)))[0]
     c = (g.rho * g.cp)[state.glass][:, None, None]
     return float(np.sum(c * vol * np.stack([state.T[:-1], state.T[1:]], 1)))
 

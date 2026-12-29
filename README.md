@@ -19,7 +19,7 @@ uv run pytest -n 6
 | 5. Tools: marver, jacks, block, paddle | Done: jacking with remeshing, no penetration |
 | 6. Shell of revolution and comparison with the solid | Done: V5 passes; report in `notebook/shell_vs_solid.tex` |
 | 7. Reference map, color and Blender render | Done: V2 and V8 pass; frame in `notebook/figures/cane_vessel.png` |
-| 9 | Not started |
+| 9. Scripted demo | Done: `pieces/vase.toml` runs from gather to flat-based vase and meets its five goal curves |
 
 Remeshing is on when `advance` gets `remesh=RemeshOptions(h_max=...)`. Without it, long runs end when
 elements degenerate. It raises `NotImplementedError` for several glasses or charts, and for closed
@@ -111,6 +111,31 @@ bubbles that do not touch the axis. Self-contact is not detected.
   result usually credited to Rallison (1984). Quoted from memory; check it against the paper.
 - **V9 reference.** Slender theory without surface tension or a wall layer. Only the abstract of
   Stokes, Tuck and Schwartz (2000) was consulted.
+
+## Making a piece
+
+    uv run python studies/make_piece.py pieces/vase.toml OUT_DIR
+
+This writes a figure and one snapshot per stage. The control layer (`glass_fem/control/`) has three parts, so that
+each can be replaced alone:
+
+| Layer | Says | Where |
+| --- | --- | --- |
+| Problem | Per stage, a goal curve with tolerances, and a strategy: which primitives, in sequence or in parallel, for how long. Discrete, not differentiable | TOML files in `pieces/` |
+| Primitive | What to do and its regime of validity: "jack to 24 mm, 85% of the way up, glass between these viscosities" | `control/primitives.py` |
+| Controller | How: a pure function of the state, returning tool acceleration, breath and place for one interval | `control/primitives.py`, one or more per primitive |
+
+- **Primitives now:** marver, jack, paddle, blow, reheat, wait. Each has an open-loop and a closed-loop controller,
+  except wait.
+- **Leaving a regime** is reported, not stopped, like the failure events.
+- **Goal error** is the largest distance from the goal curve to the outer face. Wall thickness and temperature are
+  not part of goals yet.
+- **Blowing** seals the air in. Breath expands about fourfold as the glass heats it, and the guided controller
+  stops early to allow for it.
+- **Toward reachable sets.** The set of shapes a strategy can reach is its map from starting state to final shape
+  as parameters range over their bounds. Every parameter has bounds, and `simulate(..., start=state)` runs from
+  any state, so the set can be sampled. No estimate of it exists yet, nor any optimizer or gradient.
+- **Not written yet:** a grammar for composing primitives, or primitives such as tap-trim and paper-blow.
 
 ## Open items
 

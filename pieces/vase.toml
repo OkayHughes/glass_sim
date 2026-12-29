@@ -1,0 +1,67 @@
+# A small vase. Lengths in mm, times in s, temperatures in deg C.
+#
+# Each stage has a goal and a strategy. The goal is an outer profile, listed from the pipe to the
+# tip as [distance below the pipe, diameter], with a tolerance on distance from the curve. The
+# strategy is a list of primitives; each starts when the one before ends unless it has a `start`.
+name = "Vase"
+
+[gather]
+diameter = 30
+length = 46
+bubble = 10
+temperature = 980
+
+[[stage]]
+name = "marver"
+goal.curve = [[0, 30], [8, 34], [16, 28], [28, 27], [40, 26], [47, 18], [49, 0]]
+goal.tolerance = 2
+  [[stage.step]]
+  do = "marver"
+  seconds = 5
+  height = 0.42           # fraction of the way from the tip to the pipe
+  length = 30
+  to_diameter = 27
+  force = 10              # N
+
+[[stage]]
+name = "first blow"
+goal.curve = [[0, 30], [8, 41], [16, 43], [28, 38], [40, 32], [48, 22], [52, 0]]
+goal.tolerance = 2
+  [[stage.step]]
+  do = "blow"
+  seconds = 6
+  to_diameter = 43
+
+[[stage]]
+name = "neck"
+goal.curve = [[0, 30], [8, 24], [14, 38], [25, 43], [38, 38], [48, 28], [54, 0]]
+goal.tolerance = 2
+  [[stage.step]]
+  do = "jack"
+  seconds = 6
+  height = 0.85
+  to_diameter = 24
+
+[[stage]]
+name = "reheat"
+goal.curve = [[0, 30], [8, 25], [14, 38], [26, 44], [38, 39], [47, 27], [52, 0]]
+goal.tolerance = 2.5
+  [[stage.step]]
+  do = "reheat"
+  seconds = 20
+  controller = "guided"
+  insert = 0.75
+  to_temperature = 900
+
+[[stage]]
+name = "shape"
+goal.curve = [[0, 30], [8, 26], [16, 46], [33, 57], [45, 52], [54, 38], [57, 27], [57, 0]]
+goal.tolerance = 2
+  [[stage.step]]
+  do = "blow"
+  seconds = 6
+  to_diameter = 56
+  [[stage.step]]
+  do = "paddle"
+  seconds = 4
+  press = 3

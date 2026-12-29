@@ -11,7 +11,7 @@ import numpy as np
 
 MAX_TOOLS = 4
 FIELDS = ("kind", "r", "z", "vr", "vz", "t0", "t1", "angle", "half", "radius", "slip",
-          "conductance", "T", "fraction", "roll", "reach", "stiffness")
+          "conductance", "T", "fraction", "roll", "reach", "stiffness", "ar", "az")
 _I = {name: i for i, name in enumerate(FIELDS)}
 NONE, PLANE, CAPSULE, CUP = range(4)
 FAR = 1e3
@@ -19,14 +19,15 @@ FIRM = 100.0   # Pa, contact pressure at which friction and conductance reach ha
 
 
 def tool(kind, at, velocity=(0.0, 0.0), during=(0.0, np.inf), angle=0.0, half=0.0, radius=np.inf,
-         slip=1e5, conductance=1000.0, T=100.0, fraction=1.0, roll=0.0, reach=2e-4, stiffness=1e9):
-    """A tool at position `at`, moving at `velocity` within the time window `during`.
+         slip=1e5, conductance=1000.0, T=100.0, fraction=1.0, roll=0.0, reach=2e-4, stiffness=1e9,
+         accel=(0.0, 0.0)):
+    """A tool at position `at`, moving from `velocity` with constant `accel` in the window `during`.
 
     slip: tangential traction per slip velocity, Pa.s/m. roll: 1 if the tool surface follows the
     rotation (no drag), 0 if it is held still. reach: distance at which contact begins, m.
     """
     return np.array([kind, *at, *velocity, *during, angle, half, radius, slip, conductance, T,
-                     fraction, roll, reach, stiffness], dtype=float)
+                     fraction, roll, reach, stiffness, *accel], dtype=float)
 
 
 def marver(at, facing=(-1.0, 0.0), length=None, **kw):
@@ -79,7 +80,8 @@ def pose(rows, t):
     """Positions (k, 2) at time t."""
     rows = np.asarray(rows)
     run = np.clip(t, get(rows, "t0"), get(rows, "t1")) - get(rows, "t0")
-    return rows[:, [_I["r"], _I["z"]]] + run[:, None] * rows[:, [_I["vr"], _I["vz"]]]
+    return (rows[:, [_I["r"], _I["z"]]] + run[:, None] * rows[:, [_I["vr"], _I["vz"]]]
+            + 0.5 * run[:, None] ** 2 * rows[:, [_I["ar"], _I["az"]]])
 
 
 def signed_distance(row, center, x):

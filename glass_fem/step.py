@@ -380,7 +380,12 @@ def _tool_dt(state, controls):
         gap = _batched(contact.report, [state.x[edges]], rows, tl.pose(rows, t))[1].min(axis=0)
     out = np.inf
     for row, g in zip(rows, gap):
-        speed = np.hypot(tl.get(row, "vr"), tl.get(row, "vz"))
+        v, a = (np.array([tl.get(row, k + "r"), tl.get(row, k + "z")]) for k in "va")
+        run = np.clip(t, tl.get(row, "t0"), tl.get(row, "t1")) - tl.get(row, "t0")
+        left = tl.get(row, "t1") - tl.get(row, "t0") - run
+        speed = np.linalg.norm(v + run * a)
+        if a.any():     # the fastest it gets in this window
+            speed = max(speed, np.linalg.norm(v + (run + left) * a))
         if tl.get(row, "kind") == tl.NONE or speed == 0:
             continue
         eps = 1e-9 * max(1.0, abs(t))

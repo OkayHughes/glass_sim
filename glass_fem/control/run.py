@@ -1,0 +1,219 @@
+"""Run a problem: simulate every stage, and compare the result of each with its goal."""
+from functools import lru_cache
+from typing import Callable, NamedTuple
+
+import jax
+import numpy as np
+
+from .. import materials
+from .. import tools as tl
+from ..failure import events, tier_b
+from ..mesh.remesh import RemeshOptions, wall_samples
+from ..state import MAX_CAVITIES, PIPE, R_GAS, Controls, Params, boundary_condition, bucket, replace
+from ..step import advance
+from ..thermal import environment
+from . import shape
+from .primitives import P_ATM, PRIMITIVES, viscosity_window
+
+G = 9.81
+_RZ = [tl.FIELDS.index("r"), tl.FIELDS.index("z")]
+
+
+class Breach(NamedTuple):
+    """A primitive left its regime of validity."""
+    t: float
+    stage: str
+    primitive: str
+    limit: str
+    value: float
+    allowed: object
+
+
+class StageResult(NamedTuple):
+    stage: object
+    state: object           # at the end of the stage
+    error: float            # m, worst distance from the goal curve; NaN without a goal
+    score: float            # the same over the tolerance; at most 1 if the goal was met
+
+
+class Result(NamedTuple):
+    problem: object
+    start: object           # the gather
+    stages: list
+    breaches: list
+    events: list
+    monitor: object
+    log: list               # one dict per control interval
+
+
+class _Active:
+    """A running task and its tool, which moves as a point with an acceleration input."""
+
+    def __init__(self, task, state, glasses, t0):
+        self.task, self.t0 = task, t0
+        self.prim = PRIMITIVES[task.primitive]
+        self.plan = self.prim.begin(task.params, task.seconds, state, glasses)
+        self.command = self.prim.controllers[task.controller]
+        self.q = None if self.plan.row is None else np.array(self.plan.q0, float)
+        self.v = np.zeros(2)
+        # Controllers steer the working face; a tool row may store another point, such as its center.
+        self.offset = None if self.q is None else self.plan.row[_RZ] - self.q
+
+    def act(self, state, dt):
+        a = self.command(self.plan, state, self.q, self.v, float(state.t) - self.t0, dt)
+        if self.plan.row is None:
+            return a, None
+        row = self.plan.row.copy()
+        t = float(state.t)
+        for name, value in zip(("r", "z", "vr", "vz", "ar", "az", "t0", "t1"),
+                               (*(self.q + self.offset), *self.v, *a.accel, t, t + dt)):
+            row[tl.FIELDS.index(name)] = value
+        self.q = self.q + dt * self.v + 0.5 * dt**2 * a.accel
+        self.v = self.v + dt * a.accel
+        return a, row
+
+
+def _distance(row, center, x):
+    """Distance from points x (k, 2) to a tool. Padded, so a new mesh does not recompile it."""
+    n = bucket(len(x))
+    full = np.vstack([x, np.full((n - len(x), 2), 1e3)])
+    return np.asarray(_distances(row, center, full))[:len(x)]
+
+
+_distances = jax.jit(jax.vmap(tl.signed_distance, (None, None, 0)))
+_CURVE_T = np.linspace(0, 1500, 3001)
+
+
+@lru_cache(maxsize=8)
+def _viscosity_curve(key):
+    return np.asarray(materials.log10_viscosity(key.glasses, 0, _CURVE_T))
+
+
+class _ById:
+    """Lets a table of arrays be a cache key."""
+
+    def __init__(self, glasses):
+        self.glasses = glasses
+
+    def __hash__(self):
+        return id(self.glasses)
+
+    def __eq__(self, other):
+        return self.glasses is other.glasses
+
+
+def _measure(state, active, slot, glasses):
+    """What a primitive's limits are compared with."""
+    p, T = shape.surface(state)
+    lim = active.task.limits
+    out = {}
+    if "log_viscosity" in lim:
+        if slot is not None:        # glass within a few mm of the tool
+            c = active.q + active.offset
+            d = _distance(active.plan.row, c, p[::3])
+            T = T[::3][d < max(2e-3, d.min() + 1e-3)] if d.min() < 5e-4 else T[:0]
+        out["log_viscosity"] = np.interp(T, _CURVE_T, _viscosity_curve(_ById(glasses)))
+    if "load" in lim and slot is not None:
+        out["load"] = float(state.diag.tool_load[slot])
+    if "pressure" in lim:
+        out["pressure"] = float(state.diag.cavity_gauge[0]) / 1e3
+    if "wall" in lim:
+        out["wall"] = 1e3 * float(wall_samples(state, RemeshOptions(h_max=np.inf)).glass.min())
+    if "risk" in lim:
+        out["risk"] = tier_b.evaluate(state, Params(glasses)).risk
+    return out
+
+
+def _breaches(state, active, slot, glasses, stage):
+    out = []
+    for k, v in _measure(state, active, slot, glasses).items():
+        limit = active.task.limits[k]
+        if k == "log_viscosity":
+            if len(v) and (v.mean() > limit[1] or v.mean() < limit[0]):
+                out.append(Breach(float(state.t), stage, active.task.primitive, k, float(v.mean()), limit))
+        elif (v < limit) if k == "wall" else (v > limit):
+            out.append(Breach(float(state.t), stage, active.task.primitive, k, v, limit))
+    return out
+
+
+def _gather(g, h):
+    s = shape.gather(g["diameter"], g["length"], g["bubble"], g["temperature"], h)
+    a = 0.5 * g["bubble"]
+    air = np.pi * a**2 * (g["length"] - 0.5 * g["diameter"]) + 2 / 3 * np.pi * a**3
+    hot = g["temperature"] + 273.15     # air already in the gather is as hot as the glass
+    return replace(s, gas_n=np.array([P_ATM * air / (R_GAS * hot), 0, 0, 0]), gas_T=np.full(MAX_CAVITIES, hot))
+
+
+def simulate(problem, h=0.003, interval=0.1, glasses=None, say: Callable = lambda text: None,
+             start=None):
+    """Run every stage. h: element size, m. interval: how long each control input is held, s.
+
+    start: a state to begin from instead of the problem's gather.
+    """
+    glasses = glasses or materials.system96()
+    params = Params(glasses)
+    s = _gather(problem.gather, h) if start is None else start
+    start, options = s, RemeshOptions(h_max=h)
+    monitor = events.Monitor(params)
+    done, breaches, log = [], [], []
+    hold = boundary_condition(PIPE, vr=0, vz=0, spin=0)[None]
+    gauge = np.append(np.nan, np.zeros(MAX_CAVITIES - 1))
+    last = [float(s.t), 0.02]       # time and size of the latest solver step
+
+    def after(state):
+        last[:] = float(state.t), max(float(state.t) - last[0], 1e-4)
+        monitor(state)
+
+    for stage in problem.stages:
+        t0, end = float(s.t), float(s.t) + stage.seconds
+        marks = sorted({t0 + x for t in stage.tasks for x in (t.start, t.start + t.seconds)})
+        active, seen = {}, set()
+        while float(s.t) < end - 1e-9:
+            t = float(s.t)
+            for i, task in enumerate(stage.tasks):
+                begins = t0 + task.start
+                if i not in active and begins <= t + 1e-9 < begins + task.seconds:
+                    try:
+                        active[i] = _Active(task, s, glasses, begins)
+                    except ValueError as err:
+                        raise ValueError(f"stage {stage.name!r}, {task.primitive}: {err}") from err
+            now = {i: x for i, x in active.items() if t + 1e-9 < x.t0 + x.task.seconds}
+            dt = min([interval] + [m - t for m in marks if m > t + 1e-9])
+            rows, slots, breath, inside = [], {}, 0.0, 0.0
+            for i, x in now.items():
+                act, row = x.act(s, dt)
+                breath, inside = breath + act.breath, max(inside, act.inserted)
+                if row is not None:
+                    slots[i] = len(rows)
+                    rows.append(row)
+            env = environment.uniform(environment.BENCH)
+            if inside > 0:
+                env = environment.Environment(environment.GLORY_HOLE, environment.BENCH,
+                                              z_edge=np.array(shape.height(s, inside)))
+            c = Controls(dt=np.array(min(dt, 1.5 * last[1])), bcs=hold,
+                         g_axial=np.array({"level": 0.0, "down": -G, "up": G}[stage.pipe]),
+                         omega=np.array(2 * np.pi * stage.rpm / 60), gauge=gauge,
+                         breath=np.array([breath, 0, 0, 0]), tools=tl.toolset(*rows), env=env)
+            s = advance(s, c, params, t + dt, callback=after, remesh=options)
+            for i, x in now.items():
+                for b in _breaches(s, x, slots.get(i), glasses, stage.name):
+                    if (i, b.limit) not in seen:
+                        seen.add((i, b.limit))
+                        breaches.append(b)
+                        say(f"  {b.t:6.1f} s  {b.primitive} outside its limits: {b.limit} "
+                            f"{b.value:.3g}, allowed {b.allowed}")
+            p, T = shape.surface(s)
+            tip, pipe = shape.ends(s)
+            log.append(dict(t=float(s.t), stage=stage.name, widest=2 * float(p[:, 0].max()),
+                            length=pipe - tip, coldest=float(s.T.min()), hottest=float(s.T.max()),
+                            gauge=float(s.diag.cavity_gauge[0]), load=float(np.sum(s.diag.tool_load)),
+                            inside=inside, breath=breath,
+                            tools=[(x.task.primitive, *x.q, *x.v) for x in now.values() if x.q is not None]))
+        err, score, at = stage.goal.error(s) if stage.goal else (np.nan, np.nan, np.nan)
+        done.append(StageResult(stage, s, err, score))
+        say(f"{stage.name}: {stage.seconds:.0f} s, widest {2e3 * s.x[:, 0].max():.1f} mm, "
+            f"length {1e3 * log[-1]['length']:.1f} mm, {s.T.min():.0f} to {s.T.max():.0f} C"
+            + ("" if stage.goal is None else
+               f"; off its curve by up to {1e3 * err:.1f} mm, goal {'met' if score <= 1 else 'MISSED'} "
+               f"({score:.2f} of tolerance, worst {1e3 * at:.0f} mm below the pipe)"))
+    return Result(problem, start, done, breaches, monitor.events, monitor, log)
