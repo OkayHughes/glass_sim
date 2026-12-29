@@ -17,7 +17,7 @@ from .energies import boundary, contact, solid
 from .failure import tier_a, tier_b
 from .materials import viscosity
 from .energies.quadrature import N as SHAPE
-from .mesh.remesh import RemeshError, needs_remesh, size_field
+from .mesh.remesh import RemeshError, needs_remesh, quality, size_field
 from .mesh.remesh import remesh as rebuild
 from .thermal.solid import heat_step
 from .state import (BONDED, CAVITY, FREE, MAX_CAVITIES, R_GAS, Diagnostics, bucket, pad, replace)
@@ -415,4 +415,6 @@ def _maintain(state, options, force, controls):
     try:
         return rebuild(state, options, size), True
     except RemeshError as err:
+        if not force and quality(state) >= options.min_quality:
+            return state, False         # the mesh in hand still serves
         raise StepFailure(f"remeshing failed at t={float(state.t):.6g}: {err}", state) from err

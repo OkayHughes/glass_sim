@@ -132,9 +132,11 @@ each can be replaced alone:
   not part of goals yet.
 - **Blowing** seals the air in. Breath expands about fourfold as the glass heats it, and the guided controller
   stops early to allow for it.
-- **Toward reachable sets.** The set of shapes a strategy can reach is its map from starting state to final shape
-  as parameters range over their bounds. Every parameter has bounds, and `simulate(..., start=state)` runs from
-  any state, so the set can be sampled. No estimate of it exists yet, nor any optimizer or gradient.
+- **Reachable sets.** `studies/reachable.py` samples one strategy, jack then blow, over three settings from one
+  starting bubble (96 runs), and builds a fast estimate of the final outline and of where the strategy fails.
+  Unseen outlines are off by 0.17 mm (median) and 1.8 mm (worst). For five hand-drawn goals it called all five
+  right, in reach or not, within 2 mm. The estimate holds for that one starting shape and temperature only.
+  Results: `notebook/figures/reachable.png`. No optimizer or gradient exists yet.
 - **Not written yet:** a grammar for composing primitives, or primitives such as tap-trim and paper-blow.
 
 ## Open items

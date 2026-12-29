@@ -34,6 +34,7 @@ class RemeshOptions(NamedTuple):
     min_quality: float = 0.25     # remesh below this element quality
     h_surface: float = np.inf     # cap on surface element size, to resolve a chilled skin
     max_stretch: float = 2.0      # remesh when an edge exceeds its target by this factor
+    poor_quality: float = 0.1     # accept down to this if it still improves on the old mesh
 
 
 class RemeshError(RuntimeError):
@@ -426,17 +427,20 @@ def remesh(state, opt, size=None):
         raise NotImplementedError("remeshing across glass or chart interfaces")
     runs = _runs(state, opt)
     size = size_field(state, opt, runs) if size is None else size
-    problem = "no attempt"
+    best, best_q = None, 0.0
     for shrink in (1.0, 0.7, 0.5):
         pts = _corrected_boundary(state, runs, _resample(runs, size, shrink))
         x, tri, edges, etag, ntag = _triangulate(pts, runs, size, shrink)
         new = replace(state, x=x, tri=tri, edges=edges, edge_tag=etag, node_tag=ntag)
         q = quality(new)
+        if best is None or q > best_q:
+            best, best_q = (new, x, tri, ntag), q
         if q > opt.min_quality:
             break
-        problem = f"element quality {q:.3g}"
-    else:
-        raise RemeshError(f"could not build an acceptable mesh: {problem}")
+    # A thin wedge, as where glass peels from the pipe's lip, may allow no good mesh.
+    if best_q <= opt.min_quality and not best_q > max(opt.poor_quality, quality(state)):
+        raise RemeshError(f"could not build an acceptable mesh: element quality {best_q:.3g}")
+    new, x, tri, ntag = best
     elem, bary = locate(state.x, state.tri, x)
     N, _ = Q.p2(bary)
     old = state.tri[elem]

@@ -121,3 +121,20 @@ def test_drop_off_is_a_rupture_event():
     assert info.value.thickness < 1e-3
     assert abs(volume(last) / volume(s) - 1) < 1e-6
     assert last.x[:, 1].min() < info.value.where[1] < 0.05
+
+
+def test_a_good_mesh_survives_a_failed_rebuild(monkeypatch):
+    """A rebuild that cannot succeed must not end a run whose present mesh still serves."""
+    from glass_fem import step as stepper
+    from glass_fem.mesh.remesh import RemeshError
+
+    def fail(*a):
+        raise RemeshError("no")
+    monkeypatch.setattr(stepper, "rebuild", fail)
+    monkeypatch.setattr(stepper, "needs_remesh", lambda *a: True)
+    s, o = make_state(cylinder(0.01, 0.02, 4, 8)), RemeshOptions(h_max=0.003)
+    c = Controls(dt=np.array(0.1), bcs=np.zeros((0, 4)))
+    kept, fresh = stepper._maintain(s, o, False, c)
+    assert kept is s and not fresh
+    with pytest.raises(stepper.StepFailure, match="remeshing failed"):
+        stepper._maintain(s, o, True, c)
