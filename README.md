@@ -18,7 +18,8 @@ uv run pytest -n 6
 | 4. Heat: conduction, two-band radiation, environments, cavity gas | Done: V6 passes |
 | 5. Tools: marver, jacks, block, paddle | Done: jacking with remeshing, no penetration |
 | 6. Shell of revolution and comparison with the solid | Done: V5 passes; report in `notebook/shell_vs_solid.tex` |
-| 7, 9 | Not started |
+| 7. Reference map, color and Blender render | Done: V2 and V8 pass; frame in `notebook/figures/cane_vessel.png` |
+| 9 | Not started |
 
 Remeshing is on when `advance` gets `remesh=RemeshOptions(h_max=...)`. Without it, long runs end when
 elements degenerate. It raises `NotImplementedError` for several glasses or charts, and for closed
@@ -66,6 +67,19 @@ bubbles that do not touch the axis. Self-contact is not detected.
   under jacks and 0.20 under a paddle, and at 0.33 or more away from tools. Rerun with
   `uv run python studies/shell_vs_solid.py run DIR/main.npz main`, likewise `steps`, `mesh` and `grip`, then
   `report DIR`.
+- **Reference map.** `refmap.RefMap` runs both ways: current glass to where it was born, and back. Twist is
+  kept as a separate angle, so many turns do not strain the map and no re-anchoring is done. V8's edge stays
+  within 5% of its exact width after 20 turns and 20 rebuilds, at three mesh sizes.
+- **Color, two paths.** Canes and other bounded inclusions are closed meshes carried through the map, sharp at any
+  zoom. Gradients and cast patterns are absorption grids (OpenVDB), one per color channel. They can be combined.
+  This replaces the handoff's surface attributes, which cannot show color at depth.
+- **Local volume.** The solver conserves volume in patches of elements, so the map wobbles locally: thin canes gain
+  or lose 1-4% of their volume (1-2% of radius) in the vessel, less on finer meshes. On an exact map the
+  exporter itself is within 0.3%.
+- **Rendering.** `studies/cane_vessel.py` simulates and renders. Shadow rays pass straight through the glass
+  surface: lamps light the canes cleanly, but there are no bright caustics. One refractive index throughout.
+  Set `BLENDER` to use another Blender than `/Applications/Blender4.3.app`.
+- **Render limits.** Solid model only, one chart. Color absorption values are invented, not measured glasses.
 - **Shell limits.** The meridian is not remeshed; one glass and one cavity; no tension on a cut rim. The
   effect of thickness gradients on face area and through-wall shear is neglected.
 - **Rupture.** `advance` raises `Rupture` when a wall or neck radius is below `min_thickness`
