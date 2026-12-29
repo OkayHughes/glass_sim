@@ -137,6 +137,20 @@ each can be replaced alone:
   Unseen outlines are off by 0.17 mm (median) and 1.8 mm (worst). For five hand-drawn goals it called all five
   right, in reach or not, within 2 mm. The estimate holds for that one starting shape and temperature only.
   Results: `notebook/figures/reachable.png`. No optimizer or gradient exists yet.
+- **When a strategy applies (open question).** `studies/applicability.py` tests ways of judging a starting piece
+  before simulating: twelve flawed versions of one bubble, with ground truth from simulator searches
+  (`notebook/figures/applicability.png`). Findings from that one experiment, twelve cases:
+  - A goal outline can be met with the wall far off (up to 65%), so goals need wall thickness.
+  - A piece 40 K cooler or warmer all over is harmless: pressure and time make up for it. What hurts is a change
+    in the pattern of stiffness along the piece, sharp (a cold spot) or smooth (a tip-to-pipe gradient).
+  - Least viscous work over all flows (`control/transport.py`) does not predict trouble. Work is not scarce
+    (0.1 to 0.4 s needed, 10 s available), and its cheapest plan slides cold glass along the wall, which no tool
+    can do. Restricting it to flows the tools can drive is the untested next step.
+  - "Stiffness pattern" (spread of log viscosity times wall against the nominal piece, at matched glass) tracked
+    wall error closely, but it was devised after seeing the results and has not been tested on new cases.
+  - Transport distance between curvatures (the difference of tangent direction along the outline) sees only
+    shape, so it cannot judge a starting piece's temperature. As a measure of how well a result matches its
+    goal it tracked both the miss and the wall error.
 - **Not written yet:** a grammar for composing primitives, or primitives such as tap-trim and paper-blow.
 
 ## Open items

@@ -39,23 +39,8 @@ def designs():
 
 
 def profile(state):
-    """(POINTS, 2) outer face from pipe to tip at equal arc length: (radius, distance below pipe)."""
-    from glass_fem.control.shape import ends
-    from glass_fem.state import AXIS, FREE, PIPE
-    nxt = {int(e[0]): e for e in state.edges[state.edge_tag == FREE]}
-    first = (set(nxt) - {int(e[1]) for e in nxt.values()}).pop()
-    path, node = [], first
-    while node in nxt:
-        e = nxt[node]
-        path += [state.x[e[0]], state.x[e[2]]]
-        node = int(e[1])
-    p = np.array(path + [state.x[node]])
-    if p[0, 1] < p[-1, 1]:
-        p = p[::-1]
-    p = np.column_stack([p[:, 0], ends(state)[1] - p[:, 1]])
-    s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(p, axis=0).T))])
-    u = np.linspace(0, s[-1], POINTS)
-    return np.column_stack([np.interp(u, s, p[:, i]) for i in range(2)])
+    from glass_fem.control.shape import outer_profile
+    return outer_profile(state, POINTS)
 
 
 def strategy(theta):

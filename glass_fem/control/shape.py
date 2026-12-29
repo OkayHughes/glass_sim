@@ -40,6 +40,23 @@ def surface(state, tag=FREE):
     return np.einsum("qa,eai->eqi", N, state.x[e]).reshape(-1, 2), (state.T[e] @ N.T).ravel()
 
 
+def outer_profile(state, n):
+    """(n, 2) outer face from the pipe to the tip at equal arc length: (radius, distance below the pipe)."""
+    nxt = {int(e[0]): e for e in state.edges[state.edge_tag == FREE]}
+    node, path = (set(nxt) - {int(e[1]) for e in nxt.values()}).pop(), []
+    while node in nxt:
+        e = nxt[node]
+        path += [state.x[e[0]], state.x[e[2]]]
+        node = int(e[1])
+    p = np.array(path + [state.x[node]])
+    if p[0, 1] < p[-1, 1]:
+        p = p[::-1]
+    p = np.column_stack([p[:, 0], ends(state)[1] - p[:, 1]])
+    s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(p, axis=0).T))])
+    u = np.linspace(0, s[-1], n)
+    return np.column_stack([np.interp(u, s, p[:, i]) for i in range(2)])
+
+
 def volume(points):
     """Volume enclosed by a face given as points in the r-z plane."""
     r, z = points[np.argsort(points[:, 1])].T
