@@ -18,6 +18,8 @@ from glass_fem.thermal.solid import heat_content
 
 ETA, R = 1e3, 0.02
 
+trapezoid = getattr(np, "trapezoid", None) or np.trapz      # NumPy 2 renamed it
+
 
 def hemisphere(R=R):
     return lambda u: R * np.column_stack([np.sin(0.5 * np.pi * u), -np.cos(0.5 * np.pi * u)])
@@ -71,7 +73,7 @@ def test_chilled_skin_couples_correctly_on_a_curved_wall():
     W = np.where(r < R, (r**3 - R**3) / (R**3 - r[0] ** 3), (r**3 - R**3) / (r[-1] ** 3 - R**3))
     T = 960 - 25 * (1 + K.LEVELS)
     eta = np.asarray(viscosity(P.glasses, 0, np.interp(W, K.LEVELS, T)))
-    exact = p / np.trapezoid(12 * eta * R**3 / r**4, r)
+    exact = p / trapezoid(12 * eta * R**3 / r**4, r)
     s = replace(s, T=np.broadcast_to(T, s.T.shape).copy())
     assert rate(s, p, P, 1e-6 / exact) == pytest.approx(exact, rel=2e-3)
     basic = rate(replace(s, layered=np.zeros_like(s.layered)), p, P, 1e-6 / exact)

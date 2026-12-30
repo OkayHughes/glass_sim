@@ -17,6 +17,8 @@ G = P.glasses
 MOD = float(G.E[0] * G.alpha[0] / (1 - G.nu[0]))       # Pa/K, biaxial
 IDLE = Controls(dt=np.array(1.0), bcs=np.zeros((0, 7)))
 
+trapezoid = getattr(np, "trapezoid", None) or np.trapz      # NumPy 2 renamed it
+
 
 def at_points(s):
     return np.einsum("qa,eai->eqi", tier_b.Q.N, s.x[s.tri])
@@ -41,7 +43,7 @@ def test_v7_free_plate(profile):
     z = x[mid][:, 1] - 0.5 * h
     t = np.linspace(-0.5 * h, 0.5 * h, 20001)
     th = profile(2 * t / h)
-    exact = MOD * (-profile(2 * z / h) + np.trapezoid(th, t) / h + 12 * z / h**3 * np.trapezoid(th * t, t))
+    exact = MOD * (-profile(2 * z / h) + trapezoid(th, t) / h + 12 * z / h**3 * trapezoid(th * t, t))
     scale = MOD * max(np.ptp(th), 20)
     for k in (0, 2):
         np.testing.assert_allclose(s.stress[mid][:, k], exact, atol=0.01 * scale)

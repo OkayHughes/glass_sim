@@ -19,8 +19,13 @@ BONDED, FREE, CAVITY = 0, 1, 10
 
 def _pytree(cls):
     cls = dataclass(frozen=True)(cls)
-    return jax.tree_util.register_dataclass(
-        cls, data_fields=[f.name for f in dataclasses.fields(cls)], meta_fields=[])
+    names = [f.name for f in dataclasses.fields(cls)]
+    if hasattr(jax.tree_util, "register_dataclass"):
+        return jax.tree_util.register_dataclass(cls, data_fields=names, meta_fields=[])
+    # JAX before 0.4.26, which is the newest that can be built for CUDA 11.
+    jax.tree_util.register_pytree_node(cls, lambda o: ([getattr(o, n) for n in names], None),
+                                       lambda _, fields: cls(*fields))
+    return cls
 
 
 @_pytree
