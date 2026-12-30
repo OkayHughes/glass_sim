@@ -1,0 +1,859 @@
+# Common glassblowing mistakes, as changes to the nominal vase (pieces/vase.toml).
+#
+# name       what the example is called
+# family     the step in which the mistake is made
+# station    where the piece is handed over: "gather", or the vase stage it has just been through
+# mistake    what the glassblower did
+# expect     what it should do to the piece, written before the example was built
+# change     how the process is changed (see glass_fem/mistakes/__init__.py, _apply)
+# until      the stage at whose end the piece is handed over, if not the station's own
+# builds_on  an earlier example that this one carries on from
+# edit       changes written into the piece at the hand-over, for what no tool here can do
+# pair       another example that is close to this one in some norm and far in another
+#
+# Lengths in mm, times in s, temperatures in deg C, as in the piece files.
+
+# ---------------------------------------------------------------------------------- gather
+[[example]]
+name = "gather too cold"
+family = "gather"
+station = "gather"
+mistake = "Gathered from a furnace 50 degrees too cold."
+expect = "The same piece, stiffer all through."
+change = [{gather = {temperature = 930}}]
+
+[[example]]
+name = "gather too hot"
+family = "gather"
+station = "gather"
+mistake = "Gathered 60 degrees too hot."
+expect = "The same piece, runnier all through."
+change = [{gather = {temperature = 1040}}]
+
+[[example]]
+name = "too much glass"
+family = "gather"
+station = "gather"
+mistake = "Took too heavy a gather."
+expect = "A fatter gather: more glass, thicker wall around the same bubble."
+change = [{gather = {diameter = 34}}]
+
+[[example]]
+name = "too little glass"
+family = "gather"
+station = "gather"
+mistake = "Took too light a gather."
+expect = "A thinner gather: less glass around the same bubble."
+change = [{gather = {diameter = 26}}]
+
+[[example]]
+name = "gather run long"
+family = "gather"
+station = "gather"
+mistake = "Let the gather run off the end of the pipe before turning it."
+expect = "About the same glass, longer and thinner."
+change = [{gather = {diameter = 26, length = 58}}]
+pair = "gather squat"
+
+[[example]]
+name = "gather squat"
+family = "gather"
+station = "gather"
+mistake = "Pushed the gather back on itself."
+expect = "About the same glass, shorter and fatter."
+change = [{gather = {diameter = 34, length = 38}}]
+pair = "gather run long"
+
+[[example]]
+name = "starter bubble too small"
+family = "gather"
+station = "gather"
+mistake = "Puffed too little air in before gathering over."
+expect = "A small bubble, a thick wall and a very thick tip."
+change = [{gather = {bubble = 6}}]
+
+[[example]]
+name = "starter bubble too big"
+family = "gather"
+station = "gather"
+mistake = "Puffed too much air in before gathering over."
+expect = "A big bubble and a thin wall from the start."
+change = [{gather = {bubble = 16}}]
+
+[[example]]
+name = "dawdled before marvering"
+family = "gather"
+station = "gather"
+until = "dawdle"
+mistake = "Stood turning the gather for 10 s before doing anything."
+expect = "A chilled skin over a hot core; outline unchanged."
+change = [{before = "marver", insert = {name = "dawdle", step = [{do = "wait", seconds = 10}]}}]
+
+[[example]]
+name = "dawdled a long time before marvering"
+family = "gather"
+station = "gather"
+until = "dawdle"
+mistake = "Stood turning the gather for 30 s."
+expect = "Cold well into the wall."
+change = [{before = "marver", insert = {name = "dawdle", step = [{do = "wait", seconds = 30}]}}]
+
+[[example]]
+name = "let the gather hang"
+family = "gather"
+station = "gather"
+until = "dawdle"
+mistake = "Held the pipe pointing down for 2 s. (At 5 s the gather runs off the pipe.)"
+expect = "A longer gather, drawn thin near the pipe."
+change = [{before = "marver", insert = {name = "dawdle", pipe = "down", step = [{do = "wait", seconds = 2}]}}]
+
+[[example]]
+name = "held the gather pipe-up"
+family = "gather"
+station = "gather"
+until = "dawdle"
+mistake = "Held the pipe pointing up for 5 s."
+expect = "A gather slumped back toward the pipe, shorter and wider there."
+change = [{before = "marver", insert = {name = "dawdle", pipe = "up", step = [{do = "wait", seconds = 5}]}}]
+
+[[example]]
+name = "spun the gather too fast"
+family = "gather"
+station = "gather"
+until = "dawdle"
+mistake = "Spun the pipe at eight times the usual speed for 5 s."
+expect = "Glass thrown outward: wider, shorter."
+change = [{before = "marver", insert = {name = "dawdle", rpm = 240, step = [{do = "wait", seconds = 5}]}}]
+
+[[example]]
+name = "gather with a cold core"
+family = "gather"
+station = "gather"
+mistake = "Gathered over a post that had gone cold."
+expect = "Skin hotter than the inside by 100 degrees across the wall; mean unchanged."
+edit = [{through = 50}]
+pair = "gather with a cold skin"
+
+[[example]]
+name = "gather with a cold skin"
+family = "gather"
+station = "gather"
+mistake = "Let the skin chill while the inside stayed hot."
+expect = "Skin colder than the inside by 100 degrees across the wall; mean unchanged."
+edit = [{through = -50}]
+pair = "gather with a cold core"
+
+[[example]]
+name = "gather hot at the tip"
+family = "gather"
+station = "gather"
+mistake = "Held the gather tip-first in the heat."
+expect = "Tip 40 degrees warmer, pipe end 40 cooler; mean almost unchanged."
+edit = [{heat = {amount = -40, gradient = true}}]
+pair = "gather cold at the tip"
+
+[[example]]
+name = "gather cold at the tip"
+family = "gather"
+station = "gather"
+mistake = "Let the tip cool while the pipe end stayed in the heat."
+expect = "Tip 40 degrees cooler, pipe end 40 warmer."
+edit = [{heat = {amount = 40, gradient = true}}]
+pair = "gather hot at the tip"
+
+# ---------------------------------------------------------------------------------- marver
+[[example]]
+name = "marvered too long"
+family = "marver"
+station = "marver"
+mistake = "Rolled on the marver for 15 s, not 5."
+expect = "A chilled skin along the side; the core stays hot."
+change = [{stage = "marver", step = 0, set = {seconds = 15}}]
+
+[[example]]
+name = "marvered too far"
+family = "marver"
+station = "marver"
+mistake = "Rolled the gather down to 23 mm, not 27."
+expect = "Longer and thinner, with glass pushed toward the tip."
+change = [{stage = "marver", step = 0, set = {to_diameter = 23}}]
+
+[[example]]
+name = "marvered too lightly"
+family = "marver"
+station = "marver"
+mistake = "Barely touched the marver."
+expect = "Still fat and short; little chill."
+change = [{stage = "marver", step = 0, set = {to_diameter = 29.3}}]
+
+[[example]]
+name = "marvered only the pipe end"
+family = "marver"
+station = "marver"
+mistake = "Rolled only the part next to the pipe."
+expect = "A bulb at the tip on a narrow stem."
+change = [{stage = "marver", step = 0, set = {height = 0.7, length = 16, to_diameter = 24}}]
+
+[[example]]
+name = "marvered cold"
+family = "marver"
+station = "marver"
+builds_on = "dawdled before marvering"
+mistake = "Marvered after standing about for 10 s."
+expect = "Stiff skin: the plate reaches its force limit, and the piece stays fat and gets colder still."
+
+[[example]]
+name = "marvered a hot gather"
+family = "marver"
+station = "marver"
+builds_on = "gather too hot"
+mistake = "Marvered a gather that was too hot."
+expect = "Squashes easily; hot and soft."
+
+[[example]]
+name = "marvered then dawdled"
+family = "marver"
+station = "marver"
+until = "dawdle"
+mistake = "Stood about for 10 s after marvering."
+expect = "The right shape, colder, with a deeper chill in the skin."
+change = [{after = "marver", insert = {name = "dawdle", step = [{do = "wait", seconds = 10}]}}]
+
+[[example]]
+name = "marvered then let it hang"
+family = "marver"
+station = "marver"
+until = "dawdle"
+mistake = "Held the pipe down for 5 s after marvering."
+expect = "Stretched, thinner near the pipe."
+change = [{after = "marver", insert = {name = "dawdle", pipe = "down", step = [{do = "wait", seconds = 5}]}}]
+
+[[example]]
+name = "heated only the tip before blowing"
+family = "marver"
+station = "marver"
+until = "tip heat"
+mistake = "Flashed just the tip in the glory hole for 6 s."
+expect = "A hot, soft tip on a cooler body: the making of a thin bottom."
+change = [{after = "marver", insert = {name = "tip heat", step = [{do = "reheat", seconds = 6, controller = "timed", insert = 0.4}]}}]
+
+[[example]]
+name = "marvered too much glass"
+family = "marver"
+station = "marver"
+builds_on = "too much glass"
+mistake = "Marvered a heavy gather to the usual diameter."
+expect = "The right diameter, a good deal longer."
+
+[[example]]
+name = "marvered too little glass"
+family = "marver"
+station = "marver"
+builds_on = "too little glass"
+mistake = "Marvered a light gather to a smaller diameter."
+expect = "Thin and short of glass."
+change = [{stage = "marver", step = 0, set = {to_diameter = 24}}]
+
+# ------------------------------------------------------------------------------ first blow
+[[example]]
+name = "blew too little"
+family = "first blow"
+station = "first blow"
+mistake = "Stopped the first blow at 39 mm, not 43."
+expect = "A smaller bubble with a thicker wall."
+change = [{stage = "first blow", step = 0, set = {to_diameter = 39}}]
+
+[[example]]
+name = "blew much too little"
+family = "first blow"
+station = "first blow"
+mistake = "Stopped the first blow at 35 mm."
+expect = "A much smaller, thick bubble."
+change = [{stage = "first blow", step = 0, set = {to_diameter = 35}}]
+
+[[example]]
+name = "blew too much"
+family = "first blow"
+station = "first blow"
+mistake = "Took the first blow to 47 mm."
+expect = "A bigger bubble with a thinner wall."
+change = [{stage = "first blow", step = 0, set = {to_diameter = 47}}]
+
+[[example]]
+name = "blew far too much"
+family = "first blow"
+station = "first blow"
+mistake = "Took the first blow to 53 mm."
+expect = "A big, thin bubble that cools fast."
+change = [{stage = "first blow", step = 0, set = {to_diameter = 53}}]
+
+[[example]]
+name = "blew very late"
+family = "first blow"
+station = "first blow"
+mistake = "Waited 25 s after marvering before blowing."
+expect = "Too stiff to reach size within the puff: small and cold."
+change = [{after = "marver", insert = {name = "dawdle", step = [{do = "wait", seconds = 25}]}}]
+
+[[example]]
+name = "blew pipe-down"
+family = "first blow"
+station = "first blow"
+mistake = "Blew with the pipe pointing down."
+expect = "A longer bubble, thin at the shoulder."
+change = [{stage = "first blow", set = {pipe = "down"}}]
+pair = "blew pipe-up"
+
+[[example]]
+name = "blew pipe-up"
+family = "first blow"
+station = "first blow"
+mistake = "Blew with the pipe pointing up."
+expect = "A squat bubble."
+change = [{stage = "first blow", set = {pipe = "up"}}]
+pair = "blew pipe-down"
+
+[[example]]
+name = "blew with a hot tip"
+family = "first blow"
+station = "first blow"
+builds_on = "heated only the tip before blowing"
+mistake = "Blew straight after flashing only the tip."
+expect = "The tip blows out: a thin bottom under a thick shoulder."
+
+[[example]]
+name = "blew after marvering too long"
+family = "first blow"
+station = "first blow"
+builds_on = "marvered too long"
+mistake = "Blew a gather that was marvered for 15 s."
+expect = "The chilled side holds back; the bubble goes to the tip."
+
+[[example]]
+name = "blew without marvering"
+family = "first blow"
+station = "first blow"
+mistake = "Skipped the marver."
+expect = "A hotter, shorter bubble with its glass where the gather left it."
+change = [{remove = "marver"}]
+
+[[example]]
+name = "blew too much glass to size"
+family = "first blow"
+station = "first blow"
+builds_on = "marvered too much glass"
+mistake = "Blew a heavy gather to the usual diameter."
+expect = "The usual diameter with a thicker wall and more length."
+pair = "blew too little glass to size"
+
+[[example]]
+name = "blew too little glass to size"
+family = "first blow"
+station = "first blow"
+builds_on = "marvered too little glass"
+mistake = "Blew a light gather to the usual diameter."
+expect = "The usual diameter with a thinner wall."
+pair = "blew too much glass to size"
+
+[[example]]
+name = "blew a big starter bubble"
+family = "first blow"
+station = "first blow"
+builds_on = "starter bubble too big"
+mistake = "Blew a gather whose starter bubble was too big."
+expect = "The usual diameter reached with little stretch; an even, thinner wall."
+
+[[example]]
+name = "blew a small starter bubble"
+family = "first blow"
+station = "first blow"
+builds_on = "starter bubble too small"
+mistake = "Blew a gather whose starter bubble was too small."
+expect = "A thick bottom and a narrow bubble high in the piece."
+
+[[example]]
+name = "blew a cold gather"
+family = "first blow"
+station = "first blow"
+builds_on = "gather too cold"
+mistake = "Worked a gather that was 50 degrees too cold."
+expect = "Close to the right shape, colder all through."
+
+[[example]]
+name = "blew a hot gather"
+family = "first blow"
+station = "first blow"
+builds_on = "gather too hot"
+mistake = "Worked a gather that was 60 degrees too hot."
+expect = "Close to the right shape, hotter, and blown more toward the tip."
+
+[[example]]
+name = "blew then dawdled"
+family = "first blow"
+station = "first blow"
+until = "dawdle"
+mistake = "Stood about for 10 s after the first blow."
+expect = "Colder, most where the wall is thin; the bubble's air cools and pulls in."
+change = [{after = "first blow", insert = {name = "dawdle", step = [{do = "wait", seconds = 10}]}}]
+
+[[example]]
+name = "capped and let it cool"
+family = "first blow"
+station = "first blow"
+until = "dawdle"
+mistake = "Kept the pipe capped and stood about for 30 s."
+expect = "Cold; the air inside has shrunk and drawn the softest glass inward."
+change = [{after = "first blow", insert = {name = "dawdle", step = [{do = "wait", seconds = 30}]}}]
+
+[[example]]
+name = "blew then let it hang"
+family = "first blow"
+station = "first blow"
+until = "dawdle"
+mistake = "Held the pipe down for 4 s after the first blow."
+expect = "Stretched below the shoulder."
+change = [{after = "first blow", insert = {name = "dawdle", pipe = "down", step = [{do = "wait", seconds = 4}]}}]
+
+[[example]]
+name = "blew then spun too fast"
+family = "first blow"
+station = "first blow"
+until = "dawdle"
+mistake = "Spun the bubble at ten times the usual speed for 4 s."
+expect = "Flared at its widest."
+change = [{after = "first blow", insert = {name = "dawdle", rpm = 300, step = [{do = "wait", seconds = 4}]}}]
+
+[[example]]
+name = "chilled, then flashed back"
+family = "first blow"
+station = "first blow"
+until = "flash"
+mistake = "Let the bubble cool for 20 s, then flashed it back to its usual surface temperature."
+expect = "Surface temperature and shape near nominal; the inside of the wall, and its stress, are not."
+change = [{after = "first blow", insert = {name = "dawdle", step = [{do = "wait", seconds = 20}]}}, {after = "dawdle", insert = {name = "flash", step = [{do = "reheat", seconds = 8, controller = "guided", insert = 1.0, to_temperature = 890}]}}]
+
+[[example]]
+name = "torch on the belly"
+family = "first blow"
+station = "first blow"
+mistake = "A torch played on one band of the belly."
+expect = "A narrow band 150 degrees hotter; everything else nominal."
+edit = [{heat = {amount = 150, at = 0.35, width = 3}}]
+
+[[example]]
+name = "wet newspaper on the belly"
+family = "first blow"
+station = "first blow"
+mistake = "Wet newspaper held lightly on the belly."
+expect = "A band four times as wide and half as cold as the wet tool's: the same root mean square."
+edit = [{heat = {amount = -75, at = 0.35, width = 12}}]
+
+[[example]]
+name = "blocks held on the belly"
+family = "first blow"
+station = "first blow"
+mistake = "A wet block held on the belly too long."
+expect = "A wide band 150 degrees colder: the same peak as the wet tool, four times the extent."
+edit = [{heat = {amount = -150, at = 0.35, width = 12}}]
+
+[[example]]
+name = "wet tool on the shoulder"
+family = "first blow"
+station = "first blow"
+mistake = "A wet tool touched the shoulder."
+expect = "The wet tool's band, where the neck is about to be cut."
+edit = [{heat = {amount = -150, at = 0.78, width = 3}}]
+
+[[example]]
+name = "wet tool near the tip"
+family = "first blow"
+station = "first blow"
+mistake = "A wet tool touched the bottom."
+expect = "The wet tool's band, near the tip."
+edit = [{heat = {amount = -150, at = 0.12, width = 3}}]
+
+[[example]]
+name = "cold moile"
+family = "first blow"
+station = "first blow"
+mistake = "Let the glass at the pipe go cold."
+expect = "A cold collar at the pipe; the working glass untouched."
+edit = [{heat = {amount = -150, at = 0.96, width = 5}}]
+
+[[example]]
+name = "flashed the tip only"
+family = "first blow"
+station = "first blow"
+mistake = "Reheated tip-first and too briefly."
+expect = "Tip 50 degrees warmer, pipe end 50 cooler, smoothly."
+edit = [{heat = {amount = -50, gradient = true}}]
+pair = "let the tip go cold"
+
+[[example]]
+name = "let the tip go cold"
+family = "first blow"
+station = "first blow"
+mistake = "Worked near the pipe while the tip cooled."
+expect = "Tip 50 degrees cooler, pipe end 50 warmer, smoothly."
+edit = [{heat = {amount = 50, gradient = true}}]
+pair = "flashed the tip only"
+
+[[example]]
+name = "bubble with a chilled skin"
+family = "first blow"
+station = "first blow"
+mistake = "Let the outside chill while the inside stayed hot."
+expect = "Skin colder, inside hotter, mean unchanged: invisible to anything that averages through the wall."
+edit = [{through = -50}]
+pair = "bubble with a flashed skin"
+
+[[example]]
+name = "bubble with a flashed skin"
+family = "first blow"
+station = "first blow"
+mistake = "Flashed a cold bubble: the skin is hot and the inside is not."
+expect = "Skin hotter, inside colder, mean unchanged."
+edit = [{through = 50}]
+pair = "bubble with a chilled skin"
+
+[[example]]
+name = "bubble lost air"
+family = "first blow"
+station = "first blow"
+mistake = "Took the thumb off the pipe and let air out."
+expect = "The same piece with 30% less air: the bubble will not push back."
+edit = [{air = 0.7}]
+pair = "bubble over-full"
+
+[[example]]
+name = "bubble over-full"
+family = "first blow"
+station = "first blow"
+mistake = "Capped the pipe with pressure still in the lungs."
+expect = "The same piece with 3% more air, about 3 kPa: it keeps growing by itself."
+edit = [{air = 1.03}]
+pair = "bubble lost air"
+
+[[example]]
+name = "thin bottom hidden by its temperature"
+family = "first blow"
+station = "first blow"
+builds_on = "blew with a hot tip"
+mistake = "Blew a thin bottom, then let it cool until it felt as stiff as the rest."
+expect = "The thin bottom's shape and wall, with viscosity times wall back on the nominal pattern."
+edit = [{match_stiffness = true}]
+pair = "blew with a hot tip"
+
+# ------------------------------------------------------------------------------------ neck
+[[example]]
+name = "neck too deep"
+family = "neck"
+station = "neck"
+mistake = "Cut the neck in to 17 mm, not 24."
+expect = "A narrow neck with little glass to hold the piece."
+change = [{stage = "neck", step = 0, set = {to_diameter = 17}}]
+
+[[example]]
+name = "neck too shallow"
+family = "neck"
+station = "neck"
+mistake = "Cut the neck in to 31 mm only."
+expect = "Hardly a neck."
+change = [{stage = "neck", step = 0, set = {to_diameter = 31}}]
+
+[[example]]
+name = "neck too low"
+family = "neck"
+station = "neck"
+mistake = "Put the jacks too far down the piece."
+expect = "The neck cuts into the body; less glass is left below it."
+change = [{stage = "neck", step = 0, set = {height = 0.72}}]
+
+[[example]]
+name = "jacks held too long"
+family = "neck"
+station = "neck"
+mistake = "Kept the jacks in the neck for 14 s."
+expect = "The right neck, chilled hard where the blades sat."
+change = [{stage = "neck", step = 0, set = {seconds = 14}}]
+
+[[example]]
+name = "jacks rushed"
+family = "neck"
+station = "neck"
+mistake = "Gave the neck 2 s."
+expect = "The blades reach their force limit: a shallow neck."
+change = [{stage = "neck", step = 0, set = {seconds = 2}}]
+
+[[example]]
+name = "double jack line"
+family = "neck"
+station = "neck"
+mistake = "Missed the line and cut a second one lower down."
+expect = "Two grooves, the lower one chilled and in the body."
+change = [{stage = "neck", steps = [{do = "jack", seconds = 4, height = 0.85, to_diameter = 24}, {do = "jack", seconds = 4, height = 0.68, to_diameter = 32}]}]
+
+[[example]]
+name = "jacked a small bubble"
+family = "neck"
+station = "neck"
+builds_on = "blew too little"
+mistake = "Necked a bubble that was blown too small."
+expect = "The right neck on a small, thick body."
+
+[[example]]
+name = "jacked an over-blown bubble"
+family = "neck"
+station = "neck"
+builds_on = "blew far too much"
+mistake = "Necked a bubble that was blown far too big."
+expect = "A thin neck on a thin body."
+
+[[example]]
+name = "jacked a bubble that lost air"
+family = "neck"
+station = "neck"
+builds_on = "bubble lost air"
+mistake = "Necked a bubble with too little air in it."
+expect = "Nothing pushes back: the body does not swell as the neck closes."
+
+[[example]]
+name = "jacked pipe-down"
+family = "neck"
+station = "neck"
+mistake = "Necked with the pipe pointing down."
+expect = "The neck stretches as it is cut."
+change = [{stage = "neck", set = {pipe = "down"}}]
+
+[[example]]
+name = "jacked then dawdled"
+family = "neck"
+station = "neck"
+until = "dawdle"
+mistake = "Stood about for 15 s after necking."
+expect = "Cold before the reheat, most at the thin neck."
+change = [{after = "neck", insert = {name = "dawdle", step = [{do = "wait", seconds = 15}]}}]
+
+[[example]]
+name = "jacked a thin-bottomed bubble"
+family = "neck"
+station = "neck"
+builds_on = "blew with a hot tip"
+mistake = "Carried on with a bubble that had a thin bottom."
+expect = "The right neck above a thin bottom."
+
+# ---------------------------------------------------------------------------------- reheat
+[[example]]
+name = "reheat too short"
+family = "reheat"
+station = "reheat"
+mistake = "Took the piece out after 6 s, not 20."
+expect = "A warm skin on a cold wall."
+change = [{stage = "reheat", step = 0, set = {seconds = 6}}]
+
+[[example]]
+name = "reheat too long"
+family = "reheat"
+station = "reheat"
+mistake = "Kept flashing for 45 s."
+expect = "The right surface temperature, hot right through, and slumped."
+change = [{stage = "reheat", step = 0, set = {seconds = 45}}]
+
+[[example]]
+name = "reheat not hot enough"
+family = "reheat"
+station = "reheat"
+mistake = "Heated to 830 degrees only."
+expect = "The right shape, too stiff to finish."
+change = [{stage = "reheat", step = 0, set = {to_temperature = 830}}]
+
+[[example]]
+name = "reheated only the tip"
+family = "reheat"
+station = "reheat"
+mistake = "Put only the bottom third in the glory hole."
+expect = "A hot bottom under a cold body: the making of a blown-out base."
+change = [{stage = "reheat", step = 0, set = {insert = 0.35}}]
+pair = "reheated too deep"
+
+[[example]]
+name = "reheated too deep"
+family = "reheat"
+station = "reheat"
+mistake = "Put the whole piece and the end of the pipe in."
+expect = "The neck and moile go soft with the rest."
+change = [{stage = "reheat", step = 0, set = {insert = 1.3}}]
+pair = "reheated only the tip"
+
+[[example]]
+name = "left in without flashing"
+family = "reheat"
+station = "reheat"
+mistake = "Left the piece in the glory hole for the whole 20 s."
+expect = "Overheated, most at the tip and wherever the wall is thin."
+change = [{stage = "reheat", step = 0, set = {controller = "timed"}, unset = ["to_temperature"]}]
+
+[[example]]
+name = "reheated then dawdled"
+family = "reheat"
+station = "reheat"
+until = "dawdle"
+mistake = "Stood about for 10 s after the reheat."
+expect = "The heat is lost again, first from the skin and the thin parts."
+change = [{after = "reheat", insert = {name = "dawdle", step = [{do = "wait", seconds = 10}]}}]
+
+[[example]]
+name = "skipped the reheat"
+family = "reheat"
+station = "reheat"
+mistake = "Went on without reheating."
+expect = "A cold piece, coldest at the neck."
+change = [{stage = "reheat", steps = [{do = "wait", seconds = 20}]}]
+
+[[example]]
+name = "reheated a chilled neck"
+family = "reheat"
+station = "reheat"
+builds_on = "jacks held too long"
+mistake = "Reheated after the jacks had chilled the neck."
+expect = "Mostly recovered; the neck lags."
+
+[[example]]
+name = "reheated an over-blown bubble"
+family = "reheat"
+station = "reheat"
+builds_on = "jacked an over-blown bubble"
+mistake = "Reheated a thin piece for the usual time."
+expect = "Thin glass heats through fast and moves."
+
+[[example]]
+name = "spun too fast in the reheat"
+family = "reheat"
+station = "reheat"
+mistake = "Spun the pipe at eight times the usual speed in the glory hole."
+expect = "The soft belly flares."
+change = [{stage = "reheat", set = {rpm = 240}}]
+
+[[example]]
+name = "reheated a thin bottom"
+family = "reheat"
+station = "reheat"
+builds_on = "jacked a thin-bottomed bubble"
+mistake = "Reheated a piece with a thin bottom tip-first, as usual."
+expect = "The thin bottom gets hottest of all."
+
+# ----------------------------------------------------------------------------------- shape
+[[example]]
+name = "final blow too big"
+family = "shape"
+station = "shape"
+mistake = "Blew the vase to 63 mm, not 56."
+expect = "Wider and thinner."
+change = [{stage = "shape", step = 0, set = {to_diameter = 63}}]
+
+[[example]]
+name = "final blow too small"
+family = "shape"
+station = "shape"
+mistake = "Stopped the vase at 50 mm."
+expect = "Narrower and thicker."
+change = [{stage = "shape", step = 0, set = {to_diameter = 50}}]
+
+[[example]]
+name = "paddled too far"
+family = "shape"
+station = "shape"
+mistake = "Pushed the paddle in 9 mm, not 3."
+expect = "A wide flat base and a short piece."
+change = [{stage = "shape", step = 1, set = {press = 9}}]
+
+[[example]]
+name = "paddle held too long"
+family = "shape"
+station = "shape"
+mistake = "Held the paddle on the base for 12 s."
+expect = "The right base, chilled hard: stress in the bottom."
+change = [{stage = "shape", step = 1, set = {seconds = 12}}]
+
+[[example]]
+name = "paddled before blowing"
+family = "shape"
+station = "shape"
+mistake = "Flattened the base first and blew afterwards."
+expect = "The flat is blown round again, with a chilled patch in it."
+change = [{stage = "shape", steps = [{do = "paddle", seconds = 4, press = 3}, {do = "blow", seconds = 6, to_diameter = 56}]}]
+
+[[example]]
+name = "final blow too hard"
+family = "shape"
+station = "shape"
+mistake = "Blew the vase hard and fast."
+expect = "Overshoots, thinnest where it was hottest."
+change = [{stage = "shape", step = 0, set = {seconds = 3, rate = 60, puff = 15}}]
+
+[[example]]
+name = "shaped pipe-down"
+family = "shape"
+station = "shape"
+mistake = "Shaped with the pipe pointing down."
+expect = "A longer vase with a stretched shoulder."
+change = [{stage = "shape", set = {pipe = "down"}}]
+
+[[example]]
+name = "shaped cold"
+family = "shape"
+station = "shape"
+builds_on = "skipped the reheat"
+mistake = "Tried to finish a piece that was never reheated."
+expect = "Stops short of size; stress from working cold glass."
+
+[[example]]
+name = "shaped a thin bottom"
+family = "shape"
+station = "shape"
+builds_on = "reheated a thin bottom"
+mistake = "Finished a piece that had a thin bottom from the first blow."
+expect = "The base blows out thin, or through."
+
+[[example]]
+name = "shaped after a tip-only reheat"
+family = "shape"
+station = "shape"
+builds_on = "reheated only the tip"
+mistake = "Finished a piece of which only the bottom was reheated."
+expect = "The bottom takes all the blow."
+
+[[example]]
+name = "shaped a deep neck"
+family = "shape"
+station = "shape"
+builds_on = "neck too deep"
+mistake = "Finished a piece whose neck was cut too deep."
+expect = "The right body on a neck too narrow to hold it."
+
+[[example]]
+name = "shaped a shallow neck"
+family = "shape"
+station = "shape"
+builds_on = "neck too shallow"
+mistake = "Finished a piece whose neck was hardly cut."
+expect = "No shoulder: the blow runs up into the neck."
+
+[[example]]
+name = "shaped too little glass"
+family = "shape"
+station = "shape"
+builds_on = "blew too little glass to size"
+mistake = "Made the whole vase from too light a gather."
+expect = "The right outline with a thin wall."
+pair = "shaped too much glass"
+
+[[example]]
+name = "shaped too much glass"
+family = "shape"
+station = "shape"
+builds_on = "blew too much glass to size"
+mistake = "Made the whole vase from too heavy a gather."
+expect = "The right diameter, heavy, and too long."
+pair = "shaped too little glass"
+

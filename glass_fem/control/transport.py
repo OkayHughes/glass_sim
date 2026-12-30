@@ -41,6 +41,7 @@ class Chain(NamedTuple):
     length: np.ndarray      # (k,) m along the wall
     T: np.ndarray           # (k,) deg C, mean over the ring
     viscosity: np.ndarray   # (k,) Pa.s, mean over the ring: resistance to stretching adds up
+    along: np.ndarray = None    # (k,) m, where the ring sits along the outer face, from the pipe
 
     @property
     def thickness(self):
@@ -69,7 +70,9 @@ def chain(state, glasses, rings=60):
     T = np.einsum("qa,ea->eq", Q.N, state.T[state.tri]).ravel()
     eta = 10.0 ** np.asarray(log10_viscosity(glasses, 0, T))
     pipe = shape.ends(state)[1]
-    _, along = cKDTree(shape.outer_profile(state, 800)).query(np.column_stack([P[:, 0], pipe - P[:, 1]]))
+    face = shape.outer_profile(state, 800)
+    _, along = cKDTree(face).query(np.column_stack([P[:, 0], pipe - P[:, 1]]))
+    arc = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(face, axis=0).T))])[along]
     order = np.argsort(along, kind="stable")
     filled = np.cumsum(w[order]) - 0.5 * w[order]
     ring = np.minimum((filled / w.sum() * rings).astype(int), rings - 1)
@@ -77,7 +80,7 @@ def chain(state, glasses, rings=60):
     V = total(np.ones(len(w)))
     x = np.column_stack([total(P[:, 0]), total(P[:, 1])]) / V[:, None]
     edge = np.vstack([1.5 * x[0] - 0.5 * x[1], 0.5 * (x[1:] + x[:-1]), 1.5 * x[-1] - 0.5 * x[-2]])
-    return Chain(x, V, np.hypot(*np.diff(edge, axis=0).T), total(T) / V, total(eta) / V)
+    return Chain(x, V, np.hypot(*np.diff(edge, axis=0).T), total(T) / V, total(eta) / V, total(arc) / V)
 
 
 def goal_curve(target):

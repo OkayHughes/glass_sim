@@ -1,0 +1,6092 @@
+{
+ "blew a big starter bubble": {
+  "built": true,
+  "carried": {
+   "finished": 1.7923111701503474,
+   "finished_outline_mm": 0.5038455996379133,
+   "finished_wall": 0.4311269832089325,
+   "seconds": 110.3,
+   "stages": {
+    "neck": {
+     "outline_mm": 0.28076689155045675,
+     "score": 1.7406739415482146,
+     "wall": 0.4164231541565806
+    },
+    "reheat": {
+     "outline_mm": 0.24474677011412835,
+     "score": 1.728124520507457,
+     "wall": 0.4128725537118183
+    },
+    "shape": {
+     "outline_mm": 0.5038455996379133,
+     "score": 1.7923111701503474,
+     "wall": 0.4311269832089325
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "glass",
+  "nearest": [
+   "blew too little glass to size",
+   2.3265730617819145
+  ],
+  "norms": {
+   "T mean": -12.881966149144024,
+   "T pattern": 3.563826556103746,
+   "T peak": 19.388544218190077,
+   "T rms": 13.365848704428867,
+   "T skin": 12.75329033269793,
+   "T slope": 1.883823262062692,
+   "T tilt": 2.648320904026874,
+   "air": 0.19180322927963833,
+   "glass": -0.19313826080236504,
+   "length": 0.6244461557968692,
+   "outline max": 0.6328887787143833,
+   "outline mean": 0.21391668898465724,
+   "pressure": 0.03796537568268832,
+   "stiffness mean": -0.056705252550539355,
+   "stiffness pattern": 0.12205835520209476,
+   "stress": 0.0,
+   "turning": 0.9498764726537571,
+   "wall max": 0.3492061773348905,
+   "wall mean": -0.22516304102306084,
+   "wall rms": 0.23069703451248033,
+   "wall tilt": -0.05191888445072475,
+   "widest": -0.03559598074955039,
+   "work": 0.012415550994046981
+  },
+  "seconds": 12.8,
+  "size": 3.8627652160473005,
+  "trouble": []
+ },
+ "blew a cold gather": {
+  "built": true,
+  "carried": {
+   "finished": 0.935828844376251,
+   "finished_outline_mm": 1.7170911953043488,
+   "finished_wall": 0.20582715709476276,
+   "seconds": 127.1,
+   "stages": {
+    "neck": {
+     "outline_mm": 3.8899121918139947,
+     "score": 1.9449560959069971,
+     "wall": 0.19523109509215802
+    },
+    "reheat": {
+     "outline_mm": 4.372277520319838,
+     "score": 2.186138760159919,
+     "wall": 0.206799326101709
+    },
+    "shape": {
+     "outline_mm": 1.7170911953043488,
+     "score": 0.935828844376251,
+     "wall": 0.20582715709476276
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "air",
+  "nearest": [
+   "blew then dawdled",
+   1.9547841039879705
+  ],
+  "norms": {
+   "T mean": -42.576829335311274,
+   "T pattern": 2.6109744500369803,
+   "T peak": 47.85557558338655,
+   "T rms": 42.65681169317474,
+   "T skin": 8.131547450770313,
+   "T slope": 1.5402361714589634,
+   "T tilt": -1.111740342035618,
+   "air": 0.09773920519939854,
+   "glass": -0.0016688064761999273,
+   "length": 3.026035639109269,
+   "outline max": 3.026035639109269,
+   "outline mean": 0.921219367113681,
+   "pressure": 22.0127752533881,
+   "stiffness mean": 1.0227769838996814,
+   "stiffness pattern": 0.12150495953018559,
+   "stress": 0.0,
+   "turning": 3.010577617061291,
+   "wall max": 0.1565074602899644,
+   "wall mean": -0.0410918016549022,
+   "wall rms": 0.0651206968336798,
+   "wall tilt": -0.00499299768875043,
+   "widest": -0.04322707290418948,
+   "work": 0.044007649371608636
+  },
+  "seconds": 13.8,
+  "size": 1.9547841039879705,
+  "trouble": [
+   "blow pressure"
+  ]
+ },
+ "blew a hot gather": {
+  "built": true,
+  "carried": {
+   "finished": 1.0403645200172529,
+   "finished_outline_mm": 1.9830866329866386,
+   "finished_wall": 0.23130293319005357,
+   "seconds": 85.2,
+   "stages": {
+    "neck": {
+     "outline_mm": 4.852433975953252,
+     "score": 2.426216987976626,
+     "wall": 0.4356149863210638
+    },
+    "reheat": {
+     "outline_mm": 3.578236903527328,
+     "score": 1.7891184517636638,
+     "wall": 0.3941785924085164
+    },
+    "shape": {
+     "outline_mm": 1.9830866329866386,
+     "score": 1.0403645200172529,
+     "wall": 0.23130293319005357
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "air",
+  "nearest": [
+   "blew without marvering",
+   1.5508965416200005
+  ],
+  "norms": {
+   "T mean": 53.28810170476517,
+   "T pattern": 3.4482473555120436,
+   "T peak": 60.91794129185803,
+   "T rms": 53.399552368181816,
+   "T skin": -13.993342313148332,
+   "T slope": 1.7856065181261143,
+   "T tilt": 4.316601347414125,
+   "air": -0.15569632825515,
+   "glass": 0.00022764714738495974,
+   "length": -5.028236079330776,
+   "outline max": 5.028236079330776,
+   "outline mean": 1.537446832335181,
+   "pressure": 7.280666011225549,
+   "stiffness mean": -1.074947230127871,
+   "stiffness pattern": 0.1397167826694225,
+   "stress": 0.0,
+   "turning": 4.703892095739308,
+   "wall max": 0.25697425651659306,
+   "wall mean": 0.07739472093000882,
+   "wall rms": 0.11668850440909101,
+   "wall tilt": 0.16481537787121156,
+   "widest": 0.6708028112033387,
+   "work": 0.015347195012504835
+  },
+  "seconds": 14.2,
+  "size": 3.113926565103,
+  "trouble": []
+ },
+ "blew a small starter bubble": {
+  "built": true,
+  "carried": {
+   "finished": 1.2887357985250754,
+   "finished_outline_mm": 0.3227679181071544,
+   "finished_wall": 0.29401159898442475,
+   "seconds": 140.1,
+   "stages": {
+    "neck": {
+     "outline_mm": 0.1804778131281587,
+     "score": 1.279602701989417,
+     "wall": 0.2916500898597534
+    },
+    "reheat": {
+     "outline_mm": 0.17596226292020592,
+     "score": 1.2348245184632252,
+     "wall": 0.2801341840070801
+    },
+    "shape": {
+     "outline_mm": 0.3227679181071544,
+     "score": 1.2887357985250754,
+     "wall": 0.29401159898442475
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "air",
+  "nearest": [
+   "bubble with a chilled skin",
+   2.1487701071802916
+  ],
+  "norms": {
+   "T mean": 4.636624358327234,
+   "T pattern": 3.5496718775068827,
+   "T peak": 10.31475502465355,
+   "T rms": 5.839388313701759,
+   "T skin": -5.173858914766811,
+   "T slope": 2.205829928267371,
+   "T tilt": 0.6349981747177147,
+   "air": -0.08876464235238954,
+   "glass": 0.06584493722472813,
+   "length": -0.2615496206151355,
+   "outline max": 0.2787389067471871,
+   "outline mean": 0.12938631669201928,
+   "pressure": 1.6690192414534977,
+   "stiffness mean": 0.03203161577281123,
+   "stiffness pattern": 0.10940920991337218,
+   "stress": 0.0,
+   "turning": 0.9508971973725258,
+   "wall max": 0.1712554167715959,
+   "wall mean": 0.08259365940481336,
+   "wall rms": 0.09200807051436279,
+   "wall tilt": 0.08147526896673762,
+   "widest": 0.07137330803391045,
+   "work": 0.007744269209828116
+  },
+  "seconds": 15.9,
+  "size": 1.7752928470477907,
+  "trouble": []
+ },
+ "blew after marvering too long": {
+  "built": true,
+  "carried": {
+   "finished": 9.858099356662773,
+   "finished_outline_mm": 19.71619871332555,
+   "finished_wall": 3.001145742905583,
+   "seconds": 153.7,
+   "stages": {
+    "neck": {
+     "outline_mm": 14.522967442409772,
+     "score": 7.917969710198315,
+     "wall": 3.872435632946467
+    },
+    "reheat": {
+     "outline_mm": 14.3762764974539,
+     "score": 7.9860545236144995,
+     "wall": 3.939237192104344
+    },
+    "shape": {
+     "outline_mm": 19.71619871332555,
+     "score": 9.858099356662773,
+     "wall": 3.001145742905583
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "work",
+  "nearest": [
+   "blew very late",
+   27.771406202961085
+  ],
+  "norms": {
+   "T mean": -57.22620701327607,
+   "T pattern": 7.820166641018869,
+   "T peak": 71.38675026052988,
+   "T rms": 57.75806242785184,
+   "T skin": 13.2644106885283,
+   "T slope": 1.9502816964645222,
+   "T tilt": 0.13058618018087265,
+   "air": 0.112144497225392,
+   "glass": 0.0004195846731619699,
+   "length": 12.618667559728479,
+   "outline max": 12.618667559728479,
+   "outline mean": 3.1424663852614434,
+   "pressure": -14.844185657129856,
+   "stiffness mean": 1.9318454126497526,
+   "stiffness pattern": 0.9336312850659135,
+   "stress": 0.0,
+   "turning": 11.900783289073688,
+   "wall max": 0.9001924000070725,
+   "wall mean": 0.053941497378434275,
+   "wall rms": 0.3252278734235746,
+   "wall tilt": 0.661806367186796,
+   "widest": -0.0424894601617834,
+   "work": 4.778731150554054
+  },
+  "seconds": 13.7,
+  "size": 47.787311505540536,
+  "trouble": [
+   "blow pressure"
+  ]
+ },
+ "blew far too much": {
+  "built": true,
+  "carried": {
+   "finished": 1.8559489554301563,
+   "finished_outline_mm": 1.346848203429754,
+   "finished_wall": 0.44945814151791474,
+   "seconds": 129.6,
+   "stages": {
+    "neck": {
+     "outline_mm": 6.305978512412933,
+     "score": 3.152989256206466,
+     "wall": 0.8235493826281975
+    },
+    "reheat": {
+     "outline_mm": 6.855201759106044,
+     "score": 3.427600879553022,
+     "wall": 0.8714121274727751
+    },
+    "shape": {
+     "outline_mm": 1.346848203429754,
+     "score": 1.8559489554301563,
+     "wall": 0.44945814151791474
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "air",
+  "nearest": [
+   "blew too much",
+   8.807240954761244
+  ],
+  "norms": {
+   "T mean": -10.684960532783249,
+   "T pattern": 4.539623551018275,
+   "T peak": 18.506920206885297,
+   "T rms": 11.609330883909523,
+   "T skin": 19.434779913281886,
+   "T slope": 1.1245905927681272,
+   "T tilt": 12.326498297756691,
+   "air": 0.8103970643090346,
+   "glass": -0.00025009759123220806,
+   "length": 4.115183735972937,
+   "outline max": 6.602543145601993,
+   "outline mean": 4.18715299157543,
+   "pressure": -27.39264354183979,
+   "stiffness mean": -0.32028564947155325,
+   "stiffness pattern": 0.07566105367226475,
+   "stress": 0.0,
+   "turning": 7.936664374117467,
+   "wall max": 0.5348171042134687,
+   "wall mean": -0.3850147728997021,
+   "wall rms": 0.39541975884281366,
+   "wall tilt": 0.26793017196733887,
+   "widest": 9.942563455007305,
+   "work": 0.41110397587735986
+  },
+  "seconds": 17.8,
+  "size": 16.20794128618069,
+  "trouble": []
+ },
+ "blew much too little": {
+  "built": true,
+  "carried": {
+   "finished": 1.8709668159199166,
+   "finished_outline_mm": 1.1540617637223052,
+   "finished_wall": 0.4538182382034379,
+   "seconds": 78.7,
+   "stages": {
+    "neck": {
+     "outline_mm": 6.112742021305825,
+     "score": 3.4289265903014474,
+     "wall": 0.985330339267567
+    },
+    "reheat": {
+     "outline_mm": 5.880398925766174,
+     "score": 3.3701431130049446,
+     "wall": 0.9621260850313987
+    },
+    "shape": {
+     "outline_mm": 1.1540617637223052,
+     "score": 1.8709668159199166,
+     "wall": 0.4538182382034379
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "air",
+  "nearest": [
+   "blew too little",
+   19.113823127837676
+  ],
+  "norms": {
+   "T mean": 8.068039945396375,
+   "T pattern": 4.701569221851013,
+   "T peak": 19.497338871433385,
+   "T rms": 9.337988097463407,
+   "T skin": -20.395736866098332,
+   "T slope": 1.6384696953206421,
+   "T tilt": -7.677793207413385,
+   "air": -1.4747015107044932,
+   "glass": -0.0010824228164684837,
+   "length": -3.156409313884903,
+   "outline max": 6.2008145343024,
+   "outline mean": 3.5930994230046993,
+   "pressure": 46.10087090122397,
+   "stiffness mean": 0.47592046915905384,
+   "stiffness pattern": 0.13567126638852414,
+   "stress": 0.0,
+   "turning": 10.18251605979691,
+   "wall max": 0.5646120392277936,
+   "wall mean": 0.44934967622132976,
+   "wall rms": 0.45591820150272083,
+   "wall tilt": -0.2342464091172064,
+   "widest": -7.993573707182213,
+   "work": 0.5669745222580934
+  },
+  "seconds": 13.5,
+  "size": 29.49403021408986,
+  "trouble": []
+ },
+ "blew pipe-down": {
+  "built": true,
+  "carried": {
+   "error": "ValueError: stage 'neck', jack: already within 24.0 mm there (now 20.9 mm)",
+   "seconds": 0.0
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "work",
+  "nearest": [
+   "blew after marvering too long",
+   69.03036904277928
+  ],
+  "norms": {
+   "T mean": -25.60712014921558,
+   "T pattern": 22.86406234430727,
+   "T peak": 76.04026788771898,
+   "T rms": 34.32914139941068,
+   "T skin": 26.099058995355108,
+   "T slope": 2.3893759889688635,
+   "T tilt": 70.82245254896831,
+   "air": 1.5364187899068213,
+   "glass": 0.0016067009784255378,
+   "length": 142.99510295786558,
+   "outline max": 142.99510295786558,
+   "outline mean": 32.940100230048856,
+   "pressure": 173.90862050067517,
+   "stiffness mean": -0.43467025319311403,
+   "stiffness pattern": 0.247748545008021,
+   "stress": 0.0,
+   "turning": 26.135382864373945,
+   "wall max": 2.053236428767472,
+   "wall mean": -0.8371484443882741,
+   "wall rms": 1.0253332560400943,
+   "wall tilt": 1.8832106482867725,
+   "widest": -2.678326557398948,
+   "work": 11.681768054831982
+  },
+  "seconds": 51.4,
+  "size": 116.81768054831981,
+  "trouble": [
+   "blow wall"
+  ]
+ },
+ "blew pipe-up": {
+  "built": true,
+  "carried": {
+   "error": "Rupture: thickness 8.51e-06 m at (r, z) = (0.01536, 0.04511), t=12.933",
+   "seconds": 34.8
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "outline max",
+  "nearest": [
+   "blew then spun too fast",
+   13.433536886383223
+  ],
+  "norms": {
+   "T mean": -3.935561695296827,
+   "T pattern": 3.9403881625301045,
+   "T peak": 11.079499708098865,
+   "T rms": 5.569138598463412,
+   "T skin": 22.533243304623966,
+   "T slope": 1.710578376955011,
+   "T tilt": -2.3979195535349773,
+   "air": -0.23774846118067156,
+   "glass": -0.0022638149080154084,
+   "length": -34.76703247608448,
+   "outline max": 34.76703247608448,
+   "outline mean": 13.532721741160447,
+   "pressure": -3955.8800656424573,
+   "stiffness mean": -0.28223592121884733,
+   "stiffness pattern": 0.30959305555247996,
+   "stress": 0.0,
+   "turning": 51.558121096642225,
+   "wall max": 0.47521025167047753,
+   "wall mean": -0.21062829089677482,
+   "wall rms": 0.25990740505829746,
+   "wall tilt": -0.3295799956796485,
+   "widest": 13.795064811602877,
+   "work": 0.32217001396389894
+  },
+  "seconds": 25.9,
+  "size": 17.38351623804224,
+  "trouble": []
+ },
+ "blew then dawdled": {
+  "built": true,
+  "carried": {
+   "finished": 0.39301162009868224,
+   "finished_outline_mm": 0.47445289168645716,
+   "finished_wall": 0.08177404096759022,
+   "seconds": 88.6,
+   "stages": {
+    "neck": {
+     "outline_mm": 0.8137079027115829,
+     "score": 0.40685395135579144,
+     "wall": 0.05561633593690063
+    },
+    "reheat": {
+     "outline_mm": 0.6710552346453552,
+     "score": 0.33552761732267755,
+     "wall": 0.03722053258380975
+    },
+    "shape": {
+     "outline_mm": 0.47445289168645716,
+     "score": 0.39301162009868224,
+     "wall": 0.08177404096759022
+    }
+   },
+   "trouble": [
+    "jack load"
+   ]
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "stiffness mean",
+  "nearest": [
+   "blew a cold gather",
+   1.9547841039879705
+  ],
+  "norms": {
+   "T mean": -58.216545603699586,
+   "T pattern": 6.141067835853702,
+   "T peak": 66.60558835760617,
+   "T rms": 58.539549846169734,
+   "T skin": 3.0335846780030806,
+   "T slope": 1.7794088525101532,
+   "T tilt": 1.446737078038253,
+   "air": 0.0,
+   "glass": 0.0006014618034699136,
+   "length": -0.8196965156941349,
+   "outline max": 0.8196965156941349,
+   "outline mean": 0.28436301245488255,
+   "pressure": -45.84760924105649,
+   "stiffness mean": 1.7163100375729408,
+   "stiffness pattern": 0.21067038436297428,
+   "stress": 0.0,
+   "turning": 0.8569304246209783,
+   "wall max": 0.04591997708500903,
+   "wall mean": 0.02509742607578903,
+   "wall rms": 0.02657594262523821,
+   "wall tilt": -0.009577607945468055,
+   "widest": -0.30284401564822927,
+   "work": 0.009143388250910017
+  },
+  "seconds": 23.8,
+  "size": 2.4518714822470584,
+  "trouble": []
+ },
+ "blew then let it hang": {
+  "built": true,
+  "carried": {
+   "finished": 2.046561990174514,
+   "finished_outline_mm": 4.093123980349028,
+   "finished_wall": 0.2302251106588331,
+   "seconds": 120.9,
+   "stages": {
+    "neck": {
+     "outline_mm": 9.280492250685006,
+     "score": 4.640246125342503,
+     "wall": 0.1655115901150235
+    },
+    "reheat": {
+     "outline_mm": 8.548542728779578,
+     "score": 4.274271364389788,
+     "wall": 0.16373250627706568
+    },
+    "shape": {
+     "outline_mm": 4.093123980349028,
+     "score": 2.046561990174514,
+     "wall": 0.2302251106588331
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "outline max",
+  "nearest": [
+   "blew a cold gather",
+   4.185181696125667
+  ],
+  "norms": {
+   "T mean": -26.293338672680015,
+   "T pattern": 2.9366162065328845,
+   "T peak": 32.41119423006921,
+   "T rms": 26.456820922036766,
+   "T skin": 5.551770072663203,
+   "T slope": 1.3784832042973214,
+   "T tilt": 3.7660619347138864,
+   "air": 0.0,
+   "glass": 0.0018491745060911248,
+   "length": 11.396399031360604,
+   "outline max": 11.396399031360604,
+   "outline mean": 4.209882368872688,
+   "pressure": -34.832178642522194,
+   "stiffness mean": 0.6441729259653795,
+   "stiffness pattern": 0.09932934826175477,
+   "stress": 0.0,
+   "turning": 10.860306476681593,
+   "wall max": 0.15013647688650644,
+   "wall mean": -0.04129651030122443,
+   "wall rms": 0.06115820748389154,
+   "wall tilt": 0.1160220015962378,
+   "widest": -5.8368736406898964,
+   "work": 0.1512821473113855
+  },
+  "seconds": 21.3,
+  "size": 5.698199515680302,
+  "trouble": []
+ },
+ "blew then spun too fast": {
+  "built": true,
+  "carried": {
+   "finished": 0.8535696507405581,
+   "finished_outline_mm": 1.7071393014811163,
+   "finished_wall": 0.11102826251500694,
+   "seconds": 158.8,
+   "stages": {
+    "neck": {
+     "outline_mm": 5.362363236161739,
+     "score": 2.6811816180808696,
+     "wall": 0.09961547093202561
+    },
+    "reheat": {
+     "outline_mm": 3.6806491975271487,
+     "score": 1.8403245987635741,
+     "wall": 0.07543839497629068
+    },
+    "shape": {
+     "outline_mm": 1.7071393014811163,
+     "score": 0.8535696507405581,
+     "wall": 0.11102826251500694
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "outline max",
+  "nearest": [
+   "blew without marvering",
+   2.3489065036649546
+  ],
+  "norms": {
+   "T mean": -24.523088640371686,
+   "T pattern": 4.510561775338171,
+   "T peak": 31.348478921109404,
+   "T rms": 24.934454956799613,
+   "T skin": 0.4411542145890053,
+   "T slope": 1.395111254917828,
+   "T tilt": 0.633454638246316,
+   "air": 0.0,
+   "glass": -0.001776614046657065,
+   "length": -10.132808551290971,
+   "outline max": 10.132808551290971,
+   "outline mean": 3.6761994962894433,
+   "pressure": -70.66658462799387,
+   "stiffness mean": 0.7120852953076735,
+   "stiffness pattern": 0.1911402775266084,
+   "stress": 0.0,
+   "turning": 11.257510437492558,
+   "wall max": 0.09137053957694381,
+   "wall mean": -0.0044013527947061055,
+   "wall rms": 0.03682057501905807,
+   "wall tilt": 0.00855970661266374,
+   "widest": 6.941487756574216,
+   "work": 0.07887044834015444
+  },
+  "seconds": 18.2,
+  "size": 5.0664042756454855,
+  "trouble": []
+ },
+ "blew too little": {
+  "built": true,
+  "carried": {
+   "finished": 0.9134301295752278,
+   "finished_outline_mm": 0.6845942664206498,
+   "finished_wall": 0.2004374426576372,
+   "seconds": 71.5,
+   "stages": {
+    "neck": {
+     "outline_mm": 2.8912739524490925,
+     "score": 1.4565788068431866,
+     "wall": 0.3381870650240686
+    },
+    "reheat": {
+     "outline_mm": 2.8174342755072352,
+     "score": 1.4412454670810808,
+     "wall": 0.33408957566828096
+    },
+    "shape": {
+     "outline_mm": 0.6845942664206498,
+     "score": 0.9134301295752278,
+     "wall": 0.2004374426576372
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "air",
+  "nearest": [
+   "blew too much glass to size",
+   6.556721811764383
+  ],
+  "norms": {
+   "T mean": 4.243100725100665,
+   "T pattern": 2.7529506438695197,
+   "T peak": 8.28019373992936,
+   "T rms": 5.057928529638531,
+   "T skin": -9.51185300326324,
+   "T slope": 1.365090761448804,
+   "T tilt": -3.7842683243741653,
+   "air": -0.5190103543126093,
+   "glass": 0.0006580537149428925,
+   "length": -1.5758577283064081,
+   "outline max": 2.9496472481301526,
+   "outline mean": 1.7462638188599224,
+   "pressure": 23.09723244799534,
+   "stiffness mean": 0.19834111493862588,
+   "stiffness pattern": 0.08524332693537812,
+   "stress": 0.0,
+   "turning": 4.614955349082775,
+   "wall max": 0.2691009381985264,
+   "wall mean": 0.19996852338808943,
+   "wall rms": 0.20449415761343678,
+   "wall tilt": -0.11838832058431356,
+   "widest": -4.015530136342593,
+   "work": 0.10501801395727155
+  },
+  "seconds": 14.8,
+  "size": 10.380207086252186,
+  "trouble": []
+ },
+ "blew too little glass to size": {
+  "built": true,
+  "carried": {
+   "finished": 2.340670556483391,
+   "finished_outline_mm": 1.9987940885763271,
+   "finished_wall": 0.5970115656177726,
+   "seconds": 91.1,
+   "stages": {
+    "neck": {
+     "outline_mm": 1.996921283538003,
+     "score": 2.376320804404243,
+     "wall": 0.6084390280419443
+    },
+    "reheat": {
+     "outline_mm": 1.9983591934622054,
+     "score": 2.382693612299949,
+     "wall": 0.6104903896451157
+    },
+    "shape": {
+     "outline_mm": 1.9987940885763271,
+     "score": 2.340670556483391,
+     "wall": 0.5970115656177726
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "glass",
+  "nearest": [
+   "blew a big starter bubble",
+   2.3265730617819145
+  ],
+  "norms": {
+   "T mean": -16.315810239987467,
+   "T pattern": 4.889915832153931,
+   "T peak": 23.516369868481547,
+   "T rms": 17.032819515066482,
+   "T skin": 19.210257634355003,
+   "T slope": 1.7803188600257915,
+   "T tilt": 12.782755740591455,
+   "air": 0.20477451609145111,
+   "glass": -0.30946691389146075,
+   "length": 0.342310545857788,
+   "outline max": 2.0,
+   "outline mean": 0.4229074609542998,
+   "pressure": -1.9952980656380532,
+   "stiffness mean": -0.1035798421508741,
+   "stiffness pattern": 0.0956027664224774,
+   "stress": 0.0,
+   "turning": 4.133928256816167,
+   "wall max": 0.4860955314063445,
+   "wall mean": -0.33934077259477047,
+   "wall rms": 0.3517772962319054,
+   "wall tilt": 0.28440898923410185,
+   "widest": -0.04529264818162876,
+   "work": 0.02382551309553477
+  },
+  "seconds": 9.8,
+  "size": 6.189338277829215,
+  "trouble": []
+ },
+ "blew too much": {
+  "built": true,
+  "carried": {
+   "finished": 0.7914761309135154,
+   "finished_outline_mm": 0.6284418472228843,
+   "finished_wall": 0.1715120046762107,
+   "seconds": 103.8,
+   "stages": {
+    "neck": {
+     "outline_mm": 2.6035581076229435,
+     "score": 1.3017790538114715,
+     "wall": 0.29355539572210176
+    },
+    "reheat": {
+     "outline_mm": 2.7324171998111706,
+     "score": 1.3662085999055853,
+     "wall": 0.30812622913208265
+    },
+    "shape": {
+     "outline_mm": 0.6284418472228843,
+     "score": 0.7914761309135154,
+     "wall": 0.1715120046762107
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "air",
+  "nearest": [
+   "blew a big starter bubble",
+   3.840482801083333
+  ],
+  "norms": {
+   "T mean": -3.331035469969237,
+   "T pattern": 3.060207435151901,
+   "T peak": 9.905751101722785,
+   "T rms": 4.5233468635902945,
+   "T skin": 7.06222404572577,
+   "T slope": 2.0442776887777407,
+   "T tilt": 4.547157881081471,
+   "air": 0.3700350165709723,
+   "glass": -0.0011141207481983593,
+   "length": 1.5743793300630609,
+   "outline max": 2.714781014791879,
+   "outline mean": 1.663990511385479,
+   "pressure": -10.575823123566806,
+   "stiffness mean": -0.1783641596185933,
+   "stiffness pattern": 0.07128974585229438,
+   "stress": 0.0,
+   "turning": 3.6389203460038724,
+   "wall max": 0.22409050829314067,
+   "wall mean": -0.16436516550169786,
+   "wall rms": 0.16962401224773535,
+   "wall tilt": 0.10382347271102745,
+   "widest": 3.967624231558789,
+   "work": 0.06925623513128872
+  },
+  "seconds": 17.6,
+  "size": 7.400700331419446,
+  "trouble": []
+ },
+ "blew too much glass to size": {
+  "built": true,
+  "carried": {
+   "finished": 1.8916133504457238,
+   "finished_outline_mm": 3.181537134608524,
+   "finished_wall": 0.459833911626347,
+   "seconds": 96.2,
+   "stages": {
+    "neck": {
+     "outline_mm": 8.443655846222015,
+     "score": 4.221827923111007,
+     "wall": 0.49107100695891776
+    },
+    "reheat": {
+     "outline_mm": 7.4300040566682535,
+     "score": 3.7150020283341267,
+     "wall": 0.4970546677979201
+    },
+    "shape": {
+     "outline_mm": 3.181537134608524,
+     "score": 1.8916133504457238,
+     "wall": 0.459833911626347
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "glass",
+  "nearest": [
+   "blew a small starter bubble",
+   3.907110825993683
+  ],
+  "norms": {
+   "T mean": 6.357010311542291,
+   "T pattern": 3.2042413042781024,
+   "T peak": 11.54873080013624,
+   "T rms": 7.118900367128118,
+   "T skin": -9.942094179579385,
+   "T slope": 1.5696281630535047,
+   "T tilt": -6.778987686450018,
+   "air": -0.19117426372439014,
+   "glass": 0.2612004785244123,
+   "length": 7.329512854606861,
+   "outline max": 7.331889260980677,
+   "outline mean": 2.598744023706779,
+   "pressure": 42.24118530857959,
+   "stiffness mean": 0.20569073705544422,
+   "stiffness pattern": 0.17250645171837317,
+   "stress": 0.0,
+   "turning": 9.3758603812778,
+   "wall max": 0.3282388943582494,
+   "wall mean": 0.2223876820386372,
+   "wall rms": 0.24142150670015963,
+   "wall tilt": -0.2510044313192914,
+   "widest": -0.060614791347203545,
+   "work": 0.11111921715858433
+  },
+  "seconds": 10.5,
+  "size": 5.224009570488246,
+  "trouble": []
+ },
+ "blew very late": {
+  "built": true,
+  "carried": {
+   "finished": 3.3743308722982532,
+   "finished_outline_mm": 4.178122904951378,
+   "finished_wall": 0.9637701557819932,
+   "seconds": 71.5,
+   "stages": {
+    "neck": {
+     "outline_mm": 4.552486642314403,
+     "score": 2.2762433211572013,
+     "wall": 0.469224063343173
+    },
+    "reheat": {
+     "outline_mm": 4.2820751702675866,
+     "score": 2.1410375851337933,
+     "wall": 0.3911577167532642
+    },
+    "shape": {
+     "outline_mm": 4.178122904951378,
+     "score": 3.3743308722982532,
+     "wall": 0.9637701557819932
+    }
+   },
+   "trouble": [
+    "jack load"
+   ]
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "work",
+  "nearest": [
+   "thin bottom hidden by its temperature",
+   8.920160363502626
+  ],
+  "norms": {
+   "T mean": -89.2941000214804,
+   "T pattern": 12.131446247162105,
+   "T peak": 114.3921427396981,
+   "T rms": 90.1144177515115,
+   "T skin": -15.776187008269176,
+   "T slope": 2.6006983583298227,
+   "T tilt": -24.966732301556277,
+   "air": -0.07917653079347833,
+   "glass": -0.004012987656165165,
+   "length": -2.3973179325009406,
+   "outline max": 2.4282508171527124,
+   "outline mean": 1.1008059270455943,
+   "pressure": 4454.660836676339,
+   "stiffness mean": 3.0773263800806996,
+   "stiffness pattern": 0.6663396241301679,
+   "stress": 0.0,
+   "turning": 3.157381002560032,
+   "wall max": 0.26168642426288485,
+   "wall mean": 0.10698778782133493,
+   "wall rms": 0.13329894680061263,
+   "wall tilt": -0.03342841089661277,
+   "widest": -0.6351599811267317,
+   "work": 2.0015905302579453
+  },
+  "seconds": 45.1,
+  "size": 20.01590530257945,
+  "trouble": [
+   "blow pressure"
+  ]
+ },
+ "blew with a hot tip": {
+  "built": true,
+  "carried": {
+   "finished": 5.016247821155031,
+   "finished_outline_mm": 4.875958998619261,
+   "finished_wall": 1.7271294274936357,
+   "seconds": 102.5,
+   "stages": {
+    "neck": {
+     "outline_mm": 4.049390819611294,
+     "score": 4.589805386764641,
+     "wall": 1.5041793532070815
+    },
+    "reheat": {
+     "outline_mm": 4.429422509002836,
+     "score": 4.826864063036129,
+     "wall": 1.6257663928354906
+    },
+    "shape": {
+     "outline_mm": 4.875958998619261,
+     "score": 5.016247821155031,
+     "wall": 1.7271294274936357
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "wall tilt",
+  "nearest": [
+   "blew a big starter bubble",
+   6.327854385805367
+  ],
+  "norms": {
+   "T mean": -14.425109245956858,
+   "T pattern": 4.650439303485767,
+   "T peak": 25.29271394258592,
+   "T rms": 15.156198813462273,
+   "T skin": 23.0094100416394,
+   "T slope": 1.9502628046830333,
+   "T tilt": 8.77172622822522,
+   "air": 0.3223152678518283,
+   "glass": 0.001246244416511815,
+   "length": 4.828493025767107,
+   "outline max": 4.838966615973816,
+   "outline mean": 2.9224733581109312,
+   "pressure": -5.419345074973535,
+   "stiffness mean": 0.4616089569406231,
+   "stiffness pattern": 0.8270308299062739,
+   "stress": 0.0,
+   "turning": 9.202540623375139,
+   "wall max": 0.8647301640572035,
+   "wall mean": -0.09068244127576672,
+   "wall rms": 0.4108886401349578,
+   "wall tilt": -1.3174897616117982,
+   "widest": 0.07955044785205173,
+   "work": 0.5222860379026264
+  },
+  "seconds": 9.7,
+  "size": 6.587448808058991,
+  "trouble": []
+ },
+ "blew without marvering": {
+  "built": true,
+  "carried": {
+   "finished": 0.7956295042294754,
+   "finished_outline_mm": 1.5912590084589509,
+   "finished_wall": 0.17023125679447434,
+   "seconds": 74.4,
+   "stages": {
+    "neck": {
+     "outline_mm": 6.797448564817711,
+     "score": 3.3987242824088555,
+     "wall": 0.2139587620916186
+    },
+    "reheat": {
+     "outline_mm": 3.8868352880934154,
+     "score": 1.9434176440467077,
+     "wall": 0.1778985850803867
+    },
+    "shape": {
+     "outline_mm": 1.5912590084589509,
+     "score": 0.7956295042294754,
+     "wall": 0.17023125679447434
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "outline max",
+  "nearest": [
+   "blew a hot gather",
+   1.5508965416200005
+  ],
+  "norms": {
+   "T mean": 30.89507314763049,
+   "T pattern": 4.324009589462886,
+   "T peak": 39.142518280018976,
+   "T rms": 31.196195340573272,
+   "T skin": 5.099254441989842,
+   "T slope": 1.725841247412055,
+   "T tilt": 8.161088215482803,
+   "air": -0.07815150117414998,
+   "glass": -7.032040341138542e-05,
+   "length": -7.939503325510154,
+   "outline max": 7.939503325510154,
+   "outline mean": 2.4422261305329953,
+   "pressure": 21.754755223621032,
+   "stiffness mean": -0.8684450002456956,
+   "stiffness pattern": 0.22552870076853396,
+   "stress": 0.0,
+   "turning": 9.039373430949308,
+   "wall max": 0.22001138664651904,
+   "wall mean": 0.04679651076104567,
+   "wall rms": 0.12637906136348176,
+   "wall tilt": -0.1419622733082869,
+   "widest": 2.2436747492443065,
+   "work": 0.02371550253515929
+  },
+  "seconds": 7.9,
+  "size": 3.969751662755077,
+  "trouble": []
+ },
+ "blocks held on the belly": {
+  "built": true,
+  "carried": {
+   "finished": 5.463346840668245,
+   "finished_outline_mm": 9.341502130995668,
+   "finished_wall": 1.9822241110621355,
+   "seconds": 88.6,
+   "stages": {
+    "neck": {
+     "outline_mm": 3.403711237513323,
+     "score": 1.7018556187566616,
+     "wall": 0.16830039796409718
+    },
+    "reheat": {
+     "outline_mm": 4.970658537671791,
+     "score": 2.4853292688358954,
+     "wall": 0.15318188059592425
+    },
+    "shape": {
+     "outline_mm": 9.341502130995668,
+     "score": 5.463346840668245,
+     "wall": 1.9822241110621355
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "stiffness pattern",
+  "nearest": [
+   "wet tool near the tip",
+   3.2612049464318993
+  ],
+  "norms": {
+   "T mean": -76.10375928004132,
+   "T pattern": 52.78655482824598,
+   "T peak": 148.86803418868612,
+   "T rms": 92.6185864024597,
+   "T skin": 8.140696073308618,
+   "T slope": 5.502513602168457,
+   "T tilt": -125.27266363522342,
+   "air": 0.0,
+   "glass": 0.0,
+   "length": 0.0,
+   "outline max": 0.0,
+   "outline mean": 0.0,
+   "pressure": 0.0,
+   "stiffness mean": 2.2828434625023295,
+   "stiffness pattern": 1.893301383423411,
+   "stress": 0.0,
+   "turning": 0.0,
+   "wall max": 0.0,
+   "wall mean": 0.0,
+   "wall rms": 0.0,
+   "wall tilt": 0.0,
+   "widest": 0.0,
+   "work": 2.6157732992955486e-29
+  },
+  "seconds": 0.0,
+  "size": 6.31100461141137,
+  "trouble": []
+ },
+ "bubble lost air": {
+  "built": true,
+  "carried": {
+   "finished": 0.6052536873630813,
+   "finished_outline_mm": 0.30069040425735755,
+   "finished_wall": 0.12868217739565835,
+   "seconds": 89.2,
+   "stages": {
+    "neck": {
+     "outline_mm": 2.283614845329597,
+     "score": 1.1418074226647985,
+     "wall": 0.20606657160207753
+    },
+    "reheat": {
+     "outline_mm": 2.1752480849021096,
+     "score": 1.0876240424510548,
+     "wall": 0.21052658617028963
+    },
+    "shape": {
+     "outline_mm": 0.30069040425735755,
+     "score": 0.6052536873630813,
+     "wall": 0.12868217739565835
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "pressure",
+  "nearest": [
+   "blew pipe-up",
+   52.89595232195786
+  ],
+  "norms": {
+   "T mean": 0.0,
+   "T pattern": 0.0,
+   "T peak": 0.0,
+   "T rms": 0.0,
+   "T skin": 0.0,
+   "T slope": 0.0,
+   "T tilt": 0.0,
+   "air": -0.35667494393873245,
+   "glass": 0.0,
+   "length": 0.0,
+   "outline max": 0.0,
+   "outline mean": 0.0,
+   "pressure": -30403.856226621385,
+   "stiffness mean": 0.0,
+   "stiffness pattern": 0.0,
+   "stress": 0.0,
+   "turning": 0.0,
+   "wall max": 0.0,
+   "wall mean": 0.0,
+   "wall rms": 0.0,
+   "wall tilt": 0.0,
+   "widest": 0.0,
+   "work": 1.469675395206156e-30
+  },
+  "seconds": 0.0,
+  "size": 60.80771245324277,
+  "trouble": []
+ },
+ "bubble over-full": {
+  "built": true,
+  "carried": {
+   "finished": 0.10334295805714458,
+   "finished_outline_mm": 0.19680659587488644,
+   "finished_wall": 0.020883666158012563,
+   "seconds": 86.8,
+   "stages": {
+    "neck": {
+     "outline_mm": 0.21102117681126528,
+     "score": 0.14233489439816346,
+     "wall": 0.028876035634161686
+    },
+    "reheat": {
+     "outline_mm": 0.20059010958629442,
+     "score": 0.12445968134742122,
+     "wall": 0.025204327134032117
+    },
+    "shape": {
+     "outline_mm": 0.19680659587488644,
+     "score": 0.10334295805714458,
+     "wall": 0.020883666158012563
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "pressure",
+  "nearest": [
+   "blew too much glass to size",
+   5.996288874707126
+  ],
+  "norms": {
+   "T mean": 0.0,
+   "T pattern": 0.0,
+   "T peak": 0.0,
+   "T rms": 0.0,
+   "T skin": 0.0,
+   "T slope": 0.0,
+   "T tilt": 0.0,
+   "air": 0.02955880224154443,
+   "glass": 0.0,
+   "length": 0.0,
+   "outline max": 0.0,
+   "outline mean": 0.0,
+   "pressure": 3040.385622662143,
+   "stiffness mean": 0.0,
+   "stiffness pattern": 0.0,
+   "stress": 0.0,
+   "turning": 0.0,
+   "wall max": 0.0,
+   "wall mean": 0.0,
+   "wall rms": 0.0,
+   "wall tilt": 0.0,
+   "widest": 0.0,
+   "work": 1.469675395206156e-30
+  },
+  "seconds": 0.0,
+  "size": 6.080771245324286,
+  "trouble": []
+ },
+ "bubble with a chilled skin": {
+  "built": true,
+  "carried": {
+   "finished": 0.247885002357962,
+   "finished_outline_mm": 0.20490201748137485,
+   "finished_wall": 0.05082650323600192,
+   "seconds": 93.0,
+   "stages": {
+    "neck": {
+     "outline_mm": 0.3009510441512058,
+     "score": 0.3060164886756719,
+     "wall": 0.0631150210954045
+    },
+    "reheat": {
+     "outline_mm": 0.18396284993551718,
+     "score": 0.2552636697759772,
+     "wall": 0.05237838789472176
+    },
+    "shape": {
+     "outline_mm": 0.20490201748137485,
+     "score": 0.247885002357962,
+     "wall": 0.05082650323600192
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "T skin",
+  "nearest": [
+   "blew a small starter bubble",
+   2.1487701071802916
+  ],
+  "norms": {
+   "T mean": -1.509903313490213e-14,
+   "T pattern": 4.453028584260582,
+   "T peak": 17.618632328237368,
+   "T rms": 4.453028584260583,
+   "T skin": -48.149261058372645,
+   "T slope": 1.4373055373966415,
+   "T tilt": -7.511090059725267,
+   "air": 0.0,
+   "glass": 0.0,
+   "length": 0.0,
+   "outline max": 0.0,
+   "outline mean": 0.0,
+   "pressure": 0.0,
+   "stiffness mean": 0.9607855432615007,
+   "stiffness pattern": 0.16548776069253257,
+   "stress": 0.0,
+   "turning": 0.0,
+   "wall max": 0.0,
+   "wall mean": 0.0,
+   "wall rms": 0.0,
+   "wall tilt": 0.0,
+   "widest": 0.0,
+   "work": 4.0770649657700646e-30
+  },
+  "seconds": 0.0,
+  "size": 2.407463052918632,
+  "trouble": []
+ },
+ "bubble with a flashed skin": {
+  "built": true,
+  "carried": {
+   "finished": 0.18897289373346357,
+   "finished_outline_mm": 0.19422599535498003,
+   "finished_wall": 0.038517877321423644,
+   "seconds": 89.9,
+   "stages": {
+    "neck": {
+     "outline_mm": 0.33286390018817863,
+     "score": 0.2120514521865298,
+     "wall": 0.04332245617403219
+    },
+    "reheat": {
+     "outline_mm": 0.23349896447448504,
+     "score": 0.1910427133754785,
+     "wall": 0.038947875257313136
+    },
+    "shape": {
+     "outline_mm": 0.19422599535498003,
+     "score": 0.18897289373346357,
+     "wall": 0.038517877321423644
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "T skin",
+  "nearest": [
+   "blew a cold gather",
+   2.16936231726218
+  ],
+  "norms": {
+   "T mean": 1.4654943925052066e-14,
+   "T pattern": 4.453028584260573,
+   "T peak": 17.61863232823714,
+   "T rms": 4.453028584260572,
+   "T skin": 48.14926105837276,
+   "T slope": 1.4373055373966352,
+   "T tilt": 7.511090059725393,
+   "air": 0.0,
+   "glass": 0.0,
+   "length": 0.0,
+   "outline max": 0.0,
+   "outline mean": 0.0,
+   "pressure": 0.0,
+   "stiffness mean": -0.4957766381838446,
+   "stiffness pattern": 0.18466204788371676,
+   "stress": 0.0,
+   "turning": 0.0,
+   "wall max": 0.0,
+   "wall mean": 0.0,
+   "wall rms": 0.0,
+   "wall tilt": 0.0,
+   "widest": 0.0,
+   "work": 8.226551863696844e-31
+  },
+  "seconds": 0.0,
+  "size": 2.407463052918638,
+  "trouble": []
+ },
+ "capped and let it cool": {
+  "built": true,
+  "carried": {
+   "finished": 2.862752012137814,
+   "finished_outline_mm": 5.725504024275628,
+   "finished_wall": 0.18107128890141877,
+   "seconds": 58.4,
+   "stages": {
+    "neck": {
+     "outline_mm": 6.505401757954261,
+     "score": 3.2527008789771306,
+     "wall": 0.20715807193456515
+    },
+    "reheat": {
+     "outline_mm": 6.180234833393722,
+     "score": 3.090117416696861,
+     "wall": 0.16517815373573908
+    },
+    "shape": {
+     "outline_mm": 5.725504024275628,
+     "score": 2.862752012137814,
+     "wall": 0.18107128890141877
+    }
+   },
+   "trouble": [
+    "jack load",
+    "jack log_viscosity"
+   ]
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "work",
+  "nearest": [
+   "blew with a hot tip",
+   6.531848727189081
+  ],
+  "norms": {
+   "T mean": -149.75227451039052,
+   "T pattern": 10.788690473878678,
+   "T peak": 166.0586080282535,
+   "T rms": 150.1403995038528,
+   "T skin": 14.485650387953115,
+   "T slope": 2.3582663931100547,
+   "T tilt": 3.046273409232939,
+   "air": 0.0,
+   "glass": 0.0012454913615385294,
+   "length": -1.1740906354779368,
+   "outline max": 1.1740906354779368,
+   "outline mean": 0.5992578612276604,
+   "pressure": -692.3665091450239,
+   "stiffness mean": 4.873451142927298,
+   "stiffness pattern": 0.4665006160817332,
+   "stress": 0.0,
+   "turning": 0.7382430824647302,
+   "wall max": 0.07869188542711995,
+   "wall mean": 0.0573615048352479,
+   "wall rms": 0.05784268994497793,
+   "wall tilt": -0.011120016173982039,
+   "widest": -0.8729651142070984,
+   "work": 0.9223414071947904
+  },
+  "seconds": 37.9,
+  "size": 9.223414071947904,
+  "trouble": []
+ },
+ "chilled, then flashed back": {
+  "built": true,
+  "carried": {
+   "finished": 0.637001523841656,
+   "finished_outline_mm": 0.41709431168443106,
+   "finished_wall": 0.13587162161171862,
+   "seconds": 157.2,
+   "stages": {
+    "neck": {
+     "outline_mm": 0.9449190602142596,
+     "score": 0.4916000082307949,
+     "wall": 0.1033157914936944
+    },
+    "reheat": {
+     "outline_mm": 0.43602754283041145,
+     "score": 0.4505388860708036,
+     "wall": 0.09429221711646751
+    },
+    "shape": {
+     "outline_mm": 0.41709431168443106,
+     "score": 0.637001523841656,
+     "wall": 0.13587162161171862
+    }
+   },
+   "trouble": [
+    "jack load"
+   ]
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "T skin",
+  "nearest": [
+   "bubble with a flashed skin",
+   2.9117377616108855
+  ],
+  "norms": {
+   "T mean": -58.55241572614928,
+   "T pattern": 8.087812668090804,
+   "T peak": 83.66498273305046,
+   "T rms": 59.10835897842151,
+   "T skin": 106.38401629059047,
+   "T slope": 1.7206246521967503,
+   "T tilt": 19.70111164434821,
+   "air": 0.0,
+   "glass": 0.0009947709367075731,
+   "length": -1.2940907425154844,
+   "outline max": 1.2940907425154844,
+   "outline mean": 0.5198196929626561,
+   "pressure": 40.88013807893731,
+   "stiffness mean": 1.0074982158078112,
+   "stiffness pattern": 0.31170399623588857,
+   "stress": 0.0,
+   "turning": 1.0511524802077812,
+   "wall max": 0.06881335603157564,
+   "wall mean": 0.04761180709496514,
+   "wall rms": 0.04833862599532908,
+   "wall tilt": -0.01169102250537884,
+   "widest": -0.6437776938791537,
+   "work": 0.015996508638595797
+  },
+  "seconds": 35.4,
+  "size": 5.319200814529523,
+  "trouble": []
+ },
+ "cold moile": {
+  "built": true,
+  "carried": {
+   "finished": 1.9590796010727245,
+   "finished_outline_mm": 3.918159202145449,
+   "finished_wall": 0.0932696704702558,
+   "seconds": 70.8,
+   "stages": {
+    "neck": {
+     "outline_mm": 4.318450307148673,
+     "score": 2.1592251535743365,
+     "wall": 0.08542760064160371
+    },
+    "reheat": {
+     "outline_mm": 4.2268536537846515,
+     "score": 2.1134268268923257,
+     "wall": 0.08844919562579934
+    },
+    "shape": {
+     "outline_mm": 3.918159202145449,
+     "score": 1.9590796010727245,
+     "wall": 0.0932696704702558
+    }
+   },
+   "trouble": [
+    "jack load"
+   ]
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "stiffness pattern",
+  "nearest": [
+   "wet tool on the shoulder",
+   1.6035710637247136
+  ],
+  "norms": {
+   "T mean": -25.74115390930137,
+   "T pattern": 47.96144005343858,
+   "T peak": 146.18164225042426,
+   "T rms": 54.4325889204429,
+   "T skin": 3.6744420687948605,
+   "T slope": 6.310397332173344,
+   "T tilt": 122.67971128191815,
+   "air": 0.0,
+   "glass": 0.0,
+   "length": 0.0,
+   "outline max": 0.0,
+   "outline mean": 0.0,
+   "pressure": 0.0,
+   "stiffness mean": 0.00010586466677591996,
+   "stiffness pattern": 1.7246420559267446,
+   "stress": 0.0,
+   "turning": 0.0,
+   "wall max": 0.0,
+   "wall mean": 0.0,
+   "wall rms": 0.0,
+   "wall tilt": 0.0,
+   "widest": 0.0,
+   "work": 3.1283097756580477e-30
+  },
+  "seconds": 0.0,
+  "size": 5.748806853089149,
+  "trouble": []
+ },
+ "dawdled a long time before marvering": {
+  "built": true,
+  "carried": {
+   "finished": 2.3024281785017036,
+   "finished_outline_mm": 4.604856357003407,
+   "finished_wall": 0.2526649842287927,
+   "seconds": 56.6,
+   "stages": {
+    "first blow": {
+     "outline_mm": 6.2693435147788295,
+     "score": 3.1346717573894143,
+     "wall": 0.6086880205646414
+    },
+    "marver": {
+     "outline_mm": 5.75136514358141,
+     "score": 2.8756825717907044,
+     "wall": 0.31277547201941003
+    },
+    "neck": {
+     "outline_mm": 6.212852654931517,
+     "score": 3.1064263274657584,
+     "wall": 0.7304284914816899
+    },
+    "reheat": {
+     "outline_mm": 5.0397646649467935,
+     "score": 2.5875072064198927,
+     "wall": 0.677830250761617
+    },
+    "shape": {
+     "outline_mm": 4.604856357003407,
+     "score": 2.3024281785017036,
+     "wall": 0.2526649842287927
+    }
+   },
+   "trouble": [
+    "blow pressure",
+    "jack load",
+    "jack log_viscosity",
+    "marver log_viscosity"
+   ]
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "stiffness mean",
+  "nearest": [
+   "dawdled before marvering",
+   3.9943279822539663
+  ],
+  "norms": {
+   "T mean": -131.53546035536834,
+   "T pattern": 12.001326066245756,
+   "T peak": 153.7682678108025,
+   "T rms": 132.08182750949138,
+   "T skin": -117.68940332949865,
+   "T slope": 3.579586660062612,
+   "T tilt": -34.32739431634967,
+   "air": 0.0,
+   "glass": 7.649985604542893e-05,
+   "length": -3.6000510738877916,
+   "outline max": 3.6000510738877916,
+   "outline mean": 1.4260115194810323,
+   "pressure": 60.653374107118,
+   "stiffness mean": 4.504524771512028,
+   "stiffness pattern": 0.4328297427554627,
+   "stress": 0.0,
+   "turning": 3.7332783235249143,
+   "wall max": 0.10974452593389959,
+   "wall mean": 0.044706149457535746,
+   "wall rms": 0.057793874915955695,
+   "wall tilt": 0.1027223117159609,
+   "widest": 2.1422708648121818,
+   "work": 0.30525711274634254
+  },
+  "seconds": 31.4,
+  "size": 6.435035387874326,
+  "trouble": []
+ },
+ "dawdled before marvering": {
+  "built": true,
+  "carried": {
+   "finished": 2.8276970061076696,
+   "finished_outline_mm": 5.655394012215339,
+   "finished_wall": 0.6267028395713964,
+   "seconds": 95.5,
+   "stages": {
+    "first blow": {
+     "outline_mm": 7.906089752118468,
+     "score": 3.953044876059234,
+     "wall": 0.6108634249517773
+    },
+    "marver": {
+     "outline_mm": 1.0925877405509028,
+     "score": 0.5462938702754514,
+     "wall": 0.07212480068258921
+    },
+    "neck": {
+     "outline_mm": 10.018418292878376,
+     "score": 5.009209146439187,
+     "wall": 0.96514929568225
+    },
+    "reheat": {
+     "outline_mm": 10.676668959771881,
+     "score": 5.3383344798859405,
+     "wall": 0.9850624610069781
+    },
+    "shape": {
+     "outline_mm": 5.655394012215339,
+     "score": 2.8276970061076696,
+     "wall": 0.6267028395713964
+    }
+   },
+   "trouble": [
+    "blow pressure"
+   ]
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "T skin",
+  "nearest": [
+   "gather with a cold skin",
+   3.1469096899998585
+  ],
+  "norms": {
+   "T mean": -52.30144374417136,
+   "T pattern": 5.652112275505843,
+   "T peak": 62.59217167823442,
+   "T rms": 52.60596345377247,
+   "T skin": -102.87737059293886,
+   "T slope": 1.8655130543957776,
+   "T tilt": -15.66334609183411,
+   "air": 0.0,
+   "glass": -0.00017346505271667568,
+   "length": -2.8560193797795703,
+   "outline max": 2.8560193797795703,
+   "outline mean": 1.1287031952609432,
+   "pressure": 78.68100615151343,
+   "stiffness mean": 1.7084951839342515,
+   "stiffness pattern": 0.19089825993526724,
+   "stress": 0.0,
+   "turning": 2.8971759506728487,
+   "wall max": 0.08627941206027287,
+   "wall mean": 0.033228165572605536,
+   "wall rms": 0.039782890499550944,
+   "wall tilt": 0.05688646867704059,
+   "widest": 1.6699694858693868,
+   "work": 0.009601626974942592
+  },
+  "seconds": 12.5,
+  "size": 5.143868529646943,
+  "trouble": []
+ },
+ "double jack line": {
+  "built": true,
+  "carried": {
+   "finished": 1.7097954877212687,
+   "finished_outline_mm": 3.4195909754425373,
+   "finished_wall": 0.21711984401794596,
+   "seconds": 101.2,
+   "stages": {
+    "reheat": {
+     "outline_mm": 4.478658777726803,
+     "score": 2.2393293888634016,
+     "wall": 0.07618642404527587
+    },
+    "shape": {
+     "outline_mm": 3.4195909754425373,
+     "score": 1.7097954877212687,
+     "wall": 0.21711984401794596
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "turning",
+  "nearest": [
+   "neck too deep",
+   2.4711722697525333
+  ],
+  "norms": {
+   "T mean": -12.271450508661424,
+   "T pattern": 4.394492980560387,
+   "T peak": 19.80830283057776,
+   "T rms": 13.034571958553961,
+   "T skin": 3.7781466669323436,
+   "T slope": 2.8131894796041017,
+   "T tilt": -1.4127545501157677,
+   "air": 0.0,
+   "glass": 0.0007539519000726527,
+   "length": 4.816592274064675,
+   "outline max": 5.776665152899565,
+   "outline mean": 2.609940753840224,
+   "pressure": 2.099617290048627,
+   "stiffness mean": 0.3101777387061825,
+   "stiffness pattern": 0.14438044206905762,
+   "stress": 0.0,
+   "turning": 10.260577170998431,
+   "wall max": 0.12906149033189407,
+   "wall mean": -0.014341291943530279,
+   "wall rms": 0.04046018238895689,
+   "wall tilt": 0.03514283489880865,
+   "widest": -0.911506585066453,
+   "work": 0.1387019519892965
+  },
+  "seconds": 41.5,
+  "size": 3.42019239033281,
+  "trouble": []
+ },
+ "final blow too big": {
+  "built": true,
+  "carried": {
+   "finished": 3.2990130981274493,
+   "finished_outline_mm": 6.5980261962548985,
+   "finished_wall": 0.4471745126401522,
+   "seconds": 0.0,
+   "stages": {},
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "work",
+  "nearest": [
+   "shaped pipe-down",
+   5.638743574927345
+  ],
+  "norms": {
+   "T mean": -14.621554745216944,
+   "T pattern": 9.21624804048344,
+   "T peak": 24.83922656020968,
+   "T rms": 17.283781157810665,
+   "T skin": 12.094289755421073,
+   "T slope": 0.7692202848349246,
+   "T tilt": -29.04932677519697,
+   "air": 0.4515719907560635,
+   "glass": 0.0005149361121795733,
+   "length": 6.261496730315952,
+   "outline max": 6.596197260362445,
+   "outline mean": 3.374502014743555,
+   "pressure": 108.47311055050523,
+   "stiffness mean": 0.2367736967811233,
+   "stiffness pattern": 0.1549508009260439,
+   "stress": 0.0,
+   "turning": 2.7363443264061575,
+   "wall max": 0.34294194316276616,
+   "wall mean": -0.22157205309693886,
+   "wall rms": 0.25407562412681983,
+   "wall tilt": -0.3980294556256097,
+   "widest": 6.623417680248621,
+   "work": 3.3311738387765275
+  },
+  "seconds": 83.5,
+  "size": 33.311738387765274,
+  "trouble": []
+ },
+ "final blow too hard": {
+  "built": true,
+  "carried": {
+   "finished": 0.25242603621041315,
+   "finished_outline_mm": 0.5048520724208263,
+   "finished_wall": 0.024919606430374372,
+   "seconds": 0.0,
+   "stages": {},
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "stiffness mean",
+  "nearest": [
+   "paddled before blowing",
+   1.4720628163844727
+  ],
+  "norms": {
+   "T mean": 20.897883440787815,
+   "T pattern": 5.1605403446322535,
+   "T peak": 26.608167824667134,
+   "T rms": 21.525629118642055,
+   "T skin": -1.3843417941237703,
+   "T slope": 0.512615334410689,
+   "T tilt": 14.627346836460168,
+   "air": 0.004913605106393353,
+   "glass": 0.0001228796650647375,
+   "length": 0.39036455195924635,
+   "outline max": 0.5048520724208263,
+   "outline mean": 0.1860500888765743,
+   "pressure": 66.98259716009488,
+   "stiffness mean": -0.7506614093360834,
+   "stiffness pattern": 0.16202899326656012,
+   "stress": 0.0,
+   "turning": 0.438958277475019,
+   "wall max": 0.03457785332330677,
+   "wall mean": -0.01244265534099259,
+   "wall rms": 0.01845462891857574,
+   "wall tilt": -0.023689290518014786,
+   "widest": 0.374934988329724,
+   "work": 0.0046334601988676175
+  },
+  "seconds": 60.9,
+  "size": 1.0723734419086906,
+  "trouble": []
+ },
+ "final blow too small": {
+  "built": true,
+  "carried": {
+   "finished": 2.682917169468201,
+   "finished_outline_mm": 5.365834338936402,
+   "finished_wall": 0.4436803961778024,
+   "seconds": 0.0,
+   "stages": {},
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "work",
+  "nearest": [
+   "shaped a shallow neck",
+   9.52384855773678
+  ],
+  "norms": {
+   "T mean": 12.264747584988529,
+   "T pattern": 7.460990871549389,
+   "T peak": 21.946654381241842,
+   "T rms": 14.35584961292174,
+   "T skin": -11.727055030564088,
+   "T slope": 0.6628299262980788,
+   "T tilt": 22.91893130943394,
+   "air": -0.4715999709927068,
+   "glass": 0.0006669741290714442,
+   "length": -5.171346632613316,
+   "outline max": 5.37467661624429,
+   "outline mean": 2.850386454956387,
+   "pressure": 8.102948922503856,
+   "stiffness mean": -0.022992439551427952,
+   "stiffness pattern": 0.065165110803527,
+   "stress": 0.0,
+   "turning": 2.591937052338918,
+   "wall max": 0.3570458809323403,
+   "wall mean": 0.23178324673082992,
+   "wall rms": 0.2623623503653525,
+   "wall tilt": 0.3897772187777794,
+   "widest": -5.664613057688866,
+   "work": 1.3453607384514386
+  },
+  "seconds": 74.7,
+  "size": 13.453607384514385,
+  "trouble": []
+ },
+ "flashed the tip only": {
+  "built": true,
+  "carried": {
+   "finished": 2.5344699815419163,
+   "finished_outline_mm": 1.974750697264212,
+   "finished_wall": 0.6601268187843178,
+   "seconds": 101.6,
+   "stages": {
+    "neck": {
+     "outline_mm": 0.8691704662394333,
+     "score": 0.6320610006464629,
+     "wall": 0.13474981591503124
+    },
+    "reheat": {
+     "outline_mm": 1.1342094139229,
+     "score": 0.56710470696145,
+     "wall": 0.10299627905629867
+    },
+    "shape": {
+     "outline_mm": 1.974750697264212,
+     "score": 2.5344699815419163,
+     "wall": 0.6601268187843178
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "stiffness pattern",
+  "nearest": [
+   "bubble with a flashed skin",
+   2.172100990501337
+  ],
+  "norms": {
+   "T mean": -3.7534742004574886,
+   "T pattern": 27.224945669899142,
+   "T peak": 47.618047395734834,
+   "T rms": 27.482471419114766,
+   "T skin": 7.9464473993812135,
+   "T slope": 1.7399368215619258,
+   "T tilt": 94.39512967977886,
+   "air": 0.0,
+   "glass": 0.0,
+   "length": 0.0,
+   "outline max": 0.0,
+   "outline mean": 0.0,
+   "pressure": 0.0,
+   "stiffness mean": 0.07762976547595044,
+   "stiffness pattern": 0.7327241792724652,
+   "stress": 0.0,
+   "turning": 0.0,
+   "wall max": 0.0,
+   "wall mean": 0.0,
+   "wall rms": 0.0,
+   "wall tilt": 0.0,
+   "widest": 0.0,
+   "work": 7.2058129356412055e-31
+  },
+  "seconds": 0.0,
+  "size": 2.442413930908218,
+  "trouble": []
+ },
+ "gather cold at the tip": {
+  "built": true,
+  "carried": {
+   "finished": 4.302459952026001,
+   "finished_outline_mm": 2.8956933196511643,
+   "finished_wall": 1.364323632146864,
+   "seconds": 125.0,
+   "stages": {
+    "first blow": {
+     "outline_mm": 2.368338328381136,
+     "score": 2.4505583417209227,
+     "wall": 0.6324985081825698
+    },
+    "marver": {
+     "outline_mm": 0.5642494037443702,
+     "score": 0.29287808038193525,
+     "wall": 0.060325160291630604
+    },
+    "neck": {
+     "outline_mm": 4.281142282289837,
+     "score": 2.6994425704295177,
+     "wall": 0.7158155622550539
+    },
+    "reheat": {
+     "outline_mm": 4.876631163262252,
+     "score": 2.766380168386242,
+     "wall": 0.7389405242696644
+    },
+    "shape": {
+     "outline_mm": 2.8956933196511643,
+     "score": 4.302459952026001,
+     "wall": 1.364323632146864
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "T tilt",
+  "nearest": [
+   "gather with a cold skin",
+   1.6435956124805347
+  ],
+  "norms": {
+   "T mean": 3.532456134959406,
+   "T pattern": 21.17675305809252,
+   "T peak": 38.17976613240694,
+   "T rms": 21.469352957852344,
+   "T skin": -9.846801363407394,
+   "T slope": 1.6752638866375311,
+   "T tilt": -73.44494048613771,
+   "air": 0.0,
+   "glass": 0.0,
+   "length": 0.0,
+   "outline max": 0.0,
+   "outline mean": 0.0,
+   "pressure": 0.0,
+   "stiffness mean": -0.07204455778689436,
+   "stiffness pattern": 0.41293779690648796,
+   "stress": 0.0,
+   "turning": 0.0,
+   "wall max": 0.0,
+   "wall mean": 0.0,
+   "wall rms": 0.0,
+   "wall tilt": 0.0,
+   "widest": 0.0,
+   "work": 3.864611481060476e-30
+  },
+  "seconds": 0.0,
+  "size": 1.8361235121534427,
+  "trouble": []
+ },
+ "gather hot at the tip": {
+  "built": true,
+  "carried": {
+   "finished": 8.197162728928992,
+   "finished_outline_mm": 6.815602869675621,
+   "finished_wall": 4.152245019406405,
+   "seconds": 163.7,
+   "stages": {
+    "first blow": {
+     "outline_mm": 8.273352470469243,
+     "score": 8.16737509679923,
+     "wall": 4.121641634302915
+    },
+    "marver": {
+     "outline_mm": 0.6951367767570527,
+     "score": 0.5469065370672289,
+     "wall": 0.11558765109284029
+    },
+    "neck": {
+     "outline_mm": 6.810527226201794,
+     "score": 7.859590908585147,
+     "wall": 3.8158770669588336
+    },
+    "reheat": {
+     "outline_mm": 6.301822136319563,
+     "score": 7.999079499824049,
+     "wall": 3.95212065488246
+    },
+    "shape": {
+     "outline_mm": 6.815602869675621,
+     "score": 8.197162728928992,
+     "wall": 4.152245019406405
+    }
+   },
+   "trouble": [
+    "paddle log_viscosity"
+   ]
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "T tilt",
+  "nearest": [
+   "gather with a cold core",
+   1.6435956124805335
+  ],
+  "norms": {
+   "T mean": -3.5324561349594803,
+   "T pattern": 21.176753058092586,
+   "T peak": 38.17976613240637,
+   "T rms": 21.46935295785242,
+   "T skin": 9.846801363407735,
+   "T slope": 1.6752638866375222,
+   "T tilt": 73.44494048613794,
+   "air": 0.0,
+   "glass": 0.0,
+   "length": 0.0,
+   "outline max": 0.0,
+   "outline mean": 0.0,
+   "pressure": 0.0,
+   "stiffness mean": 0.07332808759664733,
+   "stiffness pattern": 0.4181154741386763,
+   "stress": 0.0,
+   "turning": 0.0,
+   "wall max": 0.0,
+   "wall mean": 0.0,
+   "wall rms": 0.0,
+   "wall tilt": 0.0,
+   "widest": 0.0,
+   "work": 1.1507522091146978e-30
+  },
+  "seconds": 0.0,
+  "size": 1.8361235121534485,
+  "trouble": []
+ },
+ "gather run long": {
+  "built": true,
+  "carried": {
+   "finished": 1.1496896471128433,
+   "finished_outline_mm": 1.9747475250759852,
+   "finished_wall": 0.25852189032459605,
+   "seconds": 64.5,
+   "stages": {
+    "first blow": {
+     "outline_mm": 2.7882517136894265,
+     "score": 1.8069935288489607,
+     "wall": 0.4353356234033655
+    },
+    "marver": {
+     "outline_mm": 6.439378162798447,
+     "score": 3.2196890813992236,
+     "wall": 0.23766440027398333
+    },
+    "neck": {
+     "outline_mm": 1.980728551903353,
+     "score": 1.6729898500602949,
+     "wall": 0.3973784842243478
+    },
+    "reheat": {
+     "outline_mm": 1.9784152758885394,
+     "score": 1.689146920738882,
+     "wall": 0.4019012964152273
+    },
+    "shape": {
+     "outline_mm": 1.9747475250759852,
+     "score": 1.1496896471128433,
+     "wall": 0.25852189032459605
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "air",
+  "nearest": [
+   "too little glass",
+   6.000000000000005
+  ],
+  "norms": {
+   "T mean": 1.1226638715298019e-14,
+   "T pattern": 2.714275320785944e-13,
+   "T peak": 6.821210263296962e-13,
+   "T rms": 2.7165960794185103e-13,
+   "T skin": -1.1368683772161603e-13,
+   "T slope": 1.4371556502926533e-13,
+   "T tilt": 2.1682523331780234e-13,
+   "air": 0.3420047541909387,
+   "glass": -0.062024238093860824,
+   "length": 12.00000000000001,
+   "outline max": 12.00000000000001,
+   "outline mean": 3.618968949352851,
+   "pressure": -0.16700825188308954,
+   "stiffness mean": -0.19601736909233178,
+   "stiffness pattern": 0.030979980616493995,
+   "stress": 0.0,
+   "turning": 5.3870204286145835,
+   "wall max": 0.23076082768954384,
+   "wall mean": -0.19072512318406093,
+   "wall rms": 0.19336146028055146,
+   "wall tilt": 0.06700930351844121,
+   "widest": -3.9999999999999964,
+   "work": 0.015364892911532695
+  },
+  "seconds": 0.1,
+  "size": 6.840095083818773,
+  "trouble": []
+ },
+ "gather squat": {
+  "built": true,
+  "carried": {
+   "finished": 4.5573881689400455,
+   "finished_outline_mm": 2.612692095260951,
+   "finished_wall": 1.487996165773712,
+   "seconds": 97.9,
+   "stages": {
+    "first blow": {
+     "outline_mm": 5.2122490228632765,
+     "score": 5.0026898940954885,
+     "wall": 1.7197445999418524
+    },
+    "marver": {
+     "outline_mm": 2.9376641441644367,
+     "score": 1.4688320720822183,
+     "wall": 0.24494900904505545
+    },
+    "neck": {
+     "outline_mm": 3.962750461689868,
+     "score": 5.003051814311253,
+     "wall": 1.7199414731774938
+    },
+    "reheat": {
+     "outline_mm": 3.9067692215398613,
+     "score": 5.202792656635491,
+     "wall": 1.830797662064776
+    },
+    "shape": {
+     "outline_mm": 2.612692095260951,
+     "score": 4.5573881689400455,
+     "wall": 1.487996165773712
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "air",
+  "nearest": [
+   "too much glass",
+   5.685030747099835
+  ],
+  "norms": {
+   "T mean": -1.2538682203397132e-13,
+   "T pattern": 2.5633553801102136e-13,
+   "T peak": 5.684341886080801e-13,
+   "T rms": 2.8535900754519484e-13,
+   "T skin": 0.0,
+   "T slope": 1.5722371134606205e-13,
+   "T tilt": 7.136588481966471e-14,
+   "air": -0.3442695470812448,
+   "glass": 0.042921304781763175,
+   "length": -7.999999999999993,
+   "outline max": 7.999999999999993,
+   "outline mean": 3.188986396408947,
+   "pressure": 0.23695002996828407,
+   "stiffness mean": 0.1610215521838011,
+   "stiffness pattern": 0.04393380029800691,
+   "stress": 0.0,
+   "turning": 5.758342571939138,
+   "wall max": 0.20027322303888642,
+   "wall mean": 0.1416167431478735,
+   "wall rms": 0.14766614653474863,
+   "wall tilt": -0.07027037727616559,
+   "widest": 4.0000000000000036,
+   "work": 0.012009883341588772
+  },
+  "seconds": 0.1,
+  "size": 6.8853909416248955,
+  "trouble": []
+ },
+ "gather too cold": {
+  "built": true,
+  "carried": {
+   "finished": 0.9318378984726007,
+   "finished_outline_mm": 1.7209337849434723,
+   "finished_wall": 0.20486506292179874,
+   "seconds": 97.3,
+   "stages": {
+    "first blow": {
+     "outline_mm": 3.0312957471796476,
+     "score": 1.5156478735898238,
+     "wall": 0.19433625572019964
+    },
+    "marver": {
+     "outline_mm": 0.4984717393105492,
+     "score": 0.24923586965527458,
+     "wall": 0.031403798611176384
+    },
+    "neck": {
+     "outline_mm": 3.8838415771633854,
+     "score": 1.9419207885816927,
+     "wall": 0.19540851569150705
+    },
+    "reheat": {
+     "outline_mm": 4.3667048036987035,
+     "score": 2.1833524018493518,
+     "wall": 0.20679859201024073
+    },
+    "shape": {
+     "outline_mm": 1.7209337849434723,
+     "score": 0.9318378984726007,
+     "wall": 0.20486506292179874
+    }
+   },
+   "trouble": [
+    "blow pressure"
+   ]
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "stiffness mean",
+  "nearest": [
+   "gather cold at the tip",
+   1.8361235121534447
+  ],
+  "norms": {
+   "T mean": -50.00000000000002,
+   "T pattern": 1.999051270148515e-13,
+   "T peak": 50.00000000000034,
+   "T rms": 50.00000000000003,
+   "T skin": 0.0,
+   "T slope": 1.2889733358764509e-13,
+   "T tilt": 8.081420576712207e-14,
+   "air": 0.04071726393957788,
+   "glass": 0.0,
+   "length": 0.0,
+   "outline max": 0.0,
+   "outline mean": 0.0,
+   "pressure": 0.0,
+   "stiffness mean": 1.0413457623454456,
+   "stiffness pattern": 4.1540741810552243e-16,
+   "stress": 0.0,
+   "turning": 0.0,
+   "wall max": 0.0,
+   "wall mean": 0.0,
+   "wall rms": 0.0,
+   "wall tilt": 0.0,
+   "widest": 0.0,
+   "work": 5.768153573063915e-30
+  },
+  "seconds": 0.1,
+  "size": 1.4876368033506366,
+  "trouble": []
+ },
+ "gather too hot": {
+  "built": true,
+  "carried": {
+   "finished": 1.0519476183492056,
+   "finished_outline_mm": 1.98082295427067,
+   "finished_wall": 0.234158700366391,
+   "seconds": 69.0,
+   "stages": {
+    "first blow": {
+     "outline_mm": 5.028236079330769,
+     "score": 2.5141180396653846,
+     "wall": 0.4789688021140115
+    },
+    "marver": {
+     "outline_mm": 1.0018724755445005,
+     "score": 0.6647584149176972,
+     "wall": 0.1421948095522121
+    },
+    "neck": {
+     "outline_mm": 4.849387672880234,
+     "score": 2.424693836440117,
+     "wall": 0.4358967002349583
+    },
+    "reheat": {
+     "outline_mm": 3.5752727942019447,
+     "score": 1.7876363971009723,
+     "wall": 0.3943622179468813
+    },
+    "shape": {
+     "outline_mm": 1.98082295427067,
+     "score": 1.0519476183492056,
+     "wall": 0.234158700366391
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "stiffness mean",
+  "nearest": [
+   "gather hot at the tip",
+   1.836123512153441
+  ],
+  "norms": {
+   "T mean": 59.999999999999986,
+   "T pattern": 2.8544316693766415e-13,
+   "T peak": 60.000000000000796,
+   "T rms": 59.999999999999986,
+   "T skin": 1.1368683772161603e-13,
+   "T slope": 1.2714316639769492e-13,
+   "T tilt": 3.0149915228503236e-13,
+   "air": -0.04676844955048261,
+   "glass": 0.0,
+   "length": 0.0,
+   "outline max": 0.0,
+   "outline mean": 0.0,
+   "pressure": 0.0,
+   "stiffness mean": -1.0958265540169279,
+   "stiffness pattern": 3.060673659425244e-16,
+   "stress": 0.0,
+   "turning": 0.0,
+   "wall max": 0.0,
+   "wall mean": 0.0,
+   "wall rms": 0.0,
+   "wall tilt": 0.0,
+   "widest": 0.0,
+   "work": 6.80572929804203e-31
+  },
+  "seconds": 0.1,
+  "size": 1.5654665057384685,
+  "trouble": []
+ },
+ "gather with a cold core": {
+  "built": true,
+  "carried": {
+   "finished": 0.43642399131421833,
+   "finished_outline_mm": 0.24709231522861386,
+   "finished_wall": 0.09120740944314609,
+   "seconds": 100.4,
+   "stages": {
+    "first blow": {
+     "outline_mm": 1.662868420381998,
+     "score": 0.831434210190999,
+     "wall": 0.14768012135269126
+    },
+    "marver": {
+     "outline_mm": 0.2911919106146886,
+     "score": 0.16445143462594697,
+     "wall": 0.03343715145384829
+    },
+    "neck": {
+     "outline_mm": 1.6009956009499435,
+     "score": 0.8004978004749718,
+     "wall": 0.12507206732823528
+    },
+    "reheat": {
+     "outline_mm": 0.7859894508076837,
+     "score": 0.5093195290858307,
+     "wall": 0.10723277353407121
+    },
+    "shape": {
+     "outline_mm": 0.24709231522861386,
+     "score": 0.43642399131421833,
+     "wall": 0.09120740944314609
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "T skin",
+  "nearest": [
+   "gather hot at the tip",
+   1.6435956124805335
+  ],
+  "norms": {
+   "T mean": 1.5182299861749016e-14,
+   "T pattern": 2.88625843384058,
+   "T peak": 6.088218905503481,
+   "T rms": 2.8862584338405797,
+   "T skin": 39.93917679294191,
+   "T slope": 0.6478909979708387,
+   "T tilt": 7.701115986916596,
+   "air": 0.0,
+   "glass": 0.0,
+   "length": 0.0,
+   "outline max": 0.0,
+   "outline mean": 0.0,
+   "pressure": 0.0,
+   "stiffness mean": 0.20722199962621424,
+   "stiffness pattern": 0.07320357245693974,
+   "stress": 0.0,
+   "turning": 0.0,
+   "wall max": 0.0,
+   "wall mean": 0.0,
+   "wall rms": 0.0,
+   "wall tilt": 0.0,
+   "widest": 0.0,
+   "work": 2.1771148794531312e-30
+  },
+  "seconds": 0.0,
+  "size": 1.9969588396470954,
+  "trouble": []
+ },
+ "gather with a cold skin": {
+  "built": true,
+  "carried": {
+   "finished": 0.3797533130143731,
+   "finished_outline_mm": 0.4049633022483139,
+   "finished_wall": 0.07890934226545157,
+   "seconds": 116.2,
+   "stages": {
+    "first blow": {
+     "outline_mm": 2.0363990923855733,
+     "score": 1.0181995461927866,
+     "wall": 0.14004821408149967
+    },
+    "marver": {
+     "outline_mm": 0.17754330102305863,
+     "score": 0.1134309746615642,
+     "wall": 0.022945483698623634
+    },
+    "neck": {
+     "outline_mm": 2.32116415363256,
+     "score": 1.16058207681628,
+     "wall": 0.12109266134805545
+    },
+    "reheat": {
+     "outline_mm": 1.7703971957806235,
+     "score": 0.8851985978903117,
+     "wall": 0.11434207598261238
+    },
+    "shape": {
+     "outline_mm": 0.4049633022483139,
+     "score": 0.3797533130143731,
+     "wall": 0.07890934226545157
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "T skin",
+  "nearest": [
+   "gather cold at the tip",
+   1.6435956124805347
+  ],
+  "norms": {
+   "T mean": -1.0055845045542355e-13,
+   "T pattern": 2.8862584338404664,
+   "T peak": 6.088218905503936,
+   "T rms": 2.8862584338404664,
+   "T skin": -39.93917679294168,
+   "T slope": 0.6478909979708223,
+   "T tilt": -7.70111598691632,
+   "air": 0.0,
+   "glass": 0.0,
+   "length": 0.0,
+   "outline max": 0.0,
+   "outline mean": 0.0,
+   "pressure": 0.0,
+   "stiffness mean": 0.12264927333302372,
+   "stiffness pattern": 0.05291007375128353,
+   "stress": 0.0,
+   "turning": 0.0,
+   "wall max": 0.0,
+   "wall mean": 0.0,
+   "wall rms": 0.0,
+   "wall tilt": 0.0,
+   "widest": 0.0,
+   "work": 2.543232317809362e-30
+  },
+  "seconds": 0.0,
+  "size": 1.996958839647084,
+  "trouble": []
+ },
+ "heated only the tip before blowing": {
+  "built": true,
+  "carried": {
+   "finished": 5.02347532415883,
+   "finished_outline_mm": 4.888442493220598,
+   "finished_wall": 1.731074345223002,
+   "seconds": 117.9,
+   "stages": {
+    "first blow": {
+     "outline_mm": 4.8371250040323535,
+     "score": 4.63332368697292,
+     "wall": 1.526070005185874
+    },
+    "neck": {
+     "outline_mm": 4.0485960792032625,
+     "score": 4.591490664335735,
+     "wall": 1.5050235429280807
+    },
+    "reheat": {
+     "outline_mm": 4.43228998155992,
+     "score": 4.828492192750522,
+     "wall": 1.6266215497160132
+    },
+    "shape": {
+     "outline_mm": 4.888442493220598,
+     "score": 5.02347532415883,
+     "wall": 1.731074345223002
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "T skin",
+  "nearest": [
+   "marvered too lightly",
+   2.3199415179709093
+  ],
+  "norms": {
+   "T mean": -9.584173164679802,
+   "T pattern": 20.21126668629096,
+   "T peak": 34.28666699172118,
+   "T rms": 22.36854211420456,
+   "T skin": 54.02581484923235,
+   "T slope": 2.8001319661921706,
+   "T tilt": 62.85100443791791,
+   "air": 0.0,
+   "glass": 0.0005744082833865538,
+   "length": -0.854952289707507,
+   "outline max": 0.85569538830628,
+   "outline mean": 0.2947068618057268,
+   "pressure": 3.255199588355026,
+   "stiffness mean": 0.36009481329716153,
+   "stiffness pattern": 0.7958443689671124,
+   "stress": 0.0,
+   "turning": 1.1001314313930006,
+   "wall max": 0.059361332028481706,
+   "wall mean": 0.018790775694590412,
+   "wall rms": 0.02916575089750191,
+   "wall tilt": 0.027262169465528716,
+   "widest": 0.08360545685530407,
+   "work": 0.0021687827168909556
+  },
+  "seconds": 13.3,
+  "size": 2.7012907424616173,
+  "trouble": []
+ },
+ "held the gather pipe-up": {
+  "built": true,
+  "carried": {
+   "error": "KeyError: (np.int64(47), np.int64(48))",
+   "seconds": 32.1
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "turning",
+  "nearest": [
+   "spun the gather too fast",
+   10.759142802808906
+  ],
+  "norms": {
+   "T mean": -29.367772208356293,
+   "T pattern": 14.945893115589191,
+   "T peak": 58.06527642773449,
+   "T rms": 32.95217391166356,
+   "T skin": -83.57862167286328,
+   "T slope": 5.557633605344631,
+   "T tilt": -15.0241718990668,
+   "air": 0.0,
+   "glass": -0.006274411464969673,
+   "length": -26.94522570431404,
+   "outline max": 26.94522570431404,
+   "outline mean": 9.436210369806169,
+   "pressure": 410.24980376203894,
+   "stiffness mean": 0.5207293504279008,
+   "stiffness pattern": 0.3192050727961563,
+   "stress": 0.0,
+   "turning": 45.56353834088586,
+   "wall max": 0.8413727341925858,
+   "wall mean": -0.37315447936730145,
+   "wall rms": 0.49703751950803127,
+   "wall tilt": 0.22586200374374885,
+   "widest": 17.33474209057598,
+   "work": 0.2581518718184578
+  },
+  "seconds": 18.8,
+  "size": 15.187846113628622,
+  "trouble": []
+ },
+ "jacked a bubble that lost air": {
+  "built": true,
+  "carried": {
+   "finished": 0.6055920350614458,
+   "finished_outline_mm": 0.29860473807782667,
+   "finished_wall": 0.12875855738330988,
+   "seconds": 31.9,
+   "stages": {
+    "reheat": {
+     "outline_mm": 2.174730189690046,
+     "score": 1.087365094845023,
+     "wall": 0.21053378818748156
+    },
+    "shape": {
+     "outline_mm": 0.29860473807782667,
+     "score": 0.6055920350614458,
+     "wall": 0.12875855738330988
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "air",
+  "nearest": [
+   "jacked a small bubble",
+   3.2467082074775373
+  ],
+  "norms": {
+   "T mean": 3.656656298810198,
+   "T pattern": 4.449253254171244,
+   "T peak": 12.99422251389717,
+   "T rms": 5.759078902687625,
+   "T skin": -7.715202609794801,
+   "T slope": 2.6100712889794497,
+   "T tilt": -1.1783779197262312,
+   "air": -0.35667494393873245,
+   "glass": -0.0008935064185313309,
+   "length": -0.505332005076846,
+   "outline max": 2.2867766118591826,
+   "outline mean": 1.0150031455989497,
+   "pressure": 25.100496373139322,
+   "stiffness mean": 0.15579735243179876,
+   "stiffness pattern": 0.11604392296213493,
+   "stress": 0.0,
+   "turning": 3.715003986827298,
+   "wall max": 0.18071237164285678,
+   "wall mean": 0.14198969302499906,
+   "wall rms": 0.1433626121877737,
+   "wall tilt": -0.037779363869640904,
+   "widest": -4.132016270482312,
+   "work": 0.15598628929570546
+  },
+  "seconds": 10.7,
+  "size": 7.133498878774649,
+  "trouble": []
+ },
+ "jacked a small bubble": {
+  "built": true,
+  "carried": {
+   "finished": 0.9277125569901858,
+   "finished_outline_mm": 0.6790744248046594,
+   "finished_wall": 0.203871376942611,
+   "seconds": 86.9,
+   "stages": {
+    "reheat": {
+     "outline_mm": 2.818447123493934,
+     "score": 1.4413473872199956,
+     "wall": 0.334116770064421
+    },
+    "shape": {
+     "outline_mm": 0.6790744248046594,
+     "score": 0.9277125569901858,
+     "wall": 0.203871376942611
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "air",
+  "nearest": [
+   "jacked a bubble that lost air",
+   3.2467082074775373
+  ],
+  "norms": {
+   "T mean": 9.058824393885455,
+   "T pattern": 6.802279282871916,
+   "T peak": 23.73711323673797,
+   "T rms": 11.328428966164845,
+   "T skin": -13.49050745522868,
+   "T slope": 3.0064095086277627,
+   "T tilt": -4.046122107820244,
+   "air": -0.5190103543126093,
+   "glass": -0.002419291720588665,
+   "length": -1.4919204308098954,
+   "outline max": 2.896304541212551,
+   "outline mean": 1.5264838173983215,
+   "pressure": 29.815117468941025,
+   "stiffness mean": 0.16145131546868097,
+   "stiffness pattern": 0.12762336521895526,
+   "stress": 0.0,
+   "turning": 4.16446407607165,
+   "wall max": 0.2719150967061307,
+   "wall mean": 0.1996712928683769,
+   "wall rms": 0.20263139602865438,
+   "wall tilt": -0.08619289260565137,
+   "widest": -5.161345150043461,
+   "work": 0.2904899150794286
+  },
+  "seconds": 9.3,
+  "size": 10.380207086252186,
+  "trouble": []
+ },
+ "jacked a thin-bottomed bubble": {
+  "built": true,
+  "carried": {
+   "finished": 5.012542120978496,
+   "finished_outline_mm": 4.866958281833584,
+   "finished_wall": 1.7251089914989426,
+   "seconds": 89.2,
+   "stages": {
+    "reheat": {
+     "outline_mm": 4.429079152610482,
+     "score": 4.8268036346859375,
+     "wall": 1.6257346588810329
+    },
+    "shape": {
+     "outline_mm": 4.866958281833584,
+     "score": 5.012542120978496,
+     "wall": 1.7251089914989426
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "work",
+  "nearest": [
+   "jacked an over-blown bubble",
+   9.761635929144127
+  ],
+  "norms": {
+   "T mean": -17.171157885755093,
+   "T pattern": 15.030819904712658,
+   "T peak": 41.61731907577416,
+   "T rms": 22.82047786847233,
+   "T skin": 7.610494112755191,
+   "T slope": 3.8771870826409414,
+   "T tilt": -35.476068898283785,
+   "air": 0.3223152678518283,
+   "glass": 0.00036018896748939497,
+   "length": 4.005551379534622,
+   "outline max": 4.049472385175993,
+   "outline mean": 2.2422556253737347,
+   "pressure": -14.21237573552935,
+   "stiffness mean": 0.5387651877587658,
+   "stiffness pattern": 0.5265639369224187,
+   "stress": 0.0,
+   "turning": 6.023559907506444,
+   "wall max": 0.8181604321345769,
+   "wall mean": -0.028442122124694443,
+   "wall rms": 0.4233204218616204,
+   "wall tilt": -1.3656947351032918,
+   "widest": 1.336885456409774,
+   "work": 2.74782878232606
+  },
+  "seconds": 16.5,
+  "size": 27.4782878232606,
+  "trouble": []
+ },
+ "jacked an over-blown bubble": {
+  "built": true,
+  "carried": {
+   "finished": 1.8559193652150048,
+   "finished_outline_mm": 1.3468955201368809,
+   "finished_wall": 0.44944956358764493,
+   "seconds": 143.4,
+   "stages": {
+    "reheat": {
+     "outline_mm": 6.854114640275811,
+     "score": 3.4270573201379055,
+     "wall": 0.871396022112582
+    },
+    "shape": {
+     "outline_mm": 1.3468955201368809,
+     "score": 1.8559193652150048,
+     "wall": 0.44944956358764493
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "work",
+  "nearest": [
+   "jacked a thin-bottomed bubble",
+   9.761635929144127
+  ],
+  "norms": {
+   "T mean": -22.93079414627009,
+   "T pattern": 12.310926664284029,
+   "T peak": 53.45279540338652,
+   "T rms": 26.02652945576867,
+   "T skin": 24.16999035602828,
+   "T slope": 4.938076096426547,
+   "T tilt": 21.558884831253394,
+   "air": 0.8103970643090346,
+   "glass": 0.0010088275822046384,
+   "length": 4.554928230125537,
+   "outline max": 6.305386552999467,
+   "outline mean": 3.6760815774145037,
+   "pressure": -25.59076430350251,
+   "stiffness mean": -0.04600372683144345,
+   "stiffness pattern": 0.2202223630798925,
+   "stress": 0.0,
+   "turning": 6.576833851332759,
+   "wall max": 0.5415830149217329,
+   "wall mean": -0.3789287978808036,
+   "wall rms": 0.39176974322448893,
+   "wall tilt": 0.2867454983611975,
+   "widest": 10.516466098911764,
+   "work": 1.799615024063984
+  },
+  "seconds": 21.9,
+  "size": 17.99615024063984,
+  "trouble": []
+ },
+ "jacked pipe-down": {
+  "built": true,
+  "carried": {
+   "finished": 3.4147224277519435,
+   "finished_outline_mm": 6.829444855503887,
+   "finished_wall": 0.28703875719186556,
+   "seconds": 99.4,
+   "stages": {
+    "reheat": {
+     "outline_mm": 12.857625793288483,
+     "score": 6.428812896644241,
+     "wall": 0.2651521412200746
+    },
+    "shape": {
+     "outline_mm": 6.829444855503887,
+     "score": 3.4147224277519435,
+     "wall": 0.28703875719186556
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "outline max",
+  "nearest": [
+   "double jack line",
+   5.326887466215985
+  ],
+  "norms": {
+   "T mean": -0.28262992935573483,
+   "T pattern": 5.808818900249579,
+   "T peak": 18.420939133072807,
+   "T rms": 5.8156905602743665,
+   "T skin": 5.109437155610749,
+   "T slope": 3.0416921220759083,
+   "T tilt": 2.288603334512214,
+   "air": 0.0,
+   "glass": 0.0012344496885277677,
+   "length": 15.470367206496645,
+   "outline max": 15.470367206496645,
+   "outline mean": 5.02607725224731,
+   "pressure": -32.66741199084208,
+   "stiffness mean": -0.03992224631454471,
+   "stiffness pattern": 0.2288662905577745,
+   "stress": 0.0,
+   "turning": 13.516233715786111,
+   "wall max": 0.39275852921920107,
+   "wall mean": -0.04609445372359305,
+   "wall rms": 0.12786519637479615,
+   "wall tilt": 0.34866545977493946,
+   "widest": -6.6944682742008235,
+   "work": 0.3288491381808823
+  },
+  "seconds": 28.2,
+  "size": 7.7351836032483225,
+  "trouble": []
+ },
+ "jacked then dawdled": {
+  "built": true,
+  "carried": {
+   "finished": 0.4701528904076072,
+   "finished_outline_mm": 0.9403057808152144,
+   "finished_wall": 0.09253517530242927,
+   "seconds": 85.1,
+   "stages": {
+    "reheat": {
+     "outline_mm": 0.7326637306373024,
+     "score": 0.3663318653186512,
+     "wall": 0.04856851228515935
+    },
+    "shape": {
+     "outline_mm": 0.9403057808152144,
+     "score": 0.4701528904076072,
+     "wall": 0.09253517530242927
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "stiffness mean",
+  "nearest": [
+   "jacks held too long",
+   1.6237093158725033
+  ],
+  "norms": {
+   "T mean": -80.08750332830161,
+   "T pattern": 8.60876545939661,
+   "T peak": 96.66119952127917,
+   "T rms": 80.54886114710513,
+   "T skin": 15.024696089324152,
+   "T slope": 2.9118558339409133,
+   "T tilt": -1.864493793971274,
+   "air": 0.0,
+   "glass": 9.422429849925121e-05,
+   "length": -0.9096084242090006,
+   "outline max": 0.9096084242090006,
+   "outline mean": 0.4118420551039626,
+   "pressure": -173.24811046729155,
+   "stiffness mean": 2.515612625094371,
+   "stiffness pattern": 0.38308955390060884,
+   "stress": 0.0,
+   "turning": 0.7816911655590936,
+   "wall max": 0.06562452502426273,
+   "wall mean": 0.0301689769273284,
+   "wall rms": 0.03349572434760193,
+   "wall tilt": -0.010946084080111756,
+   "widest": -0.39034773817991225,
+   "work": 0.11927636762316951
+  },
+  "seconds": 51.8,
+  "size": 3.593732321563387,
+  "trouble": []
+ },
+ "jacks held too long": {
+  "built": true,
+  "carried": {
+   "finished": 0.3899134678789184,
+   "finished_outline_mm": 0.7798269357578368,
+   "finished_wall": 0.06834945396256864,
+   "seconds": 70.7,
+   "stages": {
+    "reheat": {
+     "outline_mm": 0.4666996739375167,
+     "score": 0.23334983696875833,
+     "wall": 0.033339261173041645
+    },
+    "shape": {
+     "outline_mm": 0.7798269357578368,
+     "score": 0.3899134678789184,
+     "wall": 0.06834945396256864
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "stiffness mean",
+  "nearest": [
+   "jacked then dawdled",
+   1.6237093158725033
+  ],
+  "norms": {
+   "T mean": -45.79394724855952,
+   "T pattern": 4.570185167811459,
+   "T peak": 53.805645176274425,
+   "T rms": 46.02143193200246,
+   "T skin": 5.295449074815679,
+   "T slope": 2.3108792855501514,
+   "T tilt": 6.374984554912765,
+   "air": 0.0,
+   "glass": 0.00012279477971582757,
+   "length": -0.6981588574421007,
+   "outline max": 0.6981588574421007,
+   "outline mean": 0.25326479475591074,
+   "pressure": -57.39164927472302,
+   "stiffness mean": 1.3790161039836186,
+   "stiffness pattern": 0.14957840226019126,
+   "stress": 0.0,
+   "turning": 1.0113683602552703,
+   "wall max": 0.03634537464900592,
+   "wall mean": 0.01568443094390244,
+   "wall rms": 0.018442918763563996,
+   "wall tilt": -0.014216741530835915,
+   "widest": -0.008056469602800431,
+   "work": 0.012508093191075419
+  },
+  "seconds": 40.5,
+  "size": 1.9700230056908838,
+  "trouble": []
+ },
+ "jacks rushed": {
+  "built": true,
+  "carried": {
+   "finished": 0.3699964214736038,
+   "finished_outline_mm": 0.7399928429472076,
+   "finished_wall": 0.043766581354971544,
+   "seconds": 79.2,
+   "stages": {
+    "reheat": {
+     "outline_mm": 0.4518787880217727,
+     "score": 0.22593939401088636,
+     "wall": 0.02542149680035334
+    },
+    "shape": {
+     "outline_mm": 0.7399928429472076,
+     "score": 0.3699964214736038,
+     "wall": 0.043766581354971544
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "stiffness mean",
+  "nearest": [
+   "neck too shallow",
+   2.4195313803826166
+  ],
+  "norms": {
+   "T mean": 25.309137491412567,
+   "T pattern": 4.81329452262695,
+   "T peak": 32.1130496723938,
+   "T rms": 25.76276857639287,
+   "T skin": -2.8636513890564856,
+   "T slope": 3.2516408384055633,
+   "T tilt": -2.969998827095427,
+   "air": 0.0,
+   "glass": 4.77846476885552e-05,
+   "length": 0.5063600675108831,
+   "outline max": 0.5063600675108831,
+   "outline mean": 0.15569633482963074,
+   "pressure": 28.219986188443727,
+   "stiffness mean": -0.7226485652651473,
+   "stiffness pattern": 0.12947266525560228,
+   "stress": 0.0,
+   "turning": 0.7729650541224445,
+   "wall max": 0.03388477562733762,
+   "wall mean": -0.008819252655825538,
+   "wall rms": 0.01582436418513756,
+   "wall tilt": 0.013557079517830398,
+   "widest": -0.043839916765896214,
+   "work": 0.001006482960472072
+  },
+  "seconds": 26.4,
+  "size": 1.032355093235925,
+  "trouble": []
+ },
+ "left in without flashing": {
+  "built": true,
+  "carried": {
+   "finished": 0.49530117384141353,
+   "finished_outline_mm": 0.9906023476828272,
+   "finished_wall": 0.04965862699868184,
+   "seconds": 31.4,
+   "stages": {
+    "shape": {
+     "outline_mm": 0.9906023476828272,
+     "score": 0.49530117384141353,
+     "wall": 0.04965862699868184
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "stiffness mean",
+  "nearest": [
+   "reheat too long",
+   2.001749459638972
+  ],
+  "norms": {
+   "T mean": 57.771386984419564,
+   "T pattern": 21.260499451025865,
+   "T peak": 73.82131538145461,
+   "T rms": 61.55925593288659,
+   "T skin": 27.02496598578091,
+   "T slope": 2.0527877453325014,
+   "T tilt": 57.729885599589196,
+   "air": 0.0,
+   "glass": -0.00012509728496036697,
+   "length": -1.3873852517380103,
+   "outline max": 1.3873852517380103,
+   "outline mean": 0.4394492519410277,
+   "pressure": 18.56653274128621,
+   "stiffness mean": -1.4543595692414382,
+   "stiffness pattern": 0.41089624715952305,
+   "stress": 0.0,
+   "turning": 2.020716749235559,
+   "wall max": 0.03871613768987681,
+   "wall mean": -0.013085435820626658,
+   "wall rms": 0.02150912582092359,
+   "wall tilt": -0.014799865688636166,
+   "widest": 1.1202080885602608,
+   "work": 0.0010435019793963976
+  },
+  "seconds": 53.4,
+  "size": 2.0776565274877687,
+  "trouble": []
+ },
+ "let the gather hang": {
+  "built": true,
+  "carried": {
+   "error": "ValueError: stage 'marver', marver: already within 27.0 mm there (now 24.6 mm)",
+   "seconds": 0.0
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "outline max",
+  "nearest": [
+   "gather run long",
+   15.985866269720328
+  ],
+  "norms": {
+   "T mean": -13.876350841637198,
+   "T pattern": 1.509364591945932,
+   "T peak": 18.374597760631673,
+   "T rms": 13.958198098308591,
+   "T skin": -58.699391431000436,
+   "T slope": 0.7701309891954954,
+   "T tilt": 0.2447479762061679,
+   "air": 0.0,
+   "glass": 0.0006818828542026669,
+   "length": 43.971732539440666,
+   "outline max": 43.971732539440666,
+   "outline mean": 10.625275017734715,
+   "pressure": -51.237407019681996,
+   "stiffness mean": 0.08200473546153356,
+   "stiffness pattern": 0.25242680291398767,
+   "stress": 0.0,
+   "turning": 17.60936958294736,
+   "wall max": 0.6927391420997708,
+   "wall mean": -0.30513242347230085,
+   "wall rms": 0.3828075348117658,
+   "wall tilt": 0.79010769895746,
+   "widest": 0.0,
+   "work": 0.24066448185571584
+  },
+  "seconds": 4.7,
+  "size": 21.985866269720333,
+  "trouble": []
+ },
+ "let the tip go cold": {
+  "built": true,
+  "carried": {
+   "finished": 1.6312522527322466,
+   "finished_outline_mm": 1.2873145085361404,
+   "finished_wall": 0.3857623903630251,
+   "seconds": 83.8,
+   "stages": {
+    "neck": {
+     "outline_mm": 1.5241682539884305,
+     "score": 0.7620841269942152,
+     "wall": 0.10705471225854031
+    },
+    "reheat": {
+     "outline_mm": 1.4914626621180838,
+     "score": 0.7457313310590419,
+     "wall": 0.10692357933686164
+    },
+    "shape": {
+     "outline_mm": 1.2873145085361404,
+     "score": 1.6312522527322466,
+     "wall": 0.3857623903630251
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "stiffness pattern",
+  "nearest": [
+   "wet newspaper on the belly",
+   1.6255715863339326
+  ],
+  "norms": {
+   "T mean": 3.75347420045753,
+   "T pattern": 27.22494566989913,
+   "T peak": 47.618047395735175,
+   "T rms": 27.482471419114766,
+   "T skin": -7.946447399381327,
+   "T slope": 1.7399368215619253,
+   "T tilt": -94.39512967977886,
+   "air": 0.0,
+   "glass": 0.0,
+   "length": 0.0,
+   "outline max": 0.0,
+   "outline mean": 0.0,
+   "pressure": 0.0,
+   "stiffness mean": -0.07487652104134593,
+   "stiffness pattern": 0.7297685452130517,
+   "stress": 0.0,
+   "turning": 0.0,
+   "wall max": 0.0,
+   "wall mean": 0.0,
+   "wall rms": 0.0,
+   "wall tilt": 0.0,
+   "widest": 0.0,
+   "work": 4.657520493191063e-30
+  },
+  "seconds": 0.0,
+  "size": 2.432561817376839,
+  "trouble": []
+ },
+ "marvered a hot gather": {
+  "built": true,
+  "carried": {
+   "finished": 1.0526345263041228,
+   "finished_outline_mm": 1.9956680984532928,
+   "finished_wall": 0.2343282626992782,
+   "seconds": 87.6,
+   "stages": {
+    "first blow": {
+     "outline_mm": 5.032384859902574,
+     "score": 2.516192429951287,
+     "wall": 0.47964575659257935
+    },
+    "neck": {
+     "outline_mm": 4.846605066067767,
+     "score": 2.423302533033883,
+     "wall": 0.4359997786562566
+    },
+    "reheat": {
+     "outline_mm": 3.5508123756827006,
+     "score": 1.7754061878413503,
+     "wall": 0.3938548810852376
+    },
+    "shape": {
+     "outline_mm": 1.9956680984532928,
+     "score": 1.0526345263041228,
+     "wall": 0.2343282626992782
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "stiffness mean",
+  "nearest": [
+   "marvered too lightly",
+   1.6398003982543699
+  ],
+  "norms": {
+   "T mean": 56.75830359651704,
+   "T pattern": 3.3289012858289353,
+   "T peak": 64.62376124408763,
+   "T rms": 56.85584060521129,
+   "T skin": -5.359130082572847,
+   "T slope": 2.043500526140708,
+   "T tilt": -0.03129455532427448,
+   "air": -0.04676844955048261,
+   "glass": 0.0006342692575168607,
+   "length": -1.0018724755445005,
+   "outline max": 1.0018724755445005,
+   "outline mean": 0.33414430686241536,
+   "pressure": -3.1465735328238225,
+   "stiffness mean": -1.2678921772948344,
+   "stiffness pattern": 0.16210461692325115,
+   "stress": 0.0,
+   "turning": 1.5681327508572644,
+   "wall max": 0.08032719998319524,
+   "wall mean": -0.0015313262013562936,
+   "wall rms": 0.03775517104437213,
+   "wall tilt": 0.11204571458893811,
+   "widest": 0.9153025863045117,
+   "work": 0.0007273687260726247
+  },
+  "seconds": 10.6,
+  "size": 1.8112745389926206,
+  "trouble": []
+ },
+ "marvered cold": {
+  "built": true,
+  "carried": {
+   "finished": 2.9573569386366185,
+   "finished_outline_mm": 5.914713877273237,
+   "finished_wall": 0.666228081642626,
+   "seconds": 114.9,
+   "stages": {
+    "first blow": {
+     "outline_mm": 8.273325410331298,
+     "score": 4.136662705165649,
+     "wall": 0.6533462155262885
+    },
+    "neck": {
+     "outline_mm": 10.344534739721976,
+     "score": 5.172267369860988,
+     "wall": 1.0194729165472978
+    },
+    "reheat": {
+     "outline_mm": 10.974244089452734,
+     "score": 5.487122044726367,
+     "wall": 1.042831409921542
+    },
+    "shape": {
+     "outline_mm": 5.914713877273237,
+     "score": 2.9573569386366185,
+     "wall": 0.666228081642626
+    }
+   },
+   "trouble": [
+    "blow pressure"
+   ]
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "stiffness mean",
+  "nearest": [
+   "marvered then dawdled",
+   1.6530163544356364
+  ],
+  "norms": {
+   "T mean": -47.875320761253704,
+   "T pattern": 13.466313323271525,
+   "T peak": 73.86073772644158,
+   "T rms": 49.733167328388106,
+   "T skin": -31.299431644131005,
+   "T slope": 7.387718158208583,
+   "T tilt": -11.32869643824278,
+   "air": 0.0,
+   "glass": -0.0015209119629735041,
+   "length": -1.0858518625163764,
+   "outline max": 1.0963796974824986,
+   "outline mean": 0.42699071482967554,
+   "pressure": 0.16213174047879875,
+   "stiffness mean": 2.0595455303789403,
+   "stiffness pattern": 0.626570780165875,
+   "stress": 0.0,
+   "turning": 3.5768901861802855,
+   "wall max": 0.3798214932983058,
+   "wall mean": -0.0580245799824369,
+   "wall rms": 0.14402686906394904,
+   "wall tilt": 0.2848728486118547,
+   "widest": 1.9251935439335497,
+   "work": 0.1203875773387115
+  },
+  "seconds": 11.3,
+  "size": 2.9422079005413435,
+  "trouble": []
+ },
+ "marvered only the pipe end": {
+  "built": true,
+  "carried": {
+   "finished": 1.8964078896465215,
+   "finished_outline_mm": 1.1494165690706297,
+   "finished_wall": 0.4612344291858552,
+   "seconds": 88.2,
+   "stages": {
+    "first blow": {
+     "outline_mm": 5.129122296210058,
+     "score": 2.666273750339892,
+     "wall": 0.7044709171694068
+    },
+    "neck": {
+     "outline_mm": 2.422368970552799,
+     "score": 2.5296052683226726,
+     "wall": 0.6585123961058135
+    },
+    "reheat": {
+     "outline_mm": 0.9166793546752642,
+     "score": 2.5070444763337285,
+     "wall": 0.6510457834075656
+    },
+    "shape": {
+     "outline_mm": 1.1494165690706297,
+     "score": 1.8964078896465215,
+     "wall": 0.4612344291858552
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "turning",
+  "nearest": [
+   "marvered too lightly",
+   2.7318206431014147
+  ],
+  "norms": {
+   "T mean": 2.385075914422731,
+   "T pattern": 10.476967269319053,
+   "T peak": 28.07541554605166,
+   "T rms": 10.745018858984947,
+   "T skin": 9.535579702629548,
+   "T slope": 4.778539739370984,
+   "T tilt": 18.320740407436002,
+   "air": 0.0,
+   "glass": 0.0006233625734871576,
+   "length": -0.6621839574757968,
+   "outline max": 4.179322165259355,
+   "outline mean": 1.4844133765670582,
+   "pressure": 1.4474957870261278,
+   "stiffness mean": -0.1627291856633563,
+   "stiffness pattern": 0.5596243453292371,
+   "stress": 0.0,
+   "turning": 13.868971339387592,
+   "wall max": 0.22530400358688304,
+   "wall mean": -0.012075657296207477,
+   "wall rms": 0.11524316719842938,
+   "wall tilt": -0.12397116461038313,
+   "widest": -1.3659107307384053,
+   "work": 0.07965274215183853
+  },
+  "seconds": 11.5,
+  "size": 4.622990446462531,
+  "trouble": []
+ },
+ "marvered then dawdled": {
+  "built": true,
+  "carried": {
+   "finished": 1.1914431062752857,
+   "finished_outline_mm": 0.39303279798290724,
+   "finished_wall": 0.26907542211268254,
+   "seconds": 101.5,
+   "stages": {
+    "first blow": {
+     "outline_mm": 1.613922891518689,
+     "score": 0.8069614457593445,
+     "wall": 0.1663521081432877
+    },
+    "neck": {
+     "outline_mm": 1.4684789766941453,
+     "score": 0.7866105103916478,
+     "wall": 0.17037253261968008
+    },
+    "reheat": {
+     "outline_mm": 0.8893853694655186,
+     "score": 0.6315106850523062,
+     "wall": 0.1346249286840635
+    },
+    "shape": {
+     "outline_mm": 0.39303279798290724,
+     "score": 1.1914431062752857,
+     "wall": 0.26907542211268254
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "stiffness mean",
+  "nearest": [
+   "marvered cold",
+   1.6530163544356364
+  ],
+  "norms": {
+   "T mean": -47.21910642058723,
+   "T pattern": 9.69321554280962,
+   "T peak": 64.40013041459554,
+   "T rms": 48.20375959111601,
+   "T skin": -8.245856114592584,
+   "T slope": 3.2881343239181287,
+   "T tilt": -11.361913324595719,
+   "air": 0.0,
+   "glass": 0.0006261956475136712,
+   "length": -0.7755805742821407,
+   "outline max": 0.7755805742821407,
+   "outline mean": 0.2686332456337595,
+   "pressure": -8.086714080272941,
+   "stiffness mean": 1.356142743272274,
+   "stiffness pattern": 0.43227475715326796,
+   "stress": 0.0,
+   "turning": 1.1832941495417002,
+   "wall max": 0.049218222411178465,
+   "wall mean": 0.018395318532383954,
+   "wall rms": 0.025708940505687932,
+   "wall tilt": 0.021409906960835376,
+   "widest": 0.08567782978029237,
+   "work": 0.005726111957838119
+  },
+  "seconds": 17.9,
+  "size": 1.9373467761032486,
+  "trouble": []
+ },
+ "marvered then let it hang": {
+  "built": true,
+  "carried": {
+   "finished": 8.509208787670248,
+   "finished_outline_mm": 17.0184175753405,
+   "finished_wall": 1.2666323677616576,
+   "seconds": 124.1,
+   "stages": {
+    "first blow": {
+     "outline_mm": 14.254762883030953,
+     "score": 7.127381441515476,
+     "wall": 1.5683372256929584
+    },
+    "neck": {
+     "outline_mm": 14.78741116322457,
+     "score": 7.393705581612284,
+     "wall": 1.3967730132983236
+    },
+    "reheat": {
+     "outline_mm": 15.222436711608971,
+     "score": 7.611218355804485,
+     "wall": 1.4057665390530074
+    },
+    "shape": {
+     "outline_mm": 17.0184175753405,
+     "score": 8.509208787670248,
+     "wall": 1.2666323677616576
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "outline max",
+  "nearest": [
+   "marvered too far",
+   8.92323036422405
+  ],
+  "norms": {
+   "T mean": -26.185318737884373,
+   "T pattern": 7.349673665877824,
+   "T peak": 46.85582931583099,
+   "T rms": 27.197217144397268,
+   "T skin": 3.4686911834005514,
+   "T slope": 3.658878269462753,
+   "T tilt": -0.036657771165571965,
+   "air": 0.0,
+   "glass": 0.0036474845749471015,
+   "length": 23.057135805288475,
+   "outline max": 23.057135805288475,
+   "outline mean": 5.60841785038218,
+   "pressure": -150.4017729630432,
+   "stiffness mean": 0.5799382621546108,
+   "stiffness pattern": 0.294132769664888,
+   "stress": 0.0,
+   "turning": 14.789607209156431,
+   "wall max": 0.35699273010669713,
+   "wall mean": -0.11163139029392452,
+   "wall rms": 0.16201901491411208,
+   "wall tilt": 0.3735458187292838,
+   "widest": -3.5337215269446824,
+   "work": 0.2988925160110796
+  },
+  "seconds": 14.1,
+  "size": 11.528567902644237,
+  "trouble": []
+ },
+ "marvered too far": {
+  "built": true,
+  "carried": {
+   "finished": 5.532064924810226,
+   "finished_outline_mm": 11.064129849620452,
+   "finished_wall": 0.6576540696221184,
+   "seconds": 131.9,
+   "stages": {
+    "first blow": {
+     "outline_mm": 15.402850308535875,
+     "score": 7.7014251542679375,
+     "wall": 1.0133176494621414
+    },
+    "neck": {
+     "outline_mm": 16.43474424548892,
+     "score": 8.21737212274446,
+     "wall": 0.47462873684856216
+    },
+    "reheat": {
+     "outline_mm": 16.510914449198854,
+     "score": 8.255457224599427,
+     "wall": 0.4124362442905967
+    },
+    "shape": {
+     "outline_mm": 11.064129849620452,
+     "score": 5.532064924810226,
+     "wall": 0.6576540696221184
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "turning",
+  "nearest": [
+   "marvered only the pipe end",
+   2.9364295171580848
+  ],
+  "norms": {
+   "T mean": -4.299352716974672,
+   "T pattern": 8.332848479121838,
+   "T peak": 20.16228993775485,
+   "T rms": 9.376609065166397,
+   "T skin": -0.13197324463487803,
+   "T slope": 5.460430800310428,
+   "T tilt": -0.0044406492474089515,
+   "air": 0.0,
+   "glass": 0.0005851632147657751,
+   "length": 5.2106750768403725,
+   "outline max": 5.2106750768403725,
+   "outline mean": 2.1722731146132257,
+   "pressure": 7.153941671916982,
+   "stiffness mean": 0.12230147245159659,
+   "stiffness pattern": 0.3273348568331695,
+   "stress": 0.0,
+   "turning": 9.295607145434952,
+   "wall max": 0.5525497933824043,
+   "wall mean": -0.1536415870288122,
+   "wall rms": 0.21694408998549233,
+   "wall tilt": 0.2847823643392464,
+   "widest": 3.619412132328831,
+   "work": 0.11950503513515179
+  },
+  "seconds": 16.7,
+  "size": 3.0985357151449837,
+  "trouble": []
+ },
+ "marvered too lightly": {
+  "built": true,
+  "carried": {
+   "finished": 0.47974790206525364,
+   "finished_outline_mm": 0.9594958041305073,
+   "finished_wall": 0.07909963592828531,
+   "seconds": 86.6,
+   "stages": {
+    "first blow": {
+     "outline_mm": 5.698505867435193,
+     "score": 2.8492529337175965,
+     "wall": 0.1661077972163938
+    },
+    "neck": {
+     "outline_mm": 5.400860456882158,
+     "score": 2.700430228441079,
+     "wall": 0.12442672043830938
+    },
+    "reheat": {
+     "outline_mm": 3.4881638566015423,
+     "score": 1.7440819283007711,
+     "wall": 0.09306591686774768
+    },
+    "shape": {
+     "outline_mm": 0.9594958041305073,
+     "score": 0.47974790206525364,
+     "wall": 0.07909963592828531
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "turning",
+  "nearest": [
+   "marvered a hot gather",
+   1.6398003982543699
+  ],
+  "norms": {
+   "T mean": 3.792572139630675,
+   "T pattern": 5.349109174079381,
+   "T peak": 14.953693708513015,
+   "T rms": 6.557177166321114,
+   "T skin": 7.626984489814163,
+   "T slope": 3.269400373331899,
+   "T tilt": 3.1111664926942186,
+   "air": 0.0,
+   "glass": 0.0019708148638725403,
+   "length": -2.871379163607975,
+   "outline max": 2.871379163607975,
+   "outline mean": 1.2391630644739726,
+   "pressure": -8.260569203994237,
+   "stiffness mean": -0.12003189851677551,
+   "stiffness pattern": 0.25471516619380263,
+   "stress": 0.0,
+   "turning": 5.673509410083348,
+   "wall max": 0.19561502002918213,
+   "wall mean": 0.0726042322389778,
+   "wall rms": 0.09576996491846841,
+   "wall tilt": -0.1317119566410129,
+   "widest": -2.00742227561123,
+   "work": 0.018772094376012672
+  },
+  "seconds": 9.1,
+  "size": 1.891169803361116,
+  "trouble": []
+ },
+ "marvered too little glass": {
+  "built": true,
+  "carried": {
+   "finished": 2.3387701402464316,
+   "finished_outline_mm": 1.9988728796430877,
+   "finished_wall": 0.5964046836159372,
+   "seconds": 97.7,
+   "stages": {
+    "first blow": {
+     "outline_mm": 1.167695030859331,
+     "score": 2.4427131598504195,
+     "wall": 0.629939067095733
+    },
+    "neck": {
+     "outline_mm": 1.9970432084723249,
+     "score": 2.3762971192328144,
+     "wall": 0.6084314088291684
+    },
+    "reheat": {
+     "outline_mm": 1.9984452564251347,
+     "score": 2.3826160500603852,
+     "wall": 0.6104654071906023
+    },
+    "shape": {
+     "outline_mm": 1.9988728796430877,
+     "score": 2.3387701402464316,
+     "wall": 0.5964046836159372
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "glass",
+  "nearest": [
+   "marvered cold",
+   6.171301385869288
+  ],
+  "norms": {
+   "T mean": -4.369521393556498,
+   "T pattern": 3.5807623636013526,
+   "T peak": 11.109511414931148,
+   "T rms": 5.649298745272007,
+   "T skin": 4.934141723480252,
+   "T slope": 2.586538862573074,
+   "T tilt": -1.715665014583652,
+   "air": 0.05661889399950811,
+   "glass": -0.31008598125643794,
+   "length": -1.2555525300857044,
+   "outline max": 2.2395282832812367,
+   "outline mean": 1.584502384016754,
+   "pressure": 1.5581355753965909,
+   "stiffness mean": -0.04013731554267172,
+   "stiffness pattern": 0.10437093459353794,
+   "stress": 0.0,
+   "turning": 2.539533884452866,
+   "wall max": 0.20848034578339064,
+   "wall mean": -0.1493202821321751,
+   "wall rms": 0.15277768916522402,
+   "wall tilt": -0.048975053948496855,
+   "widest": -4.430757793535626,
+   "work": 0.0239359429635257
+  },
+  "seconds": 10.1,
+  "size": 6.201719625128758,
+  "trouble": []
+ },
+ "marvered too long": {
+  "built": true,
+  "carried": {
+   "finished": 9.85361068451025,
+   "finished_outline_mm": 19.7072213690205,
+   "finished_wall": 3.003076395402899,
+   "seconds": 144.9,
+   "stages": {
+    "first blow": {
+     "outline_mm": 12.618667559728486,
+     "score": 7.211310614989341,
+     "wall": 3.2302543572920213
+    },
+    "neck": {
+     "outline_mm": 14.526503107764261,
+     "score": 7.916258582516612,
+     "wall": 3.8707684463418834
+    },
+    "reheat": {
+     "outline_mm": 14.37920545592633,
+     "score": 7.985110097322702,
+     "wall": 3.9383043311158317
+    },
+    "shape": {
+     "outline_mm": 19.7072213690205,
+     "score": 9.85361068451025,
+     "wall": 3.003076395402899
+    }
+   },
+   "trouble": [
+    "blow pressure"
+   ]
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "stiffness pattern",
+  "nearest": [
+   "marvered cold",
+   1.8253777454322369
+  ],
+  "norms": {
+   "T mean": -60.98023749788236,
+   "T pattern": 15.087738907172286,
+   "T peak": 80.93550230391679,
+   "T rms": 62.8190196567022,
+   "T skin": -33.78036908964259,
+   "T slope": 5.0030947973609425,
+   "T tilt": -26.5823662636832,
+   "air": 0.0,
+   "glass": -0.0001485966563276023,
+   "length": -0.1495197273401333,
+   "outline max": 0.65209488460228,
+   "outline mean": 0.24102849918677152,
+   "pressure": 1.6715847702289466,
+   "stiffness mean": 2.2601753667797544,
+   "stiffness pattern": 1.174184103795546,
+   "stress": 0.0,
+   "turning": 2.135336112863913,
+   "wall max": 0.17570075144238498,
+   "wall mean": -0.021692143383353794,
+   "wall rms": 0.061985246404161594,
+   "wall tilt": 0.14559387508264873,
+   "widest": 1.3058449667276428,
+   "work": 0.06006046448747275
+  },
+  "seconds": 26.0,
+  "size": 3.9139470126518203,
+  "trouble": [
+   "marver log_viscosity"
+  ]
+ },
+ "marvered too much glass": {
+  "built": true,
+  "carried": {
+   "finished": 1.9007920695369787,
+   "finished_outline_mm": 3.2044049220594855,
+   "finished_wall": 0.46251625399872137,
+   "seconds": 106.2,
+   "stages": {
+    "first blow": {
+     "outline_mm": 7.334976847918519,
+     "score": 3.667488423959259,
+     "wall": 0.44376513815615803
+    },
+    "neck": {
+     "outline_mm": 8.449390990368988,
+     "score": 4.224695495184494,
+     "wall": 0.49141127714677646
+    },
+    "reheat": {
+     "outline_mm": 7.3972770335926175,
+     "score": 3.6986385167963087,
+     "wall": 0.49824609432906203
+    },
+    "shape": {
+     "outline_mm": 3.2044049220594855,
+     "score": 1.9007920695369787,
+     "wall": 0.46251625399872137
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "glass",
+  "nearest": [
+   "marvered too lightly",
+   5.176828085232676
+  ],
+  "norms": {
+   "T mean": 0.9428266812247263,
+   "T pattern": 8.433492440406571,
+   "T peak": 22.89183582002329,
+   "T rms": 8.486030691272806,
+   "T skin": -1.3327137155945366,
+   "T slope": 5.979440934372605,
+   "T tilt": 1.8430103598224812,
+   "air": -0.06001800972625304,
+   "glass": 0.26081221912550634,
+   "length": 5.047691930763369,
+   "outline max": 5.0501702689682855,
+   "outline mean": 1.827254904044568,
+   "pressure": 5.814452674749191,
+   "stiffness mean": 0.08631111627323436,
+   "stiffness pattern": 0.31989618498127753,
+   "stress": 0.0,
+   "turning": 6.377428125317204,
+   "wall max": 0.44852343834531805,
+   "wall mean": -0.008556472590868152,
+   "wall rms": 0.16331038595321076,
+   "wall tilt": 0.2740601221432069,
+   "widest": 6.789926607191202,
+   "work": 0.16027356544302077
+  },
+  "seconds": 15.4,
+  "size": 5.216244382510126,
+  "trouble": []
+ },
+ "neck too deep": {
+  "built": true,
+  "carried": {
+   "finished": 1.567956623237865,
+   "finished_outline_mm": 3.13591324647573,
+   "finished_wall": 0.06816038283243797,
+   "seconds": 94.7,
+   "stages": {
+    "reheat": {
+     "outline_mm": 3.162434339218451,
+     "score": 2.1267635688687525,
+     "wall": 0.5301300224296606
+    },
+    "shape": {
+     "outline_mm": 3.13591324647573,
+     "score": 1.567956623237865,
+     "wall": 0.06816038283243797
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "turning",
+  "nearest": [
+   "neck too shallow",
+   1.4605541450795296
+  ],
+  "norms": {
+   "T mean": -1.7007260267551016,
+   "T pattern": 4.921817009026125,
+   "T peak": 18.26829869022879,
+   "T rms": 5.207374740540674,
+   "T skin": 1.3410347897479369,
+   "T slope": 2.6096461135836466,
+   "T tilt": 2.7519393839435757,
+   "air": 0.0,
+   "glass": 0.0008121768811103667,
+   "length": -0.1257522654403917,
+   "outline max": 3.4755100503070975,
+   "outline mean": 0.6683604069568166,
+   "pressure": 3.0453814413922373,
+   "stiffness mean": -0.031902166552549974,
+   "stiffness pattern": 0.13588683868138496,
+   "stress": 0.0,
+   "turning": 9.753558298758518,
+   "wall max": 0.22292288910121688,
+   "wall mean": -0.02751528056789625,
+   "wall rms": 0.07449222124528668,
+   "wall tilt": -0.14787097016912853,
+   "widest": 1.048888721304861,
+   "work": 0.21682692010481036
+  },
+  "seconds": 42.1,
+  "size": 3.2511860995861728,
+  "trouble": []
+ },
+ "neck too low": {
+  "built": true,
+  "carried": {
+   "finished": 2.3724601948803983,
+   "finished_outline_mm": 4.7449203897607966,
+   "finished_wall": 0.3156422984525612,
+   "seconds": 64.1,
+   "stages": {
+    "reheat": {
+     "outline_mm": 4.8251599334025865,
+     "score": 2.4125799667012933,
+     "wall": 0.12225881391230738
+    },
+    "shape": {
+     "outline_mm": 4.7449203897607966,
+     "score": 2.3724601948803983,
+     "wall": 0.3156422984525612
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "turning",
+  "nearest": [
+   "double jack line",
+   3.9261657970454373
+  ],
+  "norms": {
+   "T mean": -1.1138774472685768,
+   "T pattern": 10.526939868641577,
+   "T peak": 36.18023614354797,
+   "T rms": 10.585706682386824,
+   "T skin": 1.0600129828995932,
+   "T slope": 4.8567959943618755,
+   "T tilt": -1.8526116812051934,
+   "air": 0.0,
+   "glass": -0.004235272160685906,
+   "length": 1.0026047270614082,
+   "outline max": 6.018060551762263,
+   "outline mean": 1.8642044358465337,
+   "pressure": 4.629734752292279,
+   "stiffness mean": -0.04135711438906916,
+   "stiffness pattern": 0.37478185737483843,
+   "stress": 0.0,
+   "turning": 22.039074562134743,
+   "wall max": 0.28458371652262876,
+   "wall mean": -0.0489910872318532,
+   "wall rms": 0.09745511255605975,
+   "wall tilt": -0.05586997059530781,
+   "widest": -0.6916792716166048,
+   "work": 0.4529399686846339
+  },
+  "seconds": 30.1,
+  "size": 7.3463581873782475,
+  "trouble": []
+ },
+ "neck too shallow": {
+  "built": true,
+  "carried": {
+   "finished": 1.873854233207829,
+   "finished_outline_mm": 3.747708466415658,
+   "finished_wall": 0.09719549143850004,
+   "seconds": 56.1,
+   "stages": {
+    "reheat": {
+     "outline_mm": 3.428693576900214,
+     "score": 1.714346788450107,
+     "wall": 0.09735872858944306
+    },
+    "shape": {
+     "outline_mm": 3.747708466415658,
+     "score": 1.873854233207829,
+     "wall": 0.09719549143850004
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "turning",
+  "nearest": [
+   "neck too deep",
+   1.4605541450795296
+  ],
+  "norms": {
+   "T mean": 1.5708396930058108,
+   "T pattern": 7.7015800695611825,
+   "T peak": 27.38491303860019,
+   "T rms": 7.860144585755699,
+   "T skin": -0.4343545769592083,
+   "T slope": 3.8548718056126146,
+   "T tilt": -3.9024131405511504,
+   "air": 0.0,
+   "glass": 0.00017351420654391228,
+   "length": -0.20168259350737683,
+   "outline max": 3.452192169601782,
+   "outline mean": 0.8487222349349341,
+   "pressure": 12.191677204187727,
+   "stiffness mean": 0.02381173612228342,
+   "stiffness pattern": 0.23969220162946783,
+   "stress": 0.0,
+   "turning": 8.031559195270294,
+   "wall max": 0.1549536801419155,
+   "wall mean": 0.031033008771961895,
+   "wall rms": 0.06695988121252558,
+   "wall tilt": 0.1442398588467774,
+   "widest": -1.1379935412263662,
+   "work": 0.09098861214819608
+  },
+  "seconds": 25.2,
+  "size": 2.6771863984234314,
+  "trouble": []
+ },
+ "nominal on another mesh": {
+  "norms": {
+   "first blow": {
+    "T mean": -0.04302024915483141,
+    "T pattern": 2.425108724563009,
+    "T peak": 4.558568739167981,
+    "T rms": 2.425490273694984,
+    "T skin": 0.00041622201786140067,
+    "T slope": 1.5810833764744647,
+    "T tilt": 0.16435000669580507,
+    "air": 0.02253672552791345,
+    "glass": -0.0005492189683111306,
+    "length": -0.055083103403956446,
+    "outline max": 0.3000982076648072,
+    "outline mean": 0.0922585221575492,
+    "pressure": -1.8698564436926972,
+    "stiffness mean": -0.011202772861946857,
+    "stiffness pattern": 0.0753099392416612,
+    "stress": 0.0,
+    "turning": 0.8678334808969689,
+    "wall max": 0.06295269751121502,
+    "wall mean": -0.009596499389917308,
+    "wall rms": 0.02270170021629527,
+    "wall tilt": -0.029476242589898248,
+    "widest": 0.01363239018749296,
+    "work": 0.0009502907499273811
+   },
+   "gather": {
+    "T mean": -1.2468849760717231e-13,
+    "T pattern": 5.254931297322761e-13,
+    "T peak": 1.1368683772161603e-12,
+    "T rms": 5.400835591196575e-13,
+    "T skin": -2.2737367544323206e-13,
+    "T slope": 2.540200628604488e-13,
+    "T tilt": -5.405198137138389e-13,
+    "air": 0.0,
+    "glass": -0.0005768776027867007,
+    "length": 0.0,
+    "outline max": 0.02052286799348019,
+    "outline mean": 0.0034118377741792862,
+    "pressure": 0.5825028873805422,
+    "stiffness mean": -0.004680212355779142,
+    "stiffness pattern": 0.011357089170589226,
+    "stress": 0.0,
+    "turning": 0.6250711578689009,
+    "wall max": 0.02245065487690472,
+    "wall mean": -0.001094709194749406,
+    "wall rms": 0.011444209463931055,
+    "wall tilt": -0.008653223844246324,
+    "widest": 0.0,
+    "work": 7.060039949082983e-05
+   },
+   "marver": {
+    "T mean": -0.13321445458062464,
+    "T pattern": 2.241083291253683,
+    "T peak": 5.9629245055681395,
+    "T rms": 2.2450390663072333,
+    "T skin": -0.6786624104670409,
+    "T slope": 1.5203597145832686,
+    "T tilt": 0.916602699740871,
+    "air": 0.0,
+    "glass": -0.00018547848542564032,
+    "length": 0.007648275013552586,
+    "outline max": 0.03856274303568056,
+    "outline mean": 0.007090345784743089,
+    "pressure": 0.24662251971312799,
+    "stiffness mean": 4.643805045131835e-05,
+    "stiffness pattern": 0.0806860609752342,
+    "stress": 0.0,
+    "turning": 0.9979871617982915,
+    "wall max": 0.03796114963510368,
+    "wall mean": -0.005017087533542809,
+    "wall rms": 0.01647493396178241,
+    "wall tilt": -0.0012797466527426748,
+    "widest": -0.025974806471186496,
+    "work": 0.0005708796109467944
+   },
+   "neck": {
+    "T mean": -0.6589348492979168,
+    "T pattern": 3.008858262306348,
+    "T peak": 7.55204258501351,
+    "T rms": 3.0801660958897075,
+    "T skin": 0.18394198749479074,
+    "T slope": 2.166103586406415,
+    "T tilt": 0.35779262324173317,
+    "air": 0.02253672552791345,
+    "glass": -0.0006233982369215918,
+    "length": -0.15791747913092985,
+    "outline max": 0.23927635251659202,
+    "outline mean": 0.09451218884602743,
+    "pressure": 11.55182225338649,
+    "stiffness mean": -0.008947661017221373,
+    "stiffness pattern": 0.07150976586502844,
+    "stress": 0.0,
+    "turning": 0.6760689123106699,
+    "wall max": 0.06818424443315284,
+    "wall mean": -0.00962523542101943,
+    "wall rms": 0.02483886650237372,
+    "wall tilt": -0.02459770484479659,
+    "widest": 0.21951531980374944,
+    "work": 0.0018284148491429745
+   },
+   "reheat": {
+    "T mean": -0.36698442102411954,
+    "T pattern": 0.8438791678491439,
+    "T peak": 2.4087102359520713,
+    "T rms": 0.92022259003144,
+    "T skin": 1.6440776278759586,
+    "T slope": 0.3804626980290398,
+    "T tilt": -0.09060253984077273,
+    "air": 0.02253672552791345,
+    "glass": -0.00024132756425485435,
+    "length": -0.08897727948554285,
+    "outline max": 0.18609795249696134,
+    "outline mean": 0.0805952339095677,
+    "pressure": -0.16041835611395072,
+    "stiffness mean": -0.005478656425235654,
+    "stiffness pattern": 0.033980065233814666,
+    "stress": 0.0,
+    "turning": 0.524977550957982,
+    "wall max": 0.038130636285231445,
+    "wall mean": -0.011480801542273461,
+    "wall rms": 0.018823906449227806,
+    "wall tilt": -0.029916077707049522,
+    "widest": 0.30237662909717716,
+    "work": 0.003066306503637796
+   },
+   "shape": {
+    "T mean": -0.4949475958425557,
+    "T pattern": 1.0806317787873736,
+    "T peak": 1.8660544643709045,
+    "T rms": 1.1885866245063879,
+    "T skin": 2.2087402639590437,
+    "T slope": 0.375920965796002,
+    "T tilt": -1.7330182480150742,
+    "air": 0.0005382819176787787,
+    "glass": 0.0008379507963215502,
+    "length": -0.016174220972067777,
+    "outline max": 0.042349942676137516,
+    "outline mean": 0.011646463309769681,
+    "pressure": -4.291256483236793,
+    "stiffness mean": 0.028006750457006055,
+    "stiffness pattern": 0.02524045528747375,
+    "stress": 0.0,
+    "turning": 0.35095913619837865,
+    "wall max": 0.026445953156468662,
+    "wall mean": 0.0008876372544854205,
+    "wall rms": 0.015893767165428892,
+    "wall tilt": -0.022854577469193515,
+    "widest": -0.0051426907816259915,
+    "work": 0.00806468903850825
+   }
+  },
+  "scale": 0.17176024849466037
+ },
+ "paddle held too long": {
+  "built": true,
+  "carried": {
+   "finished": 0.5141344579320377,
+   "finished_outline_mm": 1.0282689158640754,
+   "finished_wall": 0.04220584242537485,
+   "seconds": 0.0,
+   "stages": {},
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "stiffness mean",
+  "nearest": [
+   "paddled before blowing",
+   3.674957023785295
+  ],
+  "norms": {
+   "T mean": -52.913810470753795,
+   "T pattern": 12.360458867508695,
+   "T peak": 62.81284253453987,
+   "T rms": 54.33831320486705,
+   "T skin": 5.0104276288097935,
+   "T slope": 0.8962630740915626,
+   "T tilt": -35.95880036005967,
+   "air": 0.0,
+   "glass": 0.00013237336388904582,
+   "length": -0.8415616570670581,
+   "outline max": 1.0213977433005603,
+   "outline mean": 0.3734736735504239,
+   "pressure": -573.4892951265065,
+   "stiffness mean": 2.1362060631252744,
+   "stiffness pattern": 0.4871079615944266,
+   "stress": 0.0,
+   "turning": 0.7632465644686872,
+   "wall max": 0.058406564767068785,
+   "wall mean": 0.025061584865702938,
+   "wall rms": 0.028086670712744233,
+   "wall tilt": 0.025813813712759013,
+   "widest": -0.6506133955350504,
+   "work": 0.2046857412175368
+  },
+  "seconds": 85.0,
+  "size": 3.051722947321821,
+  "trouble": []
+ },
+ "paddled before blowing": {
+  "built": true,
+  "carried": {
+   "finished": 1.7245352273886627,
+   "finished_outline_mm": 3.4490704547773254,
+   "finished_wall": 0.08854254171310538,
+   "seconds": 0.0,
+   "stages": {},
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "outline max",
+  "nearest": [
+   "final blow too hard",
+   1.4720628163844727
+  ],
+  "norms": {
+   "T mean": 9.979897508060613,
+   "T pattern": 5.906137390682996,
+   "T peak": 16.57712628871468,
+   "T rms": 11.596586271356678,
+   "T skin": -1.3291418185815473,
+   "T slope": 0.6150254627918231,
+   "T tilt": 17.004082124509416,
+   "air": 0.013777094158913317,
+   "glass": -0.0002762297232176171,
+   "length": 2.970045736130959,
+   "outline max": 3.4489777051897716,
+   "outline mean": 0.46835552038875866,
+   "pressure": 85.89348970906576,
+   "stiffness mean": -0.43626385352443187,
+   "stiffness pattern": 0.236308875487664,
+   "stress": 0.0,
+   "turning": 3.064851942637252,
+   "wall max": 0.050049488817719326,
+   "wall mean": -0.009214697970534425,
+   "wall rms": 0.02332267455803387,
+   "wall tilt": -0.026505464391658223,
+   "widest": -0.049398582341139696,
+   "work": 0.025482302926403782
+  },
+  "seconds": 74.0,
+  "size": 1.7244888525948858,
+  "trouble": []
+ },
+ "paddled too far": {
+  "built": true,
+  "carried": {
+   "finished": 3.7638333883095254,
+   "finished_outline_mm": 7.527666776619051,
+   "finished_wall": 0.05164795968712279,
+   "seconds": 0.0,
+   "stages": {},
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "outline max",
+  "nearest": [
+   "final blow too hard",
+   3.5140401879831944
+  ],
+  "norms": {
+   "T mean": -0.5874696178745549,
+   "T pattern": 1.0413205385622903,
+   "T peak": 4.625004871208262,
+   "T rms": 1.1956040381151836,
+   "T skin": 0.6315363486852448,
+   "T slope": 0.28336187630899606,
+   "T tilt": -1.9761599565926777,
+   "air": 0.0,
+   "glass": -0.00035843866839424467,
+   "length": -6.004830399157508,
+   "outline max": 7.532932448387215,
+   "outline mean": 1.923342022828286,
+   "pressure": 1511.3640763103176,
+   "stiffness mean": -0.013379539453529472,
+   "stiffness pattern": 0.04956893519273068,
+   "stress": 0.0,
+   "turning": 6.080764815183952,
+   "wall max": 0.04246288764293385,
+   "wall mean": -0.017069200601505127,
+   "wall rms": 0.02229401999120694,
+   "wall tilt": -0.01692884000247692,
+   "widest": 2.2913368843435546,
+   "work": 0.047780151055861066
+  },
+  "seconds": 79.0,
+  "size": 3.7664662241936075,
+  "trouble": []
+ },
+ "reheat not hot enough": {
+  "built": true,
+  "carried": {
+   "finished": 0.33289147281724984,
+   "finished_outline_mm": 0.6657829456344997,
+   "finished_wall": 0.062047334943966824,
+   "seconds": 24.8,
+   "stages": {
+    "shape": {
+     "outline_mm": 0.6657829456344997,
+     "score": 0.33289147281724984,
+     "wall": 0.062047334943966824
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "stiffness mean",
+  "nearest": [
+   "reheated then dawdled",
+   1.5500267880958176
+  ],
+  "norms": {
+   "T mean": -43.56524380442124,
+   "T pattern": 15.87063973872329,
+   "T peak": 55.020804337711525,
+   "T rms": 46.36601852062571,
+   "T skin": -4.083418920284657,
+   "T slope": 1.4256793687484406,
+   "T tilt": -43.762542458885626,
+   "air": 0.0,
+   "glass": 6.383240308438695e-05,
+   "length": 1.1683442082192006,
+   "outline max": 1.1683442082192006,
+   "outline mean": 0.3974782277557242,
+   "pressure": -22.34162676347478,
+   "stiffness mean": 1.4068047599135851,
+   "stiffness pattern": 0.43847834795011187,
+   "stress": 0.0,
+   "turning": 2.377599722430185,
+   "wall max": 0.028804437255603037,
+   "wall mean": 0.007322395756878952,
+   "wall rms": 0.014449082622621694,
+   "wall tilt": -0.0017800457168449103,
+   "widest": -0.7675218110831383,
+   "work": 0.006466815469683954
+  },
+  "seconds": 56.2,
+  "size": 2.009721085590836,
+  "trouble": []
+ },
+ "reheat too long": {
+  "built": true,
+  "carried": {
+   "finished": 0.43567144784724704,
+   "finished_outline_mm": 0.6444265582558636,
+   "finished_wall": 0.09104318560059667,
+   "seconds": 27.3,
+   "stages": {
+    "shape": {
+     "outline_mm": 0.6444265582558636,
+     "score": 0.43567144784724704,
+     "wall": 0.09104318560059667
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "stiffness pattern",
+  "nearest": [
+   "reheated a chilled neck",
+   1.7924524106068738
+  ],
+  "norms": {
+   "T mean": -9.024938195814974,
+   "T pattern": 21.948814683226946,
+   "T peak": 66.63117233266985,
+   "T rms": 23.731834641192805,
+   "T skin": -4.2925570570990885,
+   "T slope": 1.7419427936141783,
+   "T tilt": 62.28791372587934,
+   "air": 0.0,
+   "glass": -9.810387600305924e-05,
+   "length": -1.9536849679725534,
+   "outline max": 1.9536849679725534,
+   "outline mean": 0.5291386187023801,
+   "pressure": 3.019952383634518,
+   "stiffness mean": -0.05313494749415763,
+   "stiffness pattern": 0.9143902859049442,
+   "stress": 0.0,
+   "turning": 2.2307594040767444,
+   "wall max": 0.020145442345231846,
+   "wall mean": 0.005822114465879354,
+   "wall rms": 0.010544609528823634,
+   "wall tilt": 0.01669620428770107,
+   "widest": 0.916987509325437,
+   "work": 0.0026507330441255536
+  },
+  "seconds": 87.5,
+  "size": 3.0479676196831473,
+  "trouble": []
+ },
+ "reheat too short": {
+  "built": true,
+  "carried": {
+   "finished": 0.7100882138719677,
+   "finished_outline_mm": 1.4201764277439355,
+   "finished_wall": 0.13638698649786174,
+   "seconds": 23.9,
+   "stages": {
+    "shape": {
+     "outline_mm": 1.4201764277439355,
+     "score": 0.7100882138719677,
+     "wall": 0.13638698649786174
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "stiffness pattern",
+  "nearest": [
+   "reheat not hot enough",
+   1.722768886618932
+  ],
+  "norms": {
+   "T mean": 3.8932462996801553,
+   "T pattern": 21.62944581368891,
+   "T peak": 60.63336753319436,
+   "T rms": 21.977040131857567,
+   "T skin": 1.6710653081282771,
+   "T slope": 1.8798820330390358,
+   "T tilt": -63.12906110855762,
+   "air": 0.0,
+   "glass": -3.8655533655818546e-05,
+   "length": 1.6542189828846823,
+   "outline max": 1.6542189828846823,
+   "outline mean": 0.47853081482358784,
+   "pressure": -15.325249876797898,
+   "stiffness mean": 0.200866539280333,
+   "stiffness pattern": 0.7599061943994454,
+   "stress": 0.0,
+   "turning": 2.578063133048908,
+   "wall max": 0.03412076880031172,
+   "wall mean": -0.011257467830223153,
+   "wall rms": 0.01722442177172472,
+   "wall tilt": -0.01711110597286592,
+   "widest": -0.4939715697645647,
+   "work": 0.0020501738874087127
+  },
+  "seconds": 38.3,
+  "size": 2.5330206479981516,
+  "trouble": []
+ },
+ "reheated a chilled neck": {
+  "built": true,
+  "carried": {
+   "finished": 0.389055176854893,
+   "finished_outline_mm": 0.778110353709786,
+   "finished_wall": 0.06899646880015653,
+   "seconds": 30.8,
+   "stages": {
+    "shape": {
+     "outline_mm": 0.778110353709786,
+     "score": 0.389055176854893,
+     "wall": 0.06899646880015653
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "stiffness pattern",
+  "nearest": [
+   "reheat not hot enough",
+   1.7333544061463317
+  ],
+  "norms": {
+   "T mean": -15.368618888666028,
+   "T pattern": 8.497586577771207,
+   "T peak": 32.96610625450239,
+   "T rms": 17.561418626972582,
+   "T skin": 11.640466592642497,
+   "T slope": 0.6721118690452114,
+   "T tilt": 25.571633786967645,
+   "air": 0.0,
+   "glass": 0.00022149755739420677,
+   "length": 0.2831809868618432,
+   "outline max": 0.47050435115382744,
+   "outline mean": 0.19524150955005365,
+   "pressure": 14.191817240716773,
+   "stiffness mean": 0.2525374183650342,
+   "stiffness pattern": 0.37665456272288206,
+   "stress": 0.0,
+   "turning": 1.9983744992022356,
+   "wall max": 0.032351546222986784,
+   "wall mean": 0.00021599976101360023,
+   "wall rms": 0.015837484329164018,
+   "wall tilt": -0.03561022953262192,
+   "widest": -0.16835440651217365,
+   "work": 0.034632742950552305
+  },
+  "seconds": 27.2,
+  "size": 1.2555152090762736,
+  "trouble": []
+ },
+ "reheated a thin bottom": {
+  "built": true,
+  "carried": {
+   "finished": 5.006413378197247,
+   "finished_outline_mm": 4.849260743709806,
+   "finished_wall": 1.7217707394337796,
+   "seconds": 33.0,
+   "stages": {
+    "shape": {
+     "outline_mm": 4.849260743709806,
+     "score": 5.006413378197247,
+     "wall": 1.7217707394337796
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "work",
+  "nearest": [
+   "skipped the reheat",
+   14.573801462064965
+  ],
+  "norms": {
+   "T mean": -10.751870697448936,
+   "T pattern": 11.987546607043376,
+   "T peak": 33.50858743653737,
+   "T rms": 16.1029189015749,
+   "T skin": 16.271037886379872,
+   "T slope": 4.05457469171177,
+   "T tilt": 0.1660801059095621,
+   "air": 0.3223152678518283,
+   "glass": 0.00021152948522832062,
+   "length": 4.420560028017537,
+   "outline max": 4.426965718535695,
+   "outline mean": 2.0647879227347388,
+   "pressure": 1.0797098271286814,
+   "stiffness mean": 0.3996905323866978,
+   "stiffness pattern": 0.6817902823369922,
+   "stress": 0.0,
+   "turning": 3.27915912486933,
+   "wall max": 0.85516041936311,
+   "wall mean": -0.05446166280653579,
+   "wall rms": 0.42898120238639625,
+   "wall tilt": -1.3814559669971742,
+   "widest": 2.155638022211644,
+   "work": 1.856818747441086
+  },
+  "seconds": 24.9,
+  "size": 18.56818747441086,
+  "trouble": []
+ },
+ "reheated an over-blown bubble": {
+  "built": true,
+  "carried": {
+   "finished": 1.855869698976077,
+   "finished_outline_mm": 1.3469319805739948,
+   "finished_wall": 0.44943516591748506,
+   "seconds": 34.8,
+   "stages": {
+    "shape": {
+     "outline_mm": 1.3469319805739948,
+     "score": 1.855869698976077,
+     "wall": 0.44943516591748506
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "work",
+  "nearest": [
+   "reheated a thin bottom",
+   51.00005159128487
+  ],
+  "norms": {
+   "T mean": -6.448710076460131,
+   "T pattern": 17.77615327568303,
+   "T peak": 64.38087467888045,
+   "T rms": 18.909719377368212,
+   "T skin": 9.394436041876475,
+   "T slope": 5.251701736308705,
+   "T tilt": 26.15959911936486,
+   "air": 0.8103970643090346,
+   "glass": 0.0011740970232925491,
+   "length": 6.668433473216565,
+   "outline max": 6.853949697203349,
+   "outline mean": 4.088974908144345,
+   "pressure": -3.603268769948045,
+   "stiffness mean": -0.27489993041874594,
+   "stiffness pattern": 0.44775964616084873,
+   "stress": 0.0,
+   "turning": 5.059145446483826,
+   "wall max": 0.5514606829117216,
+   "wall mean": -0.39312931203301715,
+   "wall rms": 0.4045651151801042,
+   "wall tilt": 0.27724807010902264,
+   "widest": 9.681056270781834,
+   "work": 6.956823906569574
+  },
+  "seconds": 33.0,
+  "size": 69.56823906569574,
+  "trouble": []
+ },
+ "reheated only the tip": {
+  "built": true,
+  "carried": {
+   "finished": 8.344438355475607,
+   "finished_outline_mm": 16.688876710951213,
+   "finished_wall": 3.4224277285054003,
+   "seconds": 52.1,
+   "stages": {
+    "shape": {
+     "outline_mm": 16.688876710951213,
+     "score": 8.344438355475607,
+     "wall": 3.4224277285054003
+    }
+   },
+   "trouble": [
+    "paddle log_viscosity"
+   ]
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "stiffness pattern",
+  "nearest": [
+   "reheat too long",
+   2.4704016534519764
+  ],
+  "norms": {
+   "T mean": -59.90972401884116,
+   "T pattern": 45.48346622637556,
+   "T peak": 130.143487328094,
+   "T rms": 75.21915136439362,
+   "T skin": 0.21918135571036146,
+   "T slope": 5.561950735408498,
+   "T tilt": 45.92383591977163,
+   "air": 0.0,
+   "glass": -5.0280280961030516e-05,
+   "length": 0.48385267857874864,
+   "outline max": 0.785578530802877,
+   "outline mean": 0.3218456286407135,
+   "pressure": -35.48610279891,
+   "stiffness mean": 1.6761462099222255,
+   "stiffness pattern": 1.6376822274023473,
+   "stress": 0.0,
+   "turning": 2.6233785749752694,
+   "wall max": 0.05562835761162631,
+   "wall mean": 0.011864705791775038,
+   "wall rms": 0.029044572952527804,
+   "wall tilt": 0.06320679053639744,
+   "widest": -0.479653473469184,
+   "work": 0.042879788758540496
+  },
+  "seconds": 57.3,
+  "size": 5.458940758007825,
+  "trouble": []
+ },
+ "reheated then dawdled": {
+  "built": true,
+  "carried": {
+   "finished": 0.4698758810354185,
+   "finished_outline_mm": 0.6327824194824995,
+   "finished_wall": 0.09853247583600973,
+   "seconds": 24.9,
+   "stages": {
+    "shape": {
+     "outline_mm": 0.6327824194824995,
+     "score": 0.4698758810354185,
+     "wall": 0.09853247583600973
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "stiffness mean",
+  "nearest": [
+   "reheat not hot enough",
+   1.5500267880958176
+  ],
+  "norms": {
+   "T mean": -57.563423632313324,
+   "T pattern": 10.6451017393271,
+   "T peak": 69.42816207466558,
+   "T rms": 58.53943911000337,
+   "T skin": -35.08395468220101,
+   "T slope": 1.9243773056068252,
+   "T tilt": -25.263254747602428,
+   "air": 0.0,
+   "glass": 0.00013496634269229453,
+   "length": -0.5425618282485917,
+   "outline max": 0.5425618282485917,
+   "outline mean": 0.15159266018582787,
+   "pressure": -84.90351421416563,
+   "stiffness mean": 2.175020657430822,
+   "stiffness pattern": 0.34852335994958533,
+   "stress": 0.0,
+   "turning": 0.49122536783119225,
+   "wall max": 0.03312218510234029,
+   "wall mean": 0.01212102078688176,
+   "wall rms": 0.01451350426012785,
+   "wall tilt": 0.01956774754648937,
+   "widest": -0.039617197495324386,
+   "work": 0.003458168886267796
+  },
+  "seconds": 68.3,
+  "size": 3.1071723677583174,
+  "trouble": []
+ },
+ "reheated too deep": {
+  "built": true,
+  "carried": {
+   "finished": 3.127107544959709,
+   "finished_outline_mm": 6.254215089919418,
+   "finished_wall": 0.6408587737303605,
+   "seconds": 25.8,
+   "stages": {
+    "shape": {
+     "outline_mm": 6.254215089919418,
+     "score": 3.127107544959709,
+     "wall": 0.6408587737303605
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "stiffness pattern",
+  "nearest": [
+   "reheat too short",
+   2.564336304930654
+  ],
+  "norms": {
+   "T mean": 23.05057360533282,
+   "T pattern": 38.20133051988039,
+   "T peak": 120.05452303745665,
+   "T rms": 44.6169317302749,
+   "T skin": 33.03559219884562,
+   "T slope": 3.626574464065376,
+   "T tilt": -113.00795261425282,
+   "air": 0.0,
+   "glass": 5.918118323460574e-05,
+   "length": -0.6385613688543318,
+   "outline max": 1.5510280658496898,
+   "outline mean": 0.48530727806496665,
+   "pressure": 4.025787419115659,
+   "stiffness mean": 0.03050767952981103,
+   "stiffness pattern": 1.5292070858786415,
+   "stress": 0.0,
+   "turning": 4.210610189511321,
+   "wall max": 0.09806431234928498,
+   "wall mean": 0.009763466801332527,
+   "wall rms": 0.02584369587254602,
+   "wall tilt": -0.02613329571057052,
+   "widest": -0.0863401518192905,
+   "work": 0.0032159770852431503
+  },
+  "seconds": 56.3,
+  "size": 5.097356952928806,
+  "trouble": []
+ },
+ "shaped a deep neck": {
+  "built": true,
+  "carried": {
+   "finished": 1.567956623237865,
+   "finished_outline_mm": 3.13591324647573,
+   "finished_wall": 0.06816038283243797,
+   "seconds": 0.0,
+   "stages": {},
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "work",
+  "nearest": [
+   "shaped a thin bottom",
+   12.875790754422837
+  ],
+  "norms": {
+   "T mean": -3.3679157475011117,
+   "T pattern": 11.287826007852892,
+   "T peak": 51.54511616447144,
+   "T rms": 11.779553152213635,
+   "T skin": -0.2772578609831271,
+   "T slope": 4.217192786056057,
+   "T tilt": 8.418578817647886,
+   "air": -0.016969239872697387,
+   "glass": 0.00028277980018172376,
+   "length": 1.7743237442294848,
+   "outline max": 3.83077659290057,
+   "outline mean": 1.1922531851335496,
+   "pressure": -7.992582509745262,
+   "stiffness mean": 0.026431665535076455,
+   "stiffness pattern": 0.3834423610800544,
+   "stress": 0.0,
+   "turning": 9.43229066873153,
+   "wall max": 0.21644523929994544,
+   "wall mean": -5.683799542925077e-05,
+   "wall rms": 0.0653739612977538,
+   "wall tilt": -0.15336582567786358,
+   "widest": -0.03136957240242044,
+   "work": 57.58837175428494
+  },
+  "seconds": 58.6,
+  "size": 575.8837175428494,
+  "trouble": []
+ },
+ "shaped a shallow neck": {
+  "built": true,
+  "carried": {
+   "finished": 1.873854233207829,
+   "finished_outline_mm": 3.747708466415658,
+   "finished_wall": 0.09719549143850004,
+   "seconds": 0.0,
+   "stages": {},
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "work",
+  "nearest": [
+   "final blow too small",
+   9.52384855773678
+  ],
+  "norms": {
+   "T mean": 3.3008425641858095,
+   "T pattern": 11.767177726503984,
+   "T peak": 48.82213140921283,
+   "T rms": 12.221376079667632,
+   "T skin": 3.0987018714640726,
+   "T slope": 4.747881896933007,
+   "T tilt": -0.03048603458730343,
+   "air": 0.00459245689413232,
+   "glass": 0.0011583701527440905,
+   "length": -2.509991862366147,
+   "outline max": 3.7810084917986404,
+   "outline mean": 1.5629429002155368,
+   "pressure": 3.3066051927016815,
+   "stiffness mean": -0.047107806412124115,
+   "stiffness pattern": 0.46814718928987914,
+   "stress": 0.0,
+   "turning": 7.362003580792155,
+   "wall max": 0.20934249924453843,
+   "wall mean": 0.011277795140851936,
+   "wall rms": 0.06481808286949658,
+   "wall tilt": 0.16844998459635352,
+   "widest": 0.04275092764104843,
+   "work": 1.776517626992815
+  },
+  "seconds": 37.0,
+  "size": 17.765176269928148,
+  "trouble": []
+ },
+ "shaped a thin bottom": {
+  "built": true,
+  "carried": {
+   "finished": 5.006413378197247,
+   "finished_outline_mm": 4.849260743709806,
+   "finished_wall": 1.7217707394337796,
+   "seconds": 0.0,
+   "stages": {},
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "work",
+  "nearest": [
+   "shaped a deep neck",
+   12.875790754422837
+  ],
+  "norms": {
+   "T mean": -12.435255515323615,
+   "T pattern": 35.10634510500777,
+   "T peak": 90.8268603891355,
+   "T rms": 37.243671225636305,
+   "T skin": -21.142473350722412,
+   "T slope": 3.817042015622954,
+   "T tilt": -91.54192081463466,
+   "air": 0.13096738145802364,
+   "glass": -0.00030726653271838996,
+   "length": 4.7382377802619375,
+   "outline max": 4.850969484596845,
+   "outline mean": 1.915591706402347,
+   "pressure": -25.332078375926358,
+   "stiffness mean": 0.5104618548753799,
+   "stiffness pattern": 0.6692658378337351,
+   "stress": 0.0,
+   "turning": 3.6419428011482835,
+   "wall max": 0.8521635484741548,
+   "wall mean": 0.16921494654822775,
+   "wall rms": 0.5041468980615114,
+   "wall tilt": -1.3198579724148656,
+   "widest": -0.25470719536203196,
+   "work": 58.87595082972722
+  },
+  "seconds": 20.5,
+  "size": 588.7595082972722,
+  "trouble": []
+ },
+ "shaped after a tip-only reheat": {
+  "built": true,
+  "carried": {
+   "finished": 8.344438355475607,
+   "finished_outline_mm": 16.688876710951213,
+   "finished_wall": 3.4224277285054003,
+   "seconds": 0.0,
+   "stages": {},
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "work",
+  "nearest": [
+   "shaped cold",
+   4814.269747589848
+  ],
+  "norms": {
+   "T mean": -59.870591766806726,
+   "T pattern": 32.00664197623143,
+   "T peak": 140.29546049262865,
+   "T rms": 67.88897472419426,
+   "T skin": -12.509631565484938,
+   "T slope": 3.743508332435345,
+   "T tilt": -57.982633957571984,
+   "air": 0.38815835731777615,
+   "glass": 0.00015508681052018536,
+   "length": 17.034717663865788,
+   "outline max": 17.13681722483587,
+   "outline mean": 6.2748338875763965,
+   "pressure": -675.4818496074877,
+   "stiffness mean": 2.276794102362134,
+   "stiffness pattern": 1.1125813438838383,
+   "stress": 0.0,
+   "turning": 11.772486223729222,
+   "wall max": 1.1625967350602755,
+   "wall mean": 0.055852665700253795,
+   "wall rms": 0.47597987444022816,
+   "wall tilt": -0.8590900378495585,
+   "widest": -0.19776660939967855,
+   "work": 747.7212190323867
+  },
+  "seconds": 33.1,
+  "size": 7477.212190323867,
+  "trouble": [
+   "paddle log_viscosity"
+  ]
+ },
+ "shaped cold": {
+  "built": true,
+  "carried": {
+   "finished": 3.342783317850256,
+   "finished_outline_mm": 6.685566635700512,
+   "finished_wall": 0.8581371749825181,
+   "seconds": 0.0,
+   "stages": {},
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "work",
+  "nearest": [
+   "shaped a thin bottom",
+   2074.182934436747
+  ],
+  "norms": {
+   "T mean": -73.72976558723914,
+   "T pattern": 22.01874107735731,
+   "T peak": 98.57856326385627,
+   "T rms": 76.94740601333444,
+   "T skin": -14.212353682060211,
+   "T slope": 2.568834733510043,
+   "T tilt": -53.99380825899494,
+   "air": -0.659914684225772,
+   "glass": 0.0007141003371281109,
+   "length": -3.839744888743307,
+   "outline max": 6.688725636977968,
+   "outline mean": 3.852825395609839,
+   "pressure": 2293.946863484016,
+   "stiffness mean": 3.933530686951415,
+   "stiffness pattern": 1.3548190995040106,
+   "stress": 0.002547643707932668,
+   "turning": 7.635120987304352,
+   "wall max": 0.627723745969319,
+   "wall mean": 0.38550538308334087,
+   "wall rms": 0.45613482746863626,
+   "wall tilt": 0.7492216629623111,
+   "widest": -10.949441330424033,
+   "work": 266.29424427340194
+  },
+  "seconds": 14.5,
+  "size": 2662.942442734019,
+  "trouble": [
+   "paddle log_viscosity"
+  ]
+ },
+ "shaped pipe-down": {
+  "built": true,
+  "carried": {
+   "finished": 8.491611907097132,
+   "finished_outline_mm": 16.983223814194265,
+   "finished_wall": 0.5150222398224413,
+   "seconds": 0.0,
+   "stages": {},
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "work",
+  "nearest": [
+   "final blow too big",
+   5.638743574927345
+  ],
+  "norms": {
+   "T mean": -10.657886247501981,
+   "T pattern": 6.217882173968745,
+   "T peak": 17.583943585128168,
+   "T rms": 12.339067954835572,
+   "T skin": 11.273749649760589,
+   "T slope": 1.2246357046908791,
+   "T tilt": -16.891760452454662,
+   "air": 0.34725781916851695,
+   "glass": 0.0007783524269508957,
+   "length": 17.53898388017064,
+   "outline max": 17.846367108602568,
+   "outline mean": 6.445252305272496,
+   "pressure": 462.23390658653807,
+   "stiffness mean": 0.1255661065340773,
+   "stiffness pattern": 0.10860551087901779,
+   "stress": 0.0,
+   "turning": 10.751871138497949,
+   "wall max": 0.291731826447575,
+   "wall mean": -0.19751806456931498,
+   "wall rms": 0.2172673199001439,
+   "wall tilt": -0.21983279786214832,
+   "widest": -1.515880324099321,
+   "work": 2.9848209485125747
+  },
+  "seconds": 72.4,
+  "size": 29.848209485125746,
+  "trouble": []
+ },
+ "shaped too little glass": {
+  "built": true,
+  "carried": {
+   "finished": 2.340670556483391,
+   "finished_outline_mm": 1.9987940885763271,
+   "finished_wall": 0.5970115656177726,
+   "seconds": 0.0,
+   "stages": {},
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "work",
+  "nearest": [
+   "shaped too much glass",
+   11.389486267761352
+  ],
+  "norms": {
+   "T mean": -31.33916326063858,
+   "T pattern": 12.97532631932189,
+   "T peak": 69.30549219903014,
+   "T rms": 33.91905433484026,
+   "T skin": 12.776921883251362,
+   "T slope": 4.036650674562457,
+   "T tilt": 31.71253608143591,
+   "air": 0.11215252830150224,
+   "glass": -0.3101515951682325,
+   "length": 0.09946774242455825,
+   "outline max": 1.9977991893598848,
+   "outline mean": 0.4116887061100268,
+   "pressure": 6.220318362858961,
+   "stiffness mean": 0.47853906555060904,
+   "stiffness pattern": 0.36939967702563004,
+   "stress": 0.0,
+   "turning": 2.520969657562684,
+   "wall max": 0.6078253381777863,
+   "wall mean": -0.33981887497960156,
+   "wall rms": 0.3670457092673726,
+   "wall tilt": 0.42702018086567806,
+   "widest": -0.21690063840330842,
+   "work": 10.105959657437584
+  },
+  "seconds": 47.3,
+  "size": 101.05959657437583,
+  "trouble": []
+ },
+ "shaped too much glass": {
+  "built": true,
+  "carried": {
+   "finished": 1.8916133504457238,
+   "finished_outline_mm": 3.181537134608524,
+   "finished_wall": 0.459833911626347,
+   "seconds": 0.0,
+   "stages": {},
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "work",
+  "nearest": [
+   "shaped too little glass",
+   11.389486267761352
+  ],
+  "norms": {
+   "T mean": 18.414962404413156,
+   "T pattern": 10.554501794002219,
+   "T peak": 36.14702665978814,
+   "T rms": 21.22518194210702,
+   "T skin": -13.135016224478704,
+   "T slope": 3.236315818616256,
+   "T tilt": -10.873431299111708,
+   "air": -0.07402224441342467,
+   "glass": 0.25932271821983516,
+   "length": 3.0502224206755204,
+   "outline max": 3.181537134608524,
+   "outline mean": 1.4053257054628168,
+   "pressure": 39.39733172564593,
+   "stiffness mean": -0.24401259516478657,
+   "stiffness pattern": 0.2297130157013969,
+   "stress": 0.0,
+   "turning": 5.1785952730132925,
+   "wall max": 0.4223011139222293,
+   "wall mean": 0.2672375055471665,
+   "wall rms": 0.2874209141156665,
+   "wall tilt": -0.3303710182655785,
+   "widest": 0.15056185424065782,
+   "work": 9.086898424370155
+  },
+  "seconds": 50.1,
+  "size": 90.86898424370155,
+  "trouble": []
+ },
+ "skipped the reheat": {
+  "built": true,
+  "carried": {
+   "finished": 3.342783317850256,
+   "finished_outline_mm": 6.685566635700512,
+   "finished_wall": 0.8581371749825181,
+   "seconds": 24.7,
+   "stages": {
+    "shape": {
+     "outline_mm": 6.685566635700512,
+     "score": 3.342783317850256,
+     "wall": 0.8581371749825181
+    }
+   },
+   "trouble": [
+    "paddle log_viscosity"
+   ]
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "stiffness mean",
+  "nearest": [
+   "reheated only the tip",
+   4.240449304421421
+  ],
+  "norms": {
+   "T mean": -110.88488862680882,
+   "T pattern": 42.27493547950907,
+   "T peak": 142.76386321875952,
+   "T rms": 118.67025194030917,
+   "T skin": -23.30604577683937,
+   "T slope": 4.018064924545223,
+   "T tilt": -117.45375195307477,
+   "air": 0.0,
+   "glass": -2.428111854390976e-05,
+   "length": 0.9956308728217428,
+   "outline max": 1.324408825331921,
+   "outline mean": 0.5981209795800052,
+   "pressure": -440.5439942672674,
+   "stiffness mean": 4.644460723017221,
+   "stiffness pattern": 1.63618856669945,
+   "stress": 0.0,
+   "turning": 4.808866074632789,
+   "wall max": 0.05581154481819186,
+   "wall mean": 0.013037602316563765,
+   "wall rms": 0.02637089991402601,
+   "wall tilt": -0.039987401796784776,
+   "widest": -0.7731771573115733,
+   "work": 0.3994386012345894
+  },
+  "seconds": 59.6,
+  "size": 6.634943890024601,
+  "trouble": []
+ },
+ "spun the gather too fast": {
+  "built": true,
+  "carried": {
+   "error": "TimeoutError: not finished in 240 s",
+   "seconds": 240.0
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "outline max",
+  "nearest": [
+   "dawdled before marvering",
+   4.707277811293018
+  ],
+  "norms": {
+   "T mean": -27.38892629292623,
+   "T pattern": 5.68355154568381,
+   "T peak": 39.19502958689611,
+   "T rms": 27.972415727852155,
+   "T skin": -86.22032032351979,
+   "T slope": 2.5209126611079227,
+   "T tilt": -9.436864787441635,
+   "air": 0.0,
+   "glass": -7.371742822231363e-05,
+   "length": -12.270575002365607,
+   "outline max": 12.270575002365607,
+   "outline mean": 4.25337402695048,
+   "pressure": -108.3292228729988,
+   "stiffness mean": 0.9046264012697982,
+   "stiffness pattern": 0.24711415169347842,
+   "stress": 0.0,
+   "turning": 13.286109932459148,
+   "wall max": 0.2884453924595811,
+   "wall mean": 0.02536026981359216,
+   "wall rms": 0.12449010717026002,
+   "wall tilt": 0.10142300890801889,
+   "widest": 5.787837650825141,
+   "work": 0.04589141221720355
+  },
+  "seconds": 7.6,
+  "size": 6.135287501182804,
+  "trouble": []
+ },
+ "spun too fast in the reheat": {
+  "built": true,
+  "carried": {
+   "finished": 18.190910885072153,
+   "finished_outline_mm": 36.381821770144306,
+   "finished_wall": 0.36407631783268657,
+   "seconds": 31.4,
+   "stages": {
+    "shape": {
+     "outline_mm": 36.381821770144306,
+     "score": 18.190910885072153,
+     "wall": 0.36407631783268657
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "outline max",
+  "nearest": [
+   "reheat too long",
+   13.934484258141078
+  ],
+  "norms": {
+   "T mean": 14.696131057218672,
+   "T pattern": 8.056790847400617,
+   "T peak": 31.754014969085574,
+   "T rms": 16.75971798121035,
+   "T skin": 28.104193733417333,
+   "T slope": 1.7319132704656455,
+   "T tilt": -11.479954466440176,
+   "air": 0.0,
+   "glass": -0.0022115367296887847,
+   "length": -29.82220086893798,
+   "outline max": 29.822653484254708,
+   "outline mean": 10.533548209158939,
+   "pressure": 31.47951132094022,
+   "stiffness mean": -0.7912062830470914,
+   "stiffness pattern": 0.31936488119424455,
+   "stress": 0.0,
+   "turning": 35.748685290458354,
+   "wall max": 0.7694403607210123,
+   "wall mean": -0.3568403973779321,
+   "wall rms": 0.39794743616602035,
+   "wall tilt": -0.5488516893809806,
+   "widest": 25.813334016860708,
+   "work": 0.39543876320330773
+  },
+  "seconds": 64.4,
+  "size": 14.911326742127354,
+  "trouble": []
+ },
+ "starter bubble too big": {
+  "built": true,
+  "carried": {
+   "finished": 1.7964121506398878,
+   "finished_outline_mm": 0.5083741596883062,
+   "finished_wall": 0.4323012694828506,
+   "seconds": 84.7,
+   "stages": {
+    "first blow": {
+     "outline_mm": 0.6343621991833457,
+     "score": 1.829083105570437,
+     "wall": 0.441690842752003
+    },
+    "marver": {
+     "outline_mm": 0.2589473098713847,
+     "score": 2.0032842067293735,
+     "wall": 0.4928049116707874
+    },
+    "neck": {
+     "outline_mm": 0.27806497584283235,
+     "score": 1.7414469775959553,
+     "wall": 0.41664216031751355
+    },
+    "reheat": {
+     "outline_mm": 0.24498672254922818,
+     "score": 1.7292652859548885,
+     "wall": 0.41319494172551025
+    },
+    "shape": {
+     "outline_mm": 0.5083741596883062,
+     "score": 1.7964121506398878,
+     "wall": 0.4323012694828506
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "air",
+  "nearest": [
+   "gather run long",
+   13.092427966000805
+  ],
+  "norms": {
+   "T mean": -1.0311478131754571e-13,
+   "T pattern": 3.2575132695058534e-13,
+   "T peak": 6.821210263296962e-13,
+   "T rms": 3.416819941645044e-13,
+   "T skin": -2.2737367544323206e-13,
+   "T slope": 1.8745647518177605e-13,
+   "T tilt": 3.09656443989465e-13,
+   "air": 0.9966261524909791,
+   "glass": -0.1926701045258909,
+   "length": 6.938893903907228e-15,
+   "outline max": 1.2612700662588564e-14,
+   "outline mean": 2.0917822690374392e-15,
+   "pressure": -0.0657763392518973,
+   "stiffness mean": -0.3006518898917766,
+   "stiffness pattern": 0.0329851385971122,
+   "stress": 0.0,
+   "turning": 9.493554813914632e-14,
+   "wall max": 0.3311098793617204,
+   "wall mean": -0.2919611352717005,
+   "wall rms": 0.2934247089838512,
+   "wall tilt": 0.06649583332362942,
+   "widest": 0.0,
+   "work": 0.002631265594077389
+  },
+  "seconds": 0.1,
+  "size": 19.93252304981958,
+  "trouble": []
+ },
+ "starter bubble too small": {
+  "built": true,
+  "carried": {
+   "finished": 1.2784264938475822,
+   "finished_outline_mm": 0.3195090385981411,
+   "finished_wall": 0.2913462757256013,
+   "seconds": 68.7,
+   "stages": {
+    "first blow": {
+     "outline_mm": 0.2660223425924504,
+     "score": 1.3377577476654736,
+     "wall": 0.3067609910188078
+    },
+    "marver": {
+     "outline_mm": 0.2140579022066426,
+     "score": 1.170083488409164,
+     "wall": 0.26366559231761943
+    },
+    "neck": {
+     "outline_mm": 0.17206251919066784,
+     "score": 1.2730787420313183,
+     "wall": 0.28996585419408216
+    },
+    "reheat": {
+     "outline_mm": 0.17230337664527046,
+     "score": 1.2297141736307833,
+     "wall": 0.27882646698699665
+    },
+    "shape": {
+     "outline_mm": 0.3195090385981411,
+     "score": 1.2784264938475822,
+     "wall": 0.2913462757256013
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "air",
+  "nearest": [
+   "gather squat",
+   14.339816770915647
+  ],
+  "norms": {
+   "T mean": -4.031825349034894e-14,
+   "T pattern": 3.337340292741176e-13,
+   "T peak": 9.094947017729282e-13,
+   "T rms": 3.3616062211396746e-13,
+   "T skin": -1.1368683772161603e-13,
+   "T slope": 2.4022912318263585e-13,
+   "T tilt": 2.2600956698376292e-13,
+   "air": -1.061260385627027,
+   "glass": 0.06489907074717075,
+   "length": 6.938893903907228e-15,
+   "outline max": 1.2612700662588564e-14,
+   "outline mean": 2.0917822690374392e-15,
+   "pressure": 0.14696793982875533,
+   "stiffness mean": 0.11457686337124401,
+   "stiffness pattern": 0.03267145063652169,
+   "stress": 0.0,
+   "turning": 9.493554813914632e-14,
+   "wall max": 0.18317375840088285,
+   "wall mean": 0.11165955888873048,
+   "wall rms": 0.11621079034747639,
+   "wall tilt": -0.05377555017549466,
+   "widest": 0.0,
+   "work": 0.0009959799822741647
+  },
+  "seconds": 0.1,
+  "size": 21.22520771254054,
+  "trouble": []
+ },
+ "thin bottom hidden by its temperature": {
+  "built": true,
+  "carried": {
+   "finished": 4.617218387909107,
+   "finished_outline_mm": 3.7576336587891563,
+   "finished_wall": 1.5179464728233825,
+   "seconds": 109.2,
+   "stages": {
+    "neck": {
+     "outline_mm": 4.091006803644407,
+     "score": 4.379268872820791,
+     "wall": 1.4009242672318394
+    },
+    "reheat": {
+     "outline_mm": 4.29230191165224,
+     "score": 4.64319993269116,
+     "wall": 1.531064553915565
+    },
+    "shape": {
+     "outline_mm": 3.7576336587891563,
+     "score": 4.617218387909107,
+     "wall": 1.5179464728233825
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "work",
+  "nearest": [
+   "capped and let it cool",
+   6.531848727189081
+  ],
+  "norms": {
+   "T mean": -19.915162470837906,
+   "T pattern": 29.28284355794946,
+   "T peak": 66.7492462850438,
+   "T rms": 35.4132549065913,
+   "T skin": 1.657238888045299,
+   "T slope": 4.495232806312933,
+   "T tilt": -95.45010446970127,
+   "air": 0.3223152678518283,
+   "glass": 0.001246244416511815,
+   "length": 4.828493025767107,
+   "outline max": 4.838966615973816,
+   "outline mean": 2.9224733581109312,
+   "pressure": -5.419345074973535,
+   "stiffness mean": 0.43068836376406205,
+   "stiffness pattern": 0.13263649090236582,
+   "stress": 0.0,
+   "turning": 9.202540623375139,
+   "wall max": 0.8647301640572035,
+   "wall mean": -0.09068244127576672,
+   "wall rms": 0.4108886401349578,
+   "wall tilt": -1.3174897616117982,
+   "widest": 0.07955044785205173,
+   "work": 1.4735874609007247
+  },
+  "seconds": 0.4,
+  "size": 14.735874609007245,
+  "trouble": []
+ },
+ "too little glass": {
+  "built": true,
+  "carried": {
+   "finished": 2.4660080599287135,
+   "finished_outline_mm": 2.0758424689426294,
+   "finished_wall": 0.6375506379461954,
+   "seconds": 67.1,
+   "stages": {
+    "first blow": {
+     "outline_mm": 8.49257670580409,
+     "score": 4.246288352902045,
+     "wall": 0.5101460715002548
+    },
+    "marver": {
+     "outline_mm": 4.882330192211612,
+     "score": 2.441165096105806,
+     "wall": 0.23266752615071337
+    },
+    "neck": {
+     "outline_mm": 7.764222404675156,
+     "score": 3.882111202337578,
+     "wall": 0.48193455245728667
+    },
+    "reheat": {
+     "outline_mm": 4.968040192434485,
+     "score": 2.4840200962172423,
+     "wall": 0.48415513058205645
+    },
+    "shape": {
+     "outline_mm": 2.0758424689426294,
+     "score": 2.4660080599287135,
+     "wall": 0.6375506379461954
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "glass",
+  "nearest": [
+   "gather run long",
+   6.000000000000005
+  ],
+  "norms": {
+   "T mean": -9.118174389541124e-14,
+   "T pattern": 4.0342490993416306e-13,
+   "T peak": 7.958078640513122e-13,
+   "T rms": 4.1360097724158725e-13,
+   "T skin": -1.1368683772161603e-13,
+   "T slope": 2.1046858554611448e-13,
+   "T tilt": 5.105361043384659e-13,
+   "air": 0.05661889399950811,
+   "glass": -0.31078666072101657,
+   "length": 0.0,
+   "outline max": 1.9999999999999982,
+   "outline mean": 1.4776117662014032,
+   "pressure": -0.03173817676724866,
+   "stiffness mean": -0.20252606701166584,
+   "stiffness pattern": 0.030994483589694168,
+   "stress": 0.0,
+   "turning": 2.2322661743857966,
+   "wall max": 0.26153843953770833,
+   "wall mean": -0.19916875953551855,
+   "wall rms": 0.2016825829930846,
+   "wall tilt": 0.034406404713491205,
+   "widest": -3.9999999999999964,
+   "work": 0.0038189389479367105
+  },
+  "seconds": 0.1,
+  "size": 6.215733214420331,
+  "trouble": []
+ },
+ "too much glass": {
+  "built": true,
+  "carried": {
+   "finished": 1.9018255248262417,
+   "finished_outline_mm": 3.1871911719867017,
+   "finished_wall": 0.4628185742727593,
+   "seconds": 81.9,
+   "stages": {
+    "first blow": {
+     "outline_mm": 7.3221271545041615,
+     "score": 3.6610635772520808,
+     "wall": 0.4463457374552238
+    },
+    "marver": {
+     "outline_mm": 5.05174065350257,
+     "score": 2.525870326751285,
+     "wall": 0.23404587627498796
+    },
+    "neck": {
+     "outline_mm": 8.427971222221272,
+     "score": 4.213985611110636,
+     "wall": 0.4898180836590915
+    },
+    "reheat": {
+     "outline_mm": 7.421550257230742,
+     "score": 3.710775128615371,
+     "wall": 0.4972004822245968
+    },
+    "shape": {
+     "outline_mm": 3.1871911719867017,
+     "score": 1.9018255248262417,
+     "wall": 0.4628185742727593
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "glass",
+  "nearest": [
+   "gather too cold",
+   5.198663110195698
+  ],
+  "norms": {
+   "T mean": -6.845372622237648e-14,
+   "T pattern": 4.031300265250465e-13,
+   "T peak": 1.1368683772161603e-12,
+   "T rms": 4.0890063697653096e-13,
+   "T skin": -1.1368683772161603e-13,
+   "T slope": 2.546050286833054e-13,
+   "T tilt": -1.712785436860622e-13,
+   "air": -0.06001800972625304,
+   "glass": 0.2599331555097849,
+   "length": 6.938893903907228e-15,
+   "outline max": 2.0000000000000018,
+   "outline mean": 1.4163002825640587,
+   "pressure": 0.03566457284614444,
+   "stiffness mean": 0.16351381521727743,
+   "stiffness pattern": 0.020994246948889263,
+   "stress": 0.0,
+   "turning": 2.1405508961830932,
+   "wall max": 0.17374443678743198,
+   "wall mean": 0.1553970838578288,
+   "wall rms": 0.15671700594629814,
+   "wall tilt": -0.03676354094132931,
+   "widest": 4.0000000000000036,
+   "work": 0.005458100223181046
+  },
+  "seconds": 0.1,
+  "size": 5.198663110195698,
+  "trouble": []
+ },
+ "torch on the belly": {
+  "built": true,
+  "carried": {
+   "finished": 2.7203011711872263,
+   "finished_outline_mm": 0.8175922019817011,
+   "finished_wall": 0.7229884157786599,
+   "seconds": 148.4,
+   "stages": {
+    "neck": {
+     "outline_mm": 0.7845848918637728,
+     "score": 1.3565624101368652,
+     "wall": 0.31168488430343294
+    },
+    "reheat": {
+     "outline_mm": 1.0000097657715674,
+     "score": 0.7071530640345682,
+     "wall": 0.15192057295252046
+    },
+    "shape": {
+     "outline_mm": 0.8175922019817011,
+     "score": 2.7203011711872263,
+     "wall": 0.7229884157786599
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "stiffness pattern",
+  "nearest": [
+   "wet tool on the shoulder",
+   1.5105198744860258
+  ],
+  "norms": {
+   "T mean": 21.609346083388054,
+   "T pattern": 41.87515929404354,
+   "T peak": 133.59196463670628,
+   "T rms": 47.12210525913672,
+   "T skin": -4.9130066835359685,
+   "T slope": 10.61816046919167,
+   "T tilt": 50.36071638608448,
+   "air": 0.0,
+   "glass": 0.0,
+   "length": 0.0,
+   "outline max": 0.0,
+   "outline mean": 0.0,
+   "pressure": 0.0,
+   "stiffness mean": -0.0001704499689852977,
+   "stiffness pattern": 1.05731011540012,
+   "stress": 0.0,
+   "turning": 0.0,
+   "wall max": 0.0,
+   "wall mean": 0.0,
+   "wall rms": 0.0,
+   "wall tilt": 0.0,
+   "widest": 0.0,
+   "work": 1.3845612220578589e-30
+  },
+  "seconds": 0.0,
+  "size": 3.524367051333734,
+  "trouble": []
+ },
+ "wet newspaper on the belly": {
+  "built": true,
+  "carried": {
+   "finished": 1.673574391062247,
+   "finished_outline_mm": 2.125237115110775,
+   "finished_wall": 0.39754185877792914,
+   "seconds": 109.7,
+   "stages": {
+    "neck": {
+     "outline_mm": 2.4435522661582696,
+     "score": 1.2217761330791348,
+     "wall": 0.10336128449536305
+    },
+    "reheat": {
+     "outline_mm": 3.356021582612226,
+     "score": 1.678010791306113,
+     "wall": 0.0993250576543184
+    },
+    "shape": {
+     "outline_mm": 2.125237115110775,
+     "score": 1.673574391062247,
+     "wall": 0.39754185877792914
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "stiffness pattern",
+  "nearest": [
+   "let the tip go cold",
+   1.6255715863339326
+  ],
+  "norms": {
+   "T mean": -38.05187964002068,
+   "T pattern": 26.393277414123,
+   "T peak": 74.43401709434318,
+   "T rms": 46.30929320122988,
+   "T skin": 4.070348036654309,
+   "T slope": 2.7512568010842324,
+   "T tilt": -62.636331817611605,
+   "air": 0.0,
+   "glass": 0.0,
+   "length": 0.0,
+   "outline max": 0.0,
+   "outline mean": 0.0,
+   "pressure": 0.0,
+   "stiffness mean": 1.063023589392407,
+   "stiffness pattern": 0.8172107209717652,
+   "stress": 0.0,
+   "turning": 0.0,
+   "wall max": 0.0,
+   "wall mean": 0.0,
+   "wall rms": 0.0,
+   "wall tilt": 0.0,
+   "widest": 0.0,
+   "work": 3.8118223553165195e-30
+  },
+  "seconds": 0.0,
+  "size": 2.7240357365725507,
+  "trouble": []
+ },
+ "wet tool near the tip": {
+  "built": true,
+  "carried": {
+   "finished": 2.009294894630142,
+   "finished_outline_mm": 0.8132620664215329,
+   "finished_wall": 0.49460054763943934,
+   "seconds": 84.7,
+   "stages": {
+    "neck": {
+     "outline_mm": 0.642287137893479,
+     "score": 0.4435787226990355,
+     "wall": 0.09276998633825029
+    },
+    "reheat": {
+     "outline_mm": 1.0819980506778706,
+     "score": 0.5409990253389353,
+     "wall": 0.0627036581742817
+    },
+    "shape": {
+     "outline_mm": 0.8132620664215329,
+     "score": 2.009294894630142,
+     "wall": 0.49460054763943934
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "stiffness pattern",
+  "nearest": [
+   "wet newspaper on the belly",
+   1.8271948643687712
+  ],
+  "norms": {
+   "T mean": -13.466205047609764,
+   "T pattern": 33.97083496219983,
+   "T peak": 116.96974161388539,
+   "T rms": 36.54252736762044,
+   "T skin": -3.1628959634829243,
+   "T slope": 8.252684724978252,
+   "T tilt": -64.18478560095575,
+   "air": 0.0,
+   "glass": 0.0,
+   "length": 0.0,
+   "outline max": 0.0,
+   "outline mean": 0.0,
+   "pressure": 0.0,
+   "stiffness mean": 0.0,
+   "stiffness pattern": 1.3653691802823964,
+   "stress": 0.0,
+   "turning": 0.0,
+   "wall max": 0.0,
+   "wall mean": 0.0,
+   "wall rms": 0.0,
+   "wall tilt": 0.0,
+   "widest": 0.0,
+   "work": 9.702699249901751e-30
+  },
+  "seconds": 0.0,
+  "size": 4.551230600941322,
+  "trouble": []
+ },
+ "wet tool on the shoulder": {
+  "built": true,
+  "carried": {
+   "finished": 1.1723841731606275,
+   "finished_outline_mm": 0.8175035135959278,
+   "finished_wall": 0.2642471853454178,
+   "seconds": 84.0,
+   "stages": {
+    "neck": {
+     "outline_mm": 1.5059313587816856,
+     "score": 1.6289051617446741,
+     "wall": 0.385112040934428
+    },
+    "reheat": {
+     "outline_mm": 1.3852413898948748,
+     "score": 1.593303796842265,
+     "wall": 0.37528469331240005
+    },
+    "shape": {
+     "outline_mm": 0.8175035135959278,
+     "score": 1.1723841731606275,
+     "wall": 0.2642471853454178
+    }
+   },
+   "trouble": []
+  },
+  "dropped": null,
+  "kept": true,
+  "largest": "stiffness pattern",
+  "nearest": [
+   "torch on the belly",
+   1.5105198744860258
+  ],
+  "norms": {
+   "T mean": -19.628778983074284,
+   "T pattern": 40.25248783885221,
+   "T peak": 130.80951276985252,
+   "T rms": 44.783386892723115,
+   "T skin": 0.3032204560037144,
+   "T slope": 10.921188216342745,
+   "T tilt": 58.53686873292959,
+   "air": 0.0,
+   "glass": 0.0,
+   "length": 0.0,
+   "outline max": 0.0,
+   "outline mean": 0.0,
+   "pressure": 0.0,
+   "stiffness mean": 0.00010188313550988544,
+   "stiffness pattern": 1.5104660777459278,
+   "stress": 0.0,
+   "turning": 0.0,
+   "wall max": 0.0,
+   "wall mean": 0.0,
+   "wall rms": 0.0,
+   "wall tilt": 0.0,
+   "widest": 0.0,
+   "work": 1.6546122617924767e-30
+  },
+  "seconds": 0.0,
+  "size": 5.03488692581976,
+  "trouble": []
+ }
+}

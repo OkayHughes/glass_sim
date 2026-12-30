@@ -7,6 +7,9 @@ uv sync
 uv run pytest -n 6
 ```
 
+The code also runs on JAX 0.4.25 with NumPy 1.26, the newest JAX that can be built for CUDA 11. It uses the
+processor unless `GLASS_FEM_PLATFORMS=cuda,cpu` is set; as it stands a graphics card does not make it faster.
+
 ## Status
 
 | Stage 1 task | State |
@@ -180,6 +183,49 @@ each can be replaced alone:
     shape, so it cannot judge a starting piece's temperature. As a measure of how well a result matches its
     goal it tracked both the miss and the wall error.
 - **Not written yet:** a grammar for composing primitives, or primitives such as tap-trim and paper-blow.
+
+## A library of mistakes
+
+`glass_fem/mistakes` is an opt-in library of 100 flawed pieces for testing frameworks with: distance measures,
+applicability checks, controllers that must recover. Nothing else depends on it.
+
+    from glass_fem import mistakes
+    ex = mistakes.load("blew with a hot tip")
+    ex.state, ex.nominal, ex.next, ex.goal      # the flawed piece, its nominal twin, the next stage and its goal
+
+- **What an example is.** The nominal vase with one common mistake made on the way, handed over at a station:
+  the gather, or the end of one of the vase's five stages. `catalog.toml` says what the glassblower did and how
+  the process is changed to do it. 82 are made by running the changed process. 18 are written into the piece's
+  fields, for what no tool here can do (a torch, a wet tool, lost air); the figure marks them.
+- **Built pieces** are in `library/mistakes`: one snapshot per example, the nominal piece at each station, and
+  the piece each example becomes if the rest of the vase is made regardless (`carried/`). `index.json` holds
+  everything measured. `studies/mistakes.py build`, `carry`, `norms`, `choose` and `figure` remake it (25 minutes).
+- **Norms.** `mistakes/norms.py` measures each example against its nominal twin 23 ways: temperature (mean,
+  spread, peak, pattern, slope, tip-to-pipe tilt, skin), outline, length, width, direction, wall (largest, spread,
+  mean, tilt), glass, stiffness (level and pattern), viscous work, stress, air and pressure. Each has a unit, about
+  what a glassblower would notice. The units are provisional judgments.
+  - The same process on a slightly different mesh is at most 0.54 of a unit off in any norm. That needed fields
+    read on 20 rings along the wall, not 60: with 60 the temperature slope was 4 units off and the wall 2.
+  - Examples are told apart by their largest difference in any norm. Every kept example is at least 1.46 units
+    from the others at its station (median 3.25).
+  - No example moves `stress`: every station is in the hot shop. Cooling mistakes are a gap.
+  - `T tilt` and `wall tilt` were added because nothing else saw where along the piece a flaw sits: a cold band
+    on the shoulder and one near the tip were the same example.
+- **How the 100 were chosen.** 125 candidates were written before any was built. Of those, 3 destroy the piece
+  (a reheat with the pipe tilted up ruptures it; pipe down, it runs off the pipe), 7 are too faint to notice, 6 are
+  within a unit of another example in every norm, and 9 were the nearest to others once 100 were kept.
+  `library/mistakes/dropped.json` lists them with reasons.
+- **What the mistakes cost** if the rest of the vase is made regardless, judged by the nominal vase's outline
+  (2 mm) and wall (20%): 28 still make the vase, 67 miss by up to 18 tolerances, and 5 cannot be finished (the
+  next tool refuses a piece outside its limits, the piece ruptures, or the run fails).
+  - Size at hand-over says little about cost: over the 81 examples handed over before the last stage, no norm's
+    rank agreement with the final miss is above 0.44. A bubble that lost 30% of its air is 60 units off in pressure
+    and still makes the vase. A gather 40 K hotter at the tip and 40 K cooler at the pipe is under 2 units off and misses by 8 tolerances.
+- **What building it turned up in the simulator.**
+  - Glass that runs off the pipe is not an event: the mesh grows without bound (a gather held pipe-down for 5 s
+    is 370 mm long after 2.9 s). The build stops such runs itself, at 400 mm or 4 minutes.
+  - Carrying on from "held the gather pipe-up" fails inside the solver with a `KeyError`. Not yet looked into.
+- Figures: `notebook/figures/mistakes.png` (every example against every norm) and `mistakes_gallery.png`.
 
 ## Open items
 

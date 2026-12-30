@@ -146,6 +146,11 @@ def _gather(g, h):
     return replace(s, gas_n=np.array([P_ATM * air / (R_GAS * hot), 0, 0, 0]), gas_T=np.full(MAX_CAVITIES, hot))
 
 
+def starting_piece(problem, h=0.003):
+    """The problem's gather, with its own air, before anything is done to it."""
+    return _gather(problem.gather, h)
+
+
 def simulate(problem, h=0.003, interval=0.1, glasses=None, say: Callable = lambda text: None,
              start=None):
     """Run every stage. h: element size, m. interval: how long each control input is held, s.

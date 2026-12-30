@@ -9,6 +9,8 @@ from ..energies import quadrature as Q
 from ..mesh.generate import Segment, line, mesh_region
 from ..state import AXIS, BONDED, CAVITY, FREE, PIPE, make_state
 
+trapezoid = getattr(np, "trapezoid", None) or np.trapz      # NumPy 2 renamed it
+
 
 def gather(diameter, length, bubble, T, h):
     """A round-ended gather on the pipe: tip at z = 0, pipe at z = length. Meters and deg C.
@@ -84,7 +86,7 @@ def direction(profile):
 def volume(points):
     """Volume enclosed by a face given as points in the r-z plane."""
     r, z = points[np.argsort(points[:, 1])].T
-    return float(np.pi * np.trapezoid(r**2, z))
+    return float(np.pi * trapezoid(r**2, z))
 
 
 def area(points):
@@ -127,6 +129,17 @@ class Goal:
     wall: np.ndarray = None     # (k,) m at the points, NaN where it is not judged; None: not judged
     wall_tolerance: float = 0.2     # as a log ratio, so 0.2 is about 20%
     turning_tolerance: float = None     # rad; None: reported but not judged
+
+    @classmethod
+    def of(cls, state, tolerance=2e-3, wall_tolerance=0.2, n=40, unjudged=0.08):
+        """The goal that a given piece meets exactly: its outline and its wall.
+
+        The wall is left unjudged over a share of the outline next to the pipe, where the glass is
+        cut away later.
+        """
+        p, wall = outer_profile(state, n), wall_profile(state, n)
+        wall = np.where(np.arange(n) < unjudged * n, np.nan, wall)
+        return cls(p[:, ::-1].copy(), np.full(n, tolerance), wall, wall_tolerance)
 
     def curve(self, n=200):
         """(points (n, 2) as (radius, distance below the pipe), tolerance (n,))."""
