@@ -93,7 +93,7 @@ def _task(where, d, after):
 
 
 def _goal(where, d):
-    _known(where + " goal", d, {"curve", "tolerance"})
+    _known(where + " goal", d, {"curve", "tolerance", "wall", "wall_tolerance", "turning_tolerance"})
     c = d.get("curve")
     if not (isinstance(c, list) and len(c) >= 2 and all(isinstance(p, list) and len(p) in (2, 3) for p in c)):
         raise ProblemError(f"{where} goal: curve needs points [mm below the pipe, diameter in mm] "
@@ -104,7 +104,19 @@ def _goal(where, d):
         raise ProblemError(f"{where} goal: list the curve from the pipe to the tip")
     if (np.hypot(np.diff(rows[:, 0]), np.diff(rows[:, 1])) == 0).any() or (rows[:, 2] <= 0).any():
         raise ProblemError(f"{where} goal: repeated points or a zero tolerance")
-    return Goal(rows[:, :2] * [1e-3, 0.5e-3], rows[:, 2] * 1e-3)
+    wall = d.get("wall")
+    if wall is not None:
+        if not (isinstance(wall, list) and len(wall) == len(c)):
+            raise ProblemError(f"{where} goal: wall needs one thickness in mm for each point of the curve, "
+                               "or 0 where the wall is not judged")
+        wall = np.array([_number(where, "wall", v, 0, 1000) for v in wall]) * 1e-3
+        if not (wall > 0).any():
+            raise ProblemError(f"{where} goal: wall is 0 everywhere, so it judges nothing")
+        wall = np.where(wall > 0, wall, np.nan)
+    turn = d.get("turning_tolerance")
+    return Goal(rows[:, :2] * [1e-3, 0.5e-3], rows[:, 2] * 1e-3, wall,
+                _number(where, "wall_tolerance", d.get("wall_tolerance", 20), 0.1, 1000) / 100,
+                None if turn is None else np.deg2rad(_number(where, "turning_tolerance", turn, 0.01, 180)))
 
 
 def _check_overlap(where, tasks):

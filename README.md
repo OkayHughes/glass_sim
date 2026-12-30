@@ -128,8 +128,11 @@ each can be replaced alone:
 - **Primitives now:** marver, jack, paddle, blow, reheat, wait. Each has an open-loop and a closed-loop controller,
   except wait.
 - **Leaving a regime** is reported, not stopped, like the failure events.
-- **Goal error** is the largest distance from the goal curve to the outer face. Wall thickness and temperature are
-  not part of goals yet.
+- **Goal error** is the largest distance from the goal curve to the outer face. A goal may also give the wall at
+  the points of its curve (`goal.wall`, with `goal.wall_tolerance` in percent), because an outline can be met with
+  the wall far off. It may limit the mean difference in direction between outline and curve
+  (`goal.turning_tolerance`, degrees), which is the transport distance between their curvatures. The direction is
+  reported for every goal. The vase's last stage gives its wall. Temperature is not part of goals yet.
 - **Blowing** seals the air in. Breath expands about fourfold as the glass heats it, and the guided controller
   stops early to allow for it.
 - **Reachable sets.** `studies/reachable.py` samples one strategy, jack then blow, over three settings from one
@@ -137,17 +140,42 @@ each can be replaced alone:
   Unseen outlines are off by 0.17 mm (median) and 1.8 mm (worst). For five hand-drawn goals it called all five
   right, in reach or not, within 2 mm. The estimate holds for that one starting shape and temperature only.
   Results: `notebook/figures/reachable.png`. No optimizer or gradient exists yet.
-- **When a strategy applies (open question).** `studies/applicability.py` tests ways of judging a starting piece
-  before simulating: twelve flawed versions of one bubble, with ground truth from simulator searches
-  (`notebook/figures/applicability.png`). Findings from that one experiment, twelve cases:
-  - A goal outline can be met with the wall far off (up to 65%), so goals need wall thickness.
-  - A piece 40 K cooler or warmer all over is harmless: pressure and time make up for it. What hurts is a change
-    in the pattern of stiffness along the piece, sharp (a cold spot) or smooth (a tip-to-pipe gradient).
-  - Least viscous work over all flows (`control/transport.py`) does not predict trouble. Work is not scarce
-    (0.1 to 0.4 s needed, 10 s available), and its cheapest plan slides cold glass along the wall, which no tool
-    can do. Restricting it to flows the tools can drive is the untested next step.
-  - "Stiffness pattern" (spread of log viscosity times wall against the nominal piece, at matched glass) tracked
-    wall error closely, but it was devised after seeing the results and has not been tested on new cases.
+- **When a strategy applies.** `studies/applicability.py` tests ways of judging a starting piece before
+  simulating it. One strategy (jack then blow), one goal, and flawed versions of one bubble. Ground truth is the
+  best result a simulator search over the settings could find (35 to 49 runs per piece).
+  - *First experiment* (`notebook/figures/applicability.png`): twelve pieces, outline goal.
+    - The outline can be met with the wall far off, so goals now take a wall.
+    - A piece 40 K cooler or warmer all over is harmless: pressure and time make up for it. What hurts is a
+      change in the pattern of stiffness along the piece, sharp (a cold spot) or smooth (a tip-to-pipe gradient).
+    - Least viscous work over all flows (`control/transport.py`) does not predict trouble. Work is not scarce
+      (0.1 to 0.4 s needed, 10 s available), and its cheapest plan slides cold glass along the wall, which no
+      tool can do.
+  - *Second experiment* (`notebook/figures/applicability2.png`): the goal also asks for the wall within 20%.
+    Eighteen new pieces were chosen before any was simulated, and every score of them was filed before any
+    result was read.
+    - With the wall judged, 15 of the 18 miss the goal (7 of 15 in the first set, searched again). A tip-to-pipe
+      gradient of 25 K already puts the wall off by a factor of 1.35. Smooth errors are not safer than sharp ones.
+    - Uniform offsets have a limit: 80 K warmer is fine, 80 K cooler runs into the load limits and misses by 3.9
+      tolerances. A 15 s reheat first does not rescue it (3.1).
+    - A hot spot is as bad as a cold one. A spot 150 K colder misses wherever it sits, least near the pipe.
+    - An uneven first blow (tip 60 K hotter or cooler when blown) is the worst flaw: wall off by a factor of 2.8 to 6.8.
+  - *Drivable flow* is the score that came out of this (`control/drive.py`, `step.flow_response`). Each tool's
+    effect on the starting piece is one linear solve: the flow per Pa of air, and per N of jack at each allowed
+    height. The piece can then be driven to (start + loads x effects), with loads up to the primitives' limits.
+    That is a first-order estimate of the strategy's reachable set from that piece, and its distance from the goal
+    is a predicted miss in the goal's own tolerances. The nominal piece is known to reach the goal, so the
+    estimate's error there is carried over as a correction. Nothing in it is specific to axial symmetry.
+    - It was built on the first set (rank agreement 0.96) and then fixed. On the second set: rank agreement 0.80
+      (90% interval 0.56 to 0.92 over resampled cases), within one tolerance of the simulator for 14 of 18, on the
+      wrong side of the tolerance for 3 of 18. A check takes a few seconds against some 35 simulations.
+    - Next best on the second set is the stiffness pattern, 0.55 (0.13 to 0.85). It cannot see that a uniformly
+      cold piece runs out of load. No other score carried over (0.44 or less). Drivable flow beats the stiffness
+      pattern in 95% of resamples, which is suggestive, not settled.
+    - It overrates flaws of shape alone (grooves, a small first blow) by 0.7 to 0.9 tolerances: real blowing
+      smooths them out, and a first-order estimate cannot. It underrates the worst misses (9.4 called 3.9).
+  - Limits of all this: one strategy, one goal, one nominal piece, and the estimate needs a nominal run that
+    reaches the goal. Only 3 of the 18 new pieces met the goal, so yes-or-no counts say little there. Ground truth
+    is the best result found, so true misses may be somewhat smaller.
   - Transport distance between curvatures (the difference of tangent direction along the outline) sees only
     shape, so it cannot judge a starting piece's temperature. As a measure of how well a result matches its
     goal it tracked both the miss and the wall error.

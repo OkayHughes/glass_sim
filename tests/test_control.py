@@ -35,6 +35,8 @@ def test_the_vase_file_is_valid_and_in_si():
     (lambda d: d["stage"][0]["step"][0].update(controller="magic"), "unknown controller"),
     (lambda d: d["stage"][0]["goal"].update(curve=[[5, 30], [0, 20]]), "from the pipe to the tip"),
     (lambda d: d["stage"][1]["step"].append(dict(do="blow", seconds=2, start=1, air=5)), "overlap"),
+    (lambda d: d["stage"][0]["goal"].update(wall=[3, 3]), "one thickness in mm for each point"),
+    (lambda d: d["stage"][0]["goal"].update(wall=[0] * 7), "judges nothing"),
     (lambda d: d["gather"].pop("bubble"), "bubble is missing"),
 ])
 def test_mistakes_are_caught_before_running(change, message):
@@ -63,6 +65,34 @@ def test_goal_error_is_the_distance_to_the_outer_face():
     worst, score, at = shape.Goal(wide, np.linspace(1e-3, 4e-3, 31)).error(s)
     assert worst == pytest.approx(0.002, rel=0.05) and score == pytest.approx(2.0, rel=0.05)
     assert at < 0.032                                           # judged where the tolerance is tight
+
+
+def test_goal_judges_the_wall_and_the_direction():
+    """The gather's wall is 10 mm everywhere: its two caps share a center."""
+    s = shape.gather(0.03, 0.046, 0.01, 980.0, 0.003)
+    a = np.linspace(0, np.pi / 2, 30)
+    exact = np.vstack([[[0, 0.015]], np.column_stack([0.031 + 0.015 * np.sin(a), 0.015 * np.cos(a)])])
+    tol = np.full(31, 1e-3)
+    g = shape.Goal(exact, tol, wall=np.full(31, 0.010))
+    off, score, _ = g.wall_error(s)
+    assert off < 0.02 and g.turning(s) < 0.03 and g.score(s) < 0.1
+    thin = shape.Goal(exact, tol, wall=np.full(31, 0.008))
+    off, score, _ = thin.wall_error(s)
+    assert off == pytest.approx(np.log(10 / 8), abs=0.02) and thin.score(s) == pytest.approx(score)
+    assert score == pytest.approx(np.log(10 / 8) / 0.2, abs=0.1)
+    part = shape.Goal(exact, tol, wall=np.where(np.arange(31) < 3, 0.010, np.nan))      # judged near the pipe only
+    assert part.wall_error(s)[0] < 0.02
+    tilted = shape.Goal(exact, tol, turning_tolerance=0.01)
+    assert tilted.score(s) == pytest.approx(tilted.turning(s) / 0.01) and shape.Goal(exact, tol).score(s) < 0.1
+
+
+def test_a_goal_file_may_give_the_wall():
+    with open(VASE, "rb") as f:
+        data = copy.deepcopy(tomllib.load(f))
+    data["stage"][0]["goal"].update(wall=[0, 8, 8, 8, 8, 0, 9], wall_tolerance=25, turning_tolerance=5)
+    g = schedule.parse(data).stages[0].goal
+    assert np.isnan(g.wall[[0, 5]]).all() and g.wall[1] == pytest.approx(0.008)
+    assert g.wall_tolerance == pytest.approx(0.25) and g.turning_tolerance == pytest.approx(np.deg2rad(5))
 
 
 def test_planned_tool_motion_lands_on_its_target():

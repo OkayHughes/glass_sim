@@ -291,6 +291,29 @@ def _swirl(prob, x, fixed, dtheta, omega):
     return d, np.where(fixed, K @ d - load, 0.0)
 
 
+def flow_response(state, controls, params, forces=(), pressure=()):
+    """Flow that extra loads would start, linearized about the state: velocities (k, n, 2).
+
+    forces: nodal force fields (n, 2), in N on the whole ring. pressure: cavities that get 1 Pa
+    more. The piece is held as in `controls` and keeps its volume. A sealed bubble answers as a
+    gas spring over controls.dt. Loads already on the piece are left out: the answer is the change
+    they would make to its flow. One factorization per load.
+    """
+    prob = _Problem(state, controls, params)
+    fixed, _ = _constraints(state, controls)
+    free = np.flatnonzero(~fixed[:, :2].ravel())
+    _, blocks, c, C, G, comp = prob.linearize(prob.X, state.p[prob.corners])
+    H = _assemble(blocks, 2 * prob.n)
+    loads = [np.asarray(f, float).ravel() for f in forces]
+    if len(pressure):
+        gv = _batched(boundary.derivatives, [prob.X[prob.edges]])[2]
+        for k in pressure:
+            on = prob.cav == k
+            loads.append(np.bincount(prob.edof[on].ravel(), gv[on].ravel(), 2 * prob.n))
+    return np.array([_solve_kkt(H, C, G, comp, -f, np.zeros_like(c), free)[0].reshape(-1, 2) / prob.dt
+                     for f in loads]).reshape(-1, prob.n, 2)
+
+
 def step(state, controls, params):
     """Advance one time step: flow, then heat, then the freeze-in record and stress. Pure and deterministic.
 

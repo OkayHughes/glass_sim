@@ -33,7 +33,9 @@ class StageResult(NamedTuple):
     stage: object
     state: object           # at the end of the stage
     error: float            # m, worst distance from the goal curve; NaN without a goal
-    score: float            # the same over the tolerance; at most 1 if the goal was met
+    score: float            # worst miss over its tolerance; at most 1 if the goal was met
+    wall: float = np.nan    # worst log ratio of the wall to the goal's; NaN if the goal gives none
+    turning: float = np.nan     # rad, mean difference in direction from the goal curve
 
 
 class Result(NamedTuple):
@@ -210,10 +212,17 @@ def simulate(problem, h=0.003, interval=0.1, glasses=None, say: Callable = lambd
                             inside=inside, breath=breath,
                             tools=[(x.task.primitive, *x.q, *x.v) for x in now.values() if x.q is not None]))
         err, score, at = stage.goal.error(s) if stage.goal else (np.nan, np.nan, np.nan)
-        done.append(StageResult(stage, s, err, score))
+        wall, turn, extra = np.nan, np.nan, ""
+        if stage.goal:
+            turn, score = stage.goal.turning(s), stage.goal.score(s)
+            extra = f", direction off by {np.rad2deg(turn):.1f} deg on average"
+            if stage.goal.wall is not None:
+                wall, _, low = stage.goal.wall_error(s)
+                extra = f", wall off by up to {np.expm1(wall):.0%} ({1e3 * low:.0f} mm below the pipe)" + extra
+        done.append(StageResult(stage, s, err, score, wall, turn))
         say(f"{stage.name}: {stage.seconds:.0f} s, widest {2e3 * s.x[:, 0].max():.1f} mm, "
             f"length {1e3 * log[-1]['length']:.1f} mm, {s.T.min():.0f} to {s.T.max():.0f} C"
             + ("" if stage.goal is None else
-               f"; off its curve by up to {1e3 * err:.1f} mm, goal {'met' if score <= 1 else 'MISSED'} "
-               f"({score:.2f} of tolerance, worst {1e3 * at:.0f} mm below the pipe)"))
+               f"; off its curve by up to {1e3 * err:.1f} mm ({1e3 * at:.0f} mm below the pipe){extra}; "
+               f"goal {'met' if score <= 1 else 'MISSED'} ({score:.2f} of tolerance)"))
     return Result(problem, start, done, breaches, monitor.events, monitor, log)

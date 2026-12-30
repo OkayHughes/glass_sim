@@ -3,6 +3,7 @@ from dataclasses import dataclass
 
 import numpy as np
 from scipy.interpolate import PchipInterpolator
+from scipy.spatial import cKDTree
 
 from ..energies import quadrature as Q
 from ..mesh.generate import Segment, line, mesh_region
@@ -32,29 +33,52 @@ def gather(diameter, length, bubble, T, h):
         Segment(line([0, b - a], [0, 0]), n(b - a), BONDED, AXIS)], 0.6 * h * h), T=T)
 
 
-def surface(state, tag=FREE):
+def surface(state, tag=FREE, samples=7):
     """(points (k, 2), temperatures (k,)) along the outer face, or along a cavity face."""
     e = state.edges[state.edge_tag == tag]
-    t = np.linspace(-1, 1, 7)
+    t = np.linspace(-1, 1, samples)
     N = np.stack([t * (t - 1) / 2, t * (t + 1) / 2, 1 - t**2], 1)
     return np.einsum("qa,eai->eqi", N, state.x[e]).reshape(-1, 2), (state.T[e] @ N.T).ravel()
 
 
-def outer_profile(state, n):
-    """(n, 2) outer face from the pipe to the tip at equal arc length: (radius, distance below the pipe)."""
+def outer_nodes(state):
+    """Nodes along the outer face, from the pipe to the tip."""
     nxt = {int(e[0]): e for e in state.edges[state.edge_tag == FREE]}
     node, path = (set(nxt) - {int(e[1]) for e in nxt.values()}).pop(), []
     while node in nxt:
         e = nxt[node]
-        path += [state.x[e[0]], state.x[e[2]]]
+        path += [int(e[0]), int(e[2])]
         node = int(e[1])
-    p = np.array(path + [state.x[node]])
-    if p[0, 1] < p[-1, 1]:
-        p = p[::-1]
+    path = np.array(path + [node])
+    return path if state.x[path[0], 1] > state.x[path[-1], 1] else path[::-1]
+
+
+def outer_profile(state, n):
+    """(n, 2) outer face from the pipe to the tip at equal arc length: (radius, distance below the pipe)."""
+    p = state.x[outer_nodes(state)]
     p = np.column_stack([p[:, 0], ends(state)[1] - p[:, 1]])
     s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(p, axis=0).T))])
     u = np.linspace(0, s[-1], n)
     return np.column_stack([np.interp(u, s, p[:, i]) for i in range(2)])
+
+
+def wall_profile(state, n):
+    """(n,) wall thickness at the points of outer_profile: distance to the nearest cavity face, m."""
+    inner = surface(state, CAVITY, 25)[0]
+    if len(inner) == 0:
+        raise ValueError("the piece has no bubble, so it has no wall to measure")
+    p = outer_profile(state, n)
+    return cKDTree(np.column_stack([inner[:, 0], ends(state)[1] - inner[:, 1]])).query(p)[0]
+
+
+def direction(profile):
+    """Direction of a curve (k, 2) along its length, rad, without jumps of a full turn.
+
+    Its derivative along the curve is the curvature. So the mean absolute difference between two of
+    these, each taken at equal steps of its own length, is the transport (W1) distance between the
+    two curvatures, with distance counted as a share of the length.
+    """
+    return np.unwrap(np.arctan2(*np.diff(profile, axis=0).T[::-1]))
 
 
 def volume(points):
@@ -92,9 +116,17 @@ def radius_near(state, z, reach):
 
 @dataclass(frozen=True)
 class Goal:
-    """An outer profile to reach. points: (k, 2) distance below the pipe and radius, in meters."""
+    """An outer profile to reach. points: (k, 2) distance below the pipe and radius, in meters.
+
+    An outline alone leaves the wall open, and two pieces with the same outline can differ a great
+    deal in their walls. So a goal may also give the wall at its points, and a limit on how far the
+    direction of the outline may differ from the curve's on average.
+    """
     points: np.ndarray
     tolerance: np.ndarray       # (k,) m, interpolated between the points
+    wall: np.ndarray = None     # (k,) m at the points, NaN where it is not judged; None: not judged
+    wall_tolerance: float = 0.2     # as a log ratio, so 0.2 is about 20%
+    turning_tolerance: float = None     # rad; None: reported but not judged
 
     def curve(self, n=200):
         """(points (n, 2) as (radius, distance below the pipe), tolerance (n,))."""
@@ -119,3 +151,32 @@ class Goal:
         dist = gap.min(axis=1)
         i = int((dist / tol).argmax())
         return float(dist.max()), float(dist[i] / tol[i]), float(c[i, 1])
+
+    def wall_error(self, state, n=200):
+        """(worst log ratio of the wall to the goal's, the same over its tolerance, height below the pipe).
+
+        The wall is read where the piece is nearest each point of the curve.
+        """
+        d, r = self.points.T
+        s = np.concatenate([[0], np.cumsum(np.hypot(np.diff(d), np.diff(r)))])
+        want = np.interp(np.linspace(0, s[-1], n), s, self.wall)
+        c = self.curve(n)[0]
+        _, near = cKDTree(outer_profile(state, 2 * n)).query(c)
+        off = np.abs(np.log(wall_profile(state, 2 * n)[near] / want))
+        if np.isnan(off).all():
+            raise ValueError("the goal's wall is not given anywhere")
+        i = int(np.nanargmax(off))
+        return float(off[i]), float(off[i] / self.wall_tolerance), float(c[i, 1])
+
+    def turning(self, state, n=300):
+        """Mean difference in direction between the piece's outline and the curve, rad."""
+        return float(np.abs(direction(outer_profile(state, n)) - direction(self.curve(n)[0])).mean())
+
+    def score(self, state):
+        """Largest miss over its tolerance, of whatever the goal judges: at most 1 if it is met."""
+        parts = [self.error(state)[1]]
+        if self.wall is not None:
+            parts.append(self.wall_error(state)[1])
+        if self.turning_tolerance is not None:
+            parts.append(self.turning(state) / self.turning_tolerance)
+        return max(parts)

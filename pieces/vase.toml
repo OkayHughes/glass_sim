@@ -1,8 +1,10 @@
 # A small vase. Lengths in mm, times in s, temperatures in deg C.
 #
 # Each stage has a goal and a strategy. The goal is an outer profile, listed from the pipe to the
-# tip as [distance below the pipe, diameter], with a tolerance on distance from the curve. The
-# strategy is a list of primitives; each starts when the one before ends unless it has a `start`.
+# tip as [distance below the pipe, diameter], with a tolerance on distance from the curve. A goal
+# may also give the wall at each point of the curve (0: not judged there) and its tolerance in
+# percent, because an outline alone says nothing about the wall. The strategy is a list of
+# primitives; each starts when the one before ends unless it has a `start`.
 name = "Vase"
 
 [gather]
@@ -57,6 +59,8 @@ goal.tolerance = 2.5
 name = "shape"
 goal.curve = [[0, 30], [8, 26], [16, 46], [33, 57], [45, 52], [54, 38], [57, 27], [57, 0]]
 goal.tolerance = 2
+goal.wall = [0, 4, 3, 2.5, 2.5, 2.5, 2.5, 2.5]     # an even wall below the shoulder
+goal.wall_tolerance = 20
   [[stage.step]]
   do = "blow"
   seconds = 6
