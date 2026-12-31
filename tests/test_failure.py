@@ -176,6 +176,34 @@ def test_geometric_detectors():
     assert shut["collapse"].triggered
 
 
+def test_runaway_is_judged_against_the_size_of_the_piece_itself():
+    from glass_fem import step as stepper
+    from glass_fem.control.shape import gather
+    from glass_fem.mesh.remesh import reach
+    s = gather(0.030, 0.046, 0.010, 980.0, 0.003)
+    z0 = s.x[(s.node_tag & PIPE) > 0, 1].mean()
+
+    def drawn(k):       # k times as long and as much narrower as keeps the volume: glass run into a strand
+        return replace(s, x=np.column_stack([s.x[:, 0] / np.sqrt(k), z0 + k * (s.x[:, 1] - z0)]))
+    sound = events.evaluate(s, P)["runaway"]
+    assert not sound.triggered and sound.value == pytest.approx(1.21, abs=0.02)
+    assert sound.margin == pytest.approx(1 - sound.value / 3.0)
+    assert reach(replace(s, x=3 * s.x))[0] == pytest.approx(sound.value, rel=1e-12)      # no scale of its own
+    gone = events.evaluate(drawn(3.0), P)["runaway"]
+    assert gone.triggered and gone.value == pytest.approx(3 * sound.value, rel=1e-9)
+    assert gone.where == pytest.approx([0, z0 - 3 * 0.046], abs=1e-9) and gone.margin < 0
+    assert not events.evaluate(drawn(2.4), P)["runaway"].triggered
+    # A piece that is on no pipe is never judged, however slender.
+    free = events.evaluate(make_state(hanging_gob(0.004, 0.03, 4)), P)["runaway"]
+    assert not free.triggered and free.margin == np.inf
+    # The solver stops only where it is asked to.
+    hold = Controls(dt=np.array(0.01), bcs=boundary_condition(PIPE, vr=0, vz=0)[None])
+    assert RemeshOptions(h_max=0.003).max_reach == np.inf
+    with pytest.raises(stepper.RunAway, match="run away from the pipe") as info:
+        stepper._maintain(drawn(3.0), RemeshOptions(h_max=0.003, max_reach=3.0), False, hold)
+    assert info.value.ratio == pytest.approx(gone.value) and isinstance(info.value, stepper.StepFailure)
+
+
 def test_monitor_logs_a_quench_and_lets_the_run_finish():
     s = make_state(tube(0.006, 0.006, 0.03, 4, 12), T=450.0)     # already stiff
     bcs = np.stack([boundary_condition(GRIP_A, vz=0), boundary_condition(GRIP_B, vz=0)])

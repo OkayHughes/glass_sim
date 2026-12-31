@@ -119,6 +119,22 @@ def test_guided_jack_reaches_its_diameter_and_leaves():
     assert not r.events
 
 
+def test_a_gather_held_pipe_down_is_stopped_as_run_away():
+    from glass_fem.step import RunAway
+    hang = schedule.parse(dict(gather=GATHER, stage=[dict(name="hang", pipe="down",
+                                                          step=[dict(do="wait", seconds=9)])]))
+    with pytest.raises(RunAway) as info:
+        run.simulate(hang)
+    s = info.value.state
+    assert 2.0 < float(s.t) < 3.5 and 4.5 < info.value.ratio < 6 and len(s.x) < 2000
+    # Two seconds of it is flagged by no one: the piece is long, not gone.
+    brief = schedule.parse(dict(gather=GATHER, stage=[dict(name="hang", pipe="down",
+                                                           step=[dict(do="wait", seconds=2)])]))
+    r = run.simulate(brief)
+    longest = 3.0 * (1 - r.monitor.history("runaway")[1].min())       # the margin is 1 - ratio / 3
+    assert not r.events and 2.0 < longest < 3.0
+
+
 @pytest.mark.parametrize("step", [
     dict(do="blow", seconds=2, to_diameter=36), dict(do="blow", seconds=2, controller="steady", air=4)])
 def test_blowing_guided_and_steady(step):

@@ -17,7 +17,7 @@ from .energies import boundary, contact, solid
 from .failure import tier_a, tier_b
 from .materials import viscosity
 from .energies.quadrature import N as SHAPE
-from .mesh.remesh import RemeshError, crossing, needs_remesh, quality, size_field
+from .mesh.remesh import RemeshError, crossing, needs_remesh, quality, reach, size_field
 from .mesh.remesh import remesh as rebuild
 from .thermal.solid import heat_step
 from .state import (BONDED, CAVITY, FREE, MAX_CAVITIES, R_GAS, Diagnostics, bucket, pad, replace)
@@ -45,6 +45,15 @@ class Rupture(StepFailure):
         super().__init__(f"thickness {thickness:.3g} m at (r, z) = ({where[0]:.4g}, {where[1]:.4g}), "
                          f"t={float(state.t):.6g}", state)
         self.thickness, self.where = thickness, where
+
+
+class RunAway(StepFailure):
+    """The glass has run off the pipe: the piece is far longer than its volume would make a vessel."""
+
+    def __init__(self, state, ratio, where):
+        self.ratio, self.where = ratio, where
+        super().__init__(f"the glass has run away from the pipe: its far end, at z = {where[1]:.4g}, is "
+                         f"{ratio:.1f} times the piece's own diameter away, t={float(state.t):.6g}", state)
 
 
 class SelfContact(StepFailure):
@@ -446,6 +455,9 @@ def _maintain(state, options, force, controls):
     crossed = crossing(state)
     if crossed is not None:
         raise SelfContact(state, *crossed)
+    ratio, far = reach(state)
+    if ratio > options.max_reach:
+        raise RunAway(state, ratio, far)
     if not (force or needs_remesh(state, options, size)):
         return state, False
     try:

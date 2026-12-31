@@ -14,7 +14,7 @@ from .. import tools as tl
 from ..energies import contact
 from ..energies import quadrature as Q
 from ..failure import tier_b
-from ..state import AXIS, BONDED, CAVITY, FREE, SYMMETRY, bucket, pad, replace
+from ..state import AXIS, BONDED, CAVITY, FREE, PIPE, SYMMETRY, bucket, pad, replace
 from .generate import _finish
 
 def _cross(a, b):
@@ -35,6 +35,7 @@ class RemeshOptions(NamedTuple):
     h_surface: float = np.inf     # cap on surface element size, to resolve a chilled skin
     max_stretch: float = 2.0      # remesh when an edge exceeds its target by this factor
     poor_quality: float = 0.1     # accept down to this if it still improves on the old mesh
+    max_reach: float = np.inf     # a piece on a pipe that is longer than this, by `reach`, has run away
 
 
 class RemeshError(RuntimeError):
@@ -258,6 +259,27 @@ def crossing(state):
         return None
     i, j = np.argwhere(hit)[0]
     return a[i] + t[i, j] * d[i], (int(state.edge_tag[i // 2]), int(state.edge_tag[j // 2]))
+
+
+def reach(state):
+    """How far a piece on a pipe has run from it: (ratio, (r, z) of its far end).
+
+    The ratio is the distance from the pipe's face to the farthest glass, over the diameter of the
+    sphere that holds what the outer surface encloses. A gather is near 1.2 and a round vessel
+    near 1; glass running off the pipe passes 3 within seconds. (nan, None) if no node is on a
+    pipe.
+    """
+    on = (state.node_tag & PIPE) > 0
+    if not on.any():
+        return np.nan, None
+    z = state.x[:, 1] - state.x[on, 1].mean()
+    far = np.abs(z).argmax()
+    E = state.edges[state.edge_tag == FREE]
+    a, b = state.x[np.concatenate([E[:, 0], E[:, 2]])], state.x[np.concatenate([E[:, 2], E[:, 1]])]
+    V = abs(np.pi / 3 * np.sum((a[:, 0]**2 + a[:, 0] * b[:, 0] + b[:, 0]**2) * (b[:, 1] - a[:, 1])))
+    if V <= 0:
+        return np.nan, None
+    return float(abs(z[far]) / (6 * V / np.pi) ** (1 / 3)), np.array([0.0, state.x[far, 1]])
 
 
 def _revolved(e):

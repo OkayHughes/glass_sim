@@ -1,4 +1,4 @@
-"""Event detectors: crack, blowout, drop-off and collapse.
+"""Event detectors: crack, blowout, drop-off, collapse and runaway.
 
 `evaluate` looks at one state. `Monitor` is a callback for `advance` that records margins at every
 step and logs an event each time a detector is triggered; the run carries on as if unbroken.
@@ -7,7 +7,7 @@ from typing import NamedTuple
 
 import numpy as np
 
-from ..mesh.remesh import RemeshOptions, wall_samples
+from ..mesh.remesh import RemeshOptions, reach, wall_samples
 from ..state import CAVITY, MAX_CAVITIES
 from . import tier_a, tier_b
 
@@ -21,6 +21,7 @@ class Limits(NamedTuple):
     neck: float = 5e-4         # m, radius of solid glass
     gap: float = 2e-4          # m, air between facing surfaces
     volume: float = 1e-9       # m^3 of a cavity
+    reach: float = 3.0         # length from the pipe over the piece's own diameter (see remesh.reach)
 
 
 class Reading(NamedTuple):
@@ -63,6 +64,9 @@ def evaluate(state, params, strength=tier_b.Strength(), limits=Limits()):
     if len(V) and float(state.t) > 0 and V.min() < limits.volume:
         gap = gap._replace(margin=min(gap.margin, float(V.min() / limits.volume - 1)), triggered=True)
     out.append(gap)
+    ratio, far = reach(state)
+    out.append(Reading("runaway", np.inf, np.nan, np.full(2, np.nan), False) if far is None else
+               Reading("runaway", 1 - ratio / limits.reach, ratio, far, ratio > limits.reach))
     return {r.kind: r for r in out}
 
 

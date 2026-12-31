@@ -103,7 +103,7 @@ name = "let the gather hang"
 family = "gather"
 station = "gather"
 until = "dawdle"
-mistake = "Held the pipe pointing down for 2 s. (At 5 s the gather runs off the pipe.)"
+mistake = "Held the pipe pointing down for 2 s. (By 3 s the gather has run off the pipe.)"
 expect = "A longer gather, drawn thin near the pipe."
 change = [{before = "marver", insert = {name = "dawdle", pipe = "down", step = [{do = "wait", seconds = 2}]}}]
 

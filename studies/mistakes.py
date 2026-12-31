@@ -29,7 +29,6 @@ from glass_fem.mistakes import slug  # noqa: E402
 NEAR = 1.0      # examples closer than this in every norm, in units, count as the same example
 FAINT = 1.0     # an example smaller than this in every norm is not a mistake anyone would notice
 SECONDS = 240   # longest one example may take to make; the slowest sound one takes 90 s
-LENGTH = 0.4    # m: a piece longer than this has run off the pipe (the finished vase is 0.12 m long)
 
 
 def _path(out, name, kind=""):
@@ -63,28 +62,11 @@ def _short(err):
     return f"{type(err).__name__}: {err}".splitlines()[0][:300]
 
 
-class RanAway(RuntimeError):
-    pass
-
-
 def _watch():
-    """Stop a run whose glass runs away, or that takes too long. Returns a function that ends the watch.
+    """Stop a run that takes too long. Returns a function that ends the watch.
 
-    The simulator has no event for glass running off the pipe: the mesh grows without bound instead.
+    Glass that runs off the pipe is stopped by the simulator itself (`RunAway`).
     """
-    from glass_fem.control import run, shape
-    if not hasattr(run.advance, "watched"):
-        real = run.advance
-
-        def watched(s, *args, **kw):
-            out = real(s, *args, **kw)
-            tip, pipe = shape.ends(out)
-            if pipe - tip > LENGTH:
-                raise RanAway(f"the glass ran away: {1e3 * (pipe - tip):.0f} mm long at {float(out.t):.1f} s")
-            return out
-        watched.watched = True
-        run.advance = watched
-
     def late(*_):
         raise TimeoutError(f"not finished in {SECONDS} s")
     signal.signal(signal.SIGALRM, late)

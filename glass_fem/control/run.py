@@ -160,8 +160,10 @@ def simulate(problem, h=0.003, interval=0.1, glasses=None, say: Callable = lambd
     glasses = glasses or materials.system96()
     params = Params(glasses)
     s = _gather(problem.gather, h) if start is None else start
-    start, options = s, RemeshOptions(h_max=h)
     monitor = events.Monitor(params)
+    # Past the limit the run is flagged and carries on; half as far again and it is stopped, because
+    # glass that is running away outruns any time step.
+    start, options = s, RemeshOptions(h_max=h, max_reach=1.5 * monitor.limits.reach)
     done, breaches, log = [], [], []
     hold = boundary_condition(PIPE, vr=0, vz=0, spin=0)[None]
     gauge = np.append(np.nan, np.zeros(MAX_CAVITIES - 1))

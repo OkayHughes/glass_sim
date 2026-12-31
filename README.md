@@ -31,6 +31,14 @@ with `SelfContact`. Contact between two parts of the piece is not modeled, and t
 beyond its face. That is deliberate for now: glass that passes well beyond the moil early in blowing is
 a failed piece in practice, so the run ends there instead of draping the glass on the pipe.
 
+Glass running off the pipe is a presumed failure too. The measure is the distance from the pipe's face to
+the far end of the piece, over the diameter of the sphere that holds what the outer surface encloses: 1.0
+to 1.3 through the vase, with no scale of its own. Past 3.0 (PROVISIONAL) the monitor logs a `runaway`
+event and the run carries on; a scheduled run is stopped with `RunAway` at 4.5, because glass that is
+running away outruns any time step. The solver alone stops only if `RemeshOptions.max_reach` is set, so
+a drawn thread is not a failure there. Flow off a pipe or punty that ends in a break, as when a bit is
+applied and pulled away, is 3D work for later.
+
 ## Decisions
 
 - **Volume.** The step constrains end-of-step volume, `det F = 1` tested against each linear pressure
@@ -225,8 +233,9 @@ applicability checks, controllers that must recover. Nothing else depends on it.
     rank agreement with the final miss is above 0.44. A bubble that lost 30% of its air is 60 units off in pressure
     and still makes the vase. A gather 40 K hotter at the tip and 40 K cooler at the pipe is under 2 units off and misses by 8 tolerances.
 - **What building it turned up in the simulator.**
-  - Glass that runs off the pipe is not an event: the mesh grows without bound (a gather held pipe-down for 5 s
-    is 370 mm long after 2.9 s). The build stops such runs itself, at 400 mm or 4 minutes.
+  - Glass that runs off the pipe was not an event: the mesh grew without bound (a gather held pipe-down for 5 s
+    is 370 mm long after 2.9 s), and the build had to stop such runs itself. It is now a `runaway` event, and a
+    scheduled run stops with `RunAway` (that gather at 2.7 s, 127 mm long).
   - Carrying on from "held the gather pipe-up" failed in the remesher with a `KeyError`. The glass had run over
     the end of the pipe and its surface crossed the pipe's face, which the simulator did not notice. It now
     stops with `SelfContact` when that happens.
