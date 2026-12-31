@@ -15,6 +15,7 @@ import numpy as np
 
 from .. import tools as tl
 from ..materials import temperature_at
+from ..mesh.cut import standing
 from ..state import CAVITY, R_GAS
 from . import shape
 
@@ -38,6 +39,9 @@ class Action(NamedTuple):
     accel: np.ndarray = np.zeros(2)     # m/s^2 of the primitive's tool
     breath: float = 0.0                 # mol/s into the bubble
     inserted: float = 0.0               # fraction of the piece in the glory hole
+    zone: tuple = None                  # (radiant deg C, air deg C, W/m^2/K) around the piece; None: the bench
+    cut: float = None                   # crack off here, as a fraction of the way from tip to pipe
+    vent: bool = False                  # the pipe is open, so the bubble is at the room's pressure
 
 
 class Plan(NamedTuple):
@@ -52,7 +56,7 @@ class Plan(NamedTuple):
 class Primitive(NamedTuple):
     about: str
     params: dict
-    uses: frozenset                     # "tool", "breath" or "place"
+    uses: frozenset                     # "tool", "breath", "place" or "cut"
     begin: Callable                     # (params, seconds, state, glasses) -> Plan
     controllers: dict                   # name -> command; the first is the default
     regime: dict                        # default limits, see LIMITS
@@ -217,6 +221,27 @@ def nothing(plan, state, q, v, tau, dt):
     return Action()
 
 
+def open_pipe(plan, state, q, v, tau, dt):
+    return Action(vent=True)
+
+
+# Leaving the pipe, and the annealer ---------------------------------------------------------------
+KILN_AIR = 10.0     # W/m^2/K, still air in an annealer. PROVISIONAL
+
+
+def crack(plan, state, q, v, tau, dt):
+    """Cut once, at the start. The run does the cutting and stands the piece on its base."""
+    return Action() if standing(state) else Action(cut=plan.params["height"])
+
+
+def kiln(plan, state, q, v, tau, dt):
+    """The annealer holds `temperature`, or moves evenly from it to `to_temperature` over the time given."""
+    p = plan.params
+    end = p["temperature"] if p["to_temperature"] is None else p["to_temperature"]
+    T = p["temperature"] + (end - p["temperature"]) * min(1.0, (tau + 0.5 * dt) / plan.seconds)
+    return Action(zone=(T, T, KILN_AIR))
+
+
 _mm = 1e-3
 _SIDE = dict(height=Param(0, 1, about="fraction of the way from tip to pipe"),
              to_diameter=Param(1, 500, scale=_mm, about="mm"),
@@ -252,7 +277,20 @@ PRIMITIVES = {
         dict(insert=Param(0.05, 2, 1.0, about="fraction of the piece inside, from the tip"),
              to_temperature=Param(100, 1300, False, about="deg C, average of the inserted surface")),
         frozenset({"place"}), _just, dict(timed=timed_heat, guided=guided_heat), {}),
-    "wait": Primitive("Keep turning on the bench.", {}, frozenset(), _just, dict(wait=nothing), {}),
+    "wait": Primitive("Keep turning on the bench, or stand on it once off the pipe.", {}, frozenset(), _just,
+                      dict(wait=nothing), {}),
+    "rest": Primitive(
+        "Keep turning on the bench with the pipe open: the bubble holds no pressure as its air cools.",
+        {}, frozenset({"breath"}), _just, dict(open=open_pipe), {}),
+    "crack off": Primitive(
+        "Crack the piece off the pipe at a height. What is left stands on its base, open at the top.",
+        dict(height=Param(0.05, 0.98, about="fraction of the way from tip to pipe")),
+        frozenset({"cut"}), _just, dict(cut=crack), dict(log_viscosity=(8.0, 31.0))),
+    "kiln": Primitive(
+        "Stand in the annealer while it holds a temperature or ramps evenly to another.",
+        dict(temperature=Param(20, 700, about="deg C"),
+             to_temperature=Param(20, 700, False, about="deg C at the end; the same if not given")),
+        frozenset({"place"}), _just, dict(timed=kiln), {}),
 }
 
 

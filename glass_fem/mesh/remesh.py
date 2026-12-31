@@ -478,13 +478,19 @@ def remesh(state, opt, size=None):
         new = replace(state, x=x, tri=tri, edges=edges, edge_tag=etag, node_tag=ntag)
         q = quality(new)
         if best is None or q > best_q:
-            best, best_q = (new, x, tri, ntag), q
+            best, best_q = (new,), q
         if q > opt.min_quality:
             break
     # A thin wedge, as where glass peels from the pipe's lip, may allow no good mesh.
     if best_q <= opt.min_quality and not best_q > max(opt.poor_quality, quality(state)):
         raise RemeshError(f"could not build an acceptable mesh: element quality {best_q:.3g}")
-    new, x, tri, ntag = best
+    new = best[0]
+    return transfer(state, new.x, new.tri, new.edges, new.edge_tag, new.node_tag)
+
+
+def transfer(state, x, tri, edges, etag, ntag):
+    """The state's fields carried to another mesh of the same piece."""
+    new = replace(state, x=x, tri=tri, edges=edges, edge_tag=etag, node_tag=ntag)
     elem, bary = locate(state.x, state.tri, x)
     N, _ = Q.p2(bary)
     old = state.tri[elem]
@@ -497,10 +503,11 @@ def remesh(state, opt, size=None):
     smooth = smooth_transfer(state.x, np.column_stack([state.refX, state.twist]), x)
     smooth[(ntag & AXIS) > 0, 0] = 0.0
     at, where = locate(state.x, state.tri, np.einsum("qa,eai->eqi", Q.N, x[tri]).reshape(-1, 2))
-    stress = tier_b.transfer(state, at, where).reshape(len(tri), -1, 4)
+    stress, fast = tier_b.transfer(state, at, where)
+    stress, fast = stress.reshape(len(tri), -1, 4), fast.reshape(len(tri), -1, *fast.shape[1:])
     nearest = old[np.arange(len(x)), N.argmax(axis=1)]
     n = len(x)
     return replace(new, glass=np.full(len(tri), state.glass[0]), T=T, p=p, twist=smooth[:, 3],
                    chart=np.full(n, state.chart[0]), refX=smooth[:, :3],
-                   T_freeze=state.T_freeze[nearest], stress=stress,
+                   T_freeze=state.T_freeze[nearest], stress=stress, stress_fast=fast,
                    diag=replace(state.diag, reaction=np.zeros((n, 2)), torque=np.zeros(n)))

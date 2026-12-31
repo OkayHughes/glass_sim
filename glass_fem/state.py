@@ -13,6 +13,7 @@ R_GAS = 8.314462618
 
 # Node tags form a bitmask. Boundary conditions select nodes by tag.
 AXIS, PIPE, SYMMETRY, GRIP_A, GRIP_B, WALL = (1 << k for k in range(6))
+STRESS_MODES = 6       # relaxation modes that stress is followed in (failure/tier_b.py)
 # Edge tags. Cavity k is CAVITY + k.
 BONDED, FREE, CAVITY = 0, 1, 10
 
@@ -59,6 +60,7 @@ class State:
     refX: np.ndarray       # (n, 3) reference coordinates (r, angle, z) in the chart
     T_freeze: np.ndarray   # (n,) freeze-in temperature record, NaN where not frozen
     stress: np.ndarray     # (m, 7, 4) Pa: rr, zz, theta-theta, rz at quadrature points
+    stress_fast: np.ndarray  # (m, 7, 4, STRESS_MODES - 1) Pa: the parts of it in the faster relaxation modes
     gas_n: np.ndarray      # (MAX_CAVITIES,) mol
     gas_T: np.ndarray      # (MAX_CAVITIES,) K
     reservoir: np.ndarray  # (MAX_CAVITIES,) m^3 of gas outside the mesh (pipe bore)
@@ -103,7 +105,7 @@ def make_state(mesh, T=960.0, glass=0, gas_T=293.15, reservoir=0.0):
         T=np.broadcast_to(np.asarray(T, dtype=float), (n,)).copy(),
         p=np.zeros(n), twist=np.zeros(n), chart=np.zeros(n, dtype=np.int64),
         refX=np.column_stack([x[:, 0], np.zeros(n), x[:, 1]]), T_freeze=np.full(n, np.nan),
-        stress=np.zeros((m, 7, 4)), gas_n=zeros.copy(), gas_T=np.full(MAX_CAVITIES, float(gas_T)),
+        stress=np.zeros((m, 7, 4)), stress_fast=np.zeros((m, 7, 4, STRESS_MODES - 1)), gas_n=zeros.copy(), gas_T=np.full(MAX_CAVITIES, float(gas_T)),
         reservoir=np.broadcast_to(np.asarray(reservoir, dtype=float), (MAX_CAVITIES,)).copy(),
         diag=diag)
 
@@ -136,5 +138,7 @@ def load_snapshot(path):
     with np.load(path) as f:
         data = dict(f)
     data.setdefault("stress", np.zeros((len(data["tri"]), 7, 4)))   # files from before Tier B
+    # Files from before several relaxation modes: all of the stress is in the slowest.
+    data.setdefault("stress_fast", np.zeros((len(data["tri"]), 7, 4, STRESS_MODES - 1)))
     diag = {k[5:]: data.pop(k) for k in list(data) if k.startswith("diag.")}
     return State(diag=Diagnostics(**diag), **data)

@@ -1,4 +1,5 @@
 """Problem files: read a TOML description of a piece and check it before anything runs."""
+import os
 import tomllib
 from typing import NamedTuple
 
@@ -93,8 +94,15 @@ def _task(where, d, after):
 
 
 def _goal(where, d):
-    _known(where + " goal", d, {"curve", "tolerance", "wall", "wall_tolerance", "turning_tolerance"})
+    _known(where + " goal", d, {"curve", "tolerance", "wall", "wall_tolerance", "turning_tolerance", "stress"})
+    stress = d.get("stress")
+    if stress is not None:
+        stress = _number(where, "stress", stress, 0.01, 1000) * 1e6
     c = d.get("curve")
+    if c is None and stress is not None:
+        if set(d) - {"stress"}:
+            raise ProblemError(f"{where} goal: without a curve, only stress can be judged")
+        return Goal(None, None, stress=stress)
     if not (isinstance(c, list) and len(c) >= 2 and all(isinstance(p, list) and len(p) in (2, 3) for p in c)):
         raise ProblemError(f"{where} goal: curve needs points [mm below the pipe, diameter in mm] "
                            "and optionally a tolerance in mm")
@@ -116,7 +124,7 @@ def _goal(where, d):
     turn = d.get("turning_tolerance")
     return Goal(rows[:, :2] * [1e-3, 0.5e-3], rows[:, 2] * 1e-3, wall,
                 _number(where, "wall_tolerance", d.get("wall_tolerance", 20), 0.1, 1000) / 100,
-                None if turn is None else np.deg2rad(_number(where, "turning_tolerance", turn, 0.01, 180)))
+                None if turn is None else np.deg2rad(_number(where, "turning_tolerance", turn, 0.01, 180)), stress)
 
 
 def _check_overlap(where, tasks):
@@ -128,8 +136,15 @@ def _check_overlap(where, tasks):
                                    f"the {' and '.join(sorted(both))}")
 
 
-def parse(data):
-    _known("file", data, {"name", "gather", "stage"})
+def parse(data, before=None):
+    """before: the Problem that this one carries on from, when the file says `after = "..."`."""
+    _known("file", data, {"name", "gather", "stage", "after"})
+    if ("after" in data) != (before is not None):
+        raise ProblemError("a file that carries on `after` another is read with load(), which reads that one too")
+    if before is not None:
+        if "gather" in data:
+            raise ProblemError("a file that carries on after another takes its gather from that one")
+        data = data | {"gather": {k: v * (1 if k == "temperature" else 1e3) for k, v in before.gather.items()}}
     g = data.get("gather", {})
     ranges = dict(diameter=(5, 500), length=(5, 1000), bubble=(1, 400), temperature=(600, 1200))
     _known("gather", g, ranges)
@@ -157,14 +172,23 @@ def parse(data):
                             _number(where, "rpm", d.get("rpm", 30), 0, 600), pipe))
     if not stages:
         raise ProblemError("the file has no [[stage]]")
+    if before is not None:
+        stages = list(before.stages) + stages
     if len({s.name for s in stages}) < len(stages):
         raise ProblemError("stage names must differ")
     return Problem(str(data.get("name", "piece")), size, tuple(stages))
 
 
 def load(path):
+    """Read a problem file. With `after = "other.toml"` its stages follow that file's, on that file's gather."""
     with open(path, "rb") as f:
         try:
-            return parse(tomllib.load(f))
+            data = tomllib.load(f)
         except tomllib.TOMLDecodeError as err:
             raise ProblemError(f"{path}: {err}") from err
+    before = None
+    if "after" in data:
+        if not isinstance(data["after"], str):
+            raise ProblemError(f"{path}: after needs the name of a problem file")
+        before = load(os.path.join(os.path.dirname(os.path.abspath(path)), data["after"]))
+    return parse(data, before)

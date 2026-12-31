@@ -87,7 +87,7 @@ class _Problem:
         self.dt = float(controls.dt)
         self.body = (self.dt, float(controls.g_axial), float(controls.omega))
         Tq = state.T[self.tri] @ SHAPE.T
-        self.eta = np.asarray(viscosity(g, state.glass[:, None], Tq))
+        self.eta = np.asarray(viscosity(g, state.glass[:, None], Tq, self.dt))
         self.rho = g.rho[state.glass]
         free = state.edge_tag != BONDED
         self.edges = state.edges[free]
@@ -366,8 +366,8 @@ def step(state, controls, params):
             return replace(state_in, diag=replace(state_in.diag, converged=np.array(False)))
         out = replace(out, T=T, gas_T=gas_T,
                       diag=replace(diag, max_dT=np.array(np.abs(T - state.T).max())))
-    return replace(out, T_freeze=tier_a.update_freeze_record(out, params),
-                   stress=tier_b.update_stress(out, state.T, controls, params, dt))
+    stress, fast = tier_b.update_stress(out, state.T, controls, params, dt)
+    return replace(out, T_freeze=tier_a.update_freeze_record(out, params), stress=stress, stress_fast=fast)
 
 
 def advance(state, controls, params, t_end, dt_min=1e-6, callback=None, remesh=None,

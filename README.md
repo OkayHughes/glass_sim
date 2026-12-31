@@ -23,6 +23,7 @@ processor unless `GLASS_FEM_PLATFORMS=cuda,cpu` is set; as it stands a graphics 
 | 6. Shell of revolution and comparison with the solid | Done: V5 passes; report in `notebook/shell_vs_solid.tex` |
 | 7. Reference map, color and Blender render | Done: V2 and V8 pass; frame in `notebook/figures/cane_vessel.png` |
 | 9. Scripted demo | Done: `pieces/vase.toml` runs from gather to flat-based vase and meets its five goal curves |
+| After stage 1: cooling | `pieces/vase_annealed.toml` cracks the vase off and anneals it; see "Off the pipe and into the annealer" |
 
 Remeshing is on when `advance` gets `remesh=RemeshOptions(h_max=...)`. Without it, long runs end when
 elements degenerate. It raises `NotImplementedError` for several glasses or charts, and for closed
@@ -98,12 +99,19 @@ applied and pulled away, is 3D work for later.
   effect of thickness gradients on face area and through-wall shear is neglected.
 - **Stress (Tier B).** Accumulated step by step on the solid mesh, one elastic solve per step while any glass is
   stiff. The handoff's freeze-in temperature record cannot give permanent stress: in one glass it is the same
-  everywhere, so an evenly cold piece would always read zero. Stress relaxes at the rate `eta(T) / G` instead of
+  everywhere, so an evenly cold piece would always read zero. Stress relaxes with temperature instead of
   switching at a threshold, which covers the core of the handoff's Tier C.
-- **Stress limits.** One relaxation time, which relaxes faster than real glass near the annealing point, so do not
-  design kiln schedules with it. Liquid glass has the solid's expansion coefficient. No shear from twisting. The
-  pipe holds the glass axially but does not resist its shrinking, so stress at the pipe joint is missing.
-  Solid model only.
+- **Relaxation times.** Stress is carried by six Maxwell modes whose times span 5e4 to 1, as soda-lime glass
+  relaxes. Their mean time is `eta(T) / G`, so the viscosity they imply is the flow model's own. With one mode,
+  1% of a stress is left after 4.6 mean times; with six, after 10.3, which is why an annealer has to soak.
+  The six stiffnesses and times are PROVISIONAL AND UNCHECKED: they are the tempering-model values of Carre and
+  Daudeville (1999) as remembered, because the papers could not be fetched. Check `tier_b._SODA_LIME` against
+  the paper before trusting a kiln schedule. `State.stress_fast` holds the faster modes' parts; snapshots from
+  before load with all of their stress in the slowest.
+- **Stress limits.** The whole stress relaxes with the shear spectrum. No structural relaxation: the glass's
+  volume follows temperature at once, so this is not a model of temper stress, and stress left by a fast ramp is
+  too low. Liquid glass has the solid's expansion coefficient. No shear from twisting. The pipe holds the glass
+  axially but does not resist its shrinking, so stress at the pipe joint is missing. Solid model only.
 - **Crack risk.** Weibull over free and cavity surfaces, summed over principal stresses: 50 MPa, m = 7,
   10 cm^2, all PROVISIONAL. Risk 0.5 logs a crack.
 - **Events.** `events.Monitor(params)` is a callback for `advance`: it records smooth margins every step and logs
@@ -120,7 +128,9 @@ applied and pulled away, is 3D work for later.
 - **Annealing-point viscosity.** 10^12.0 Pa.s, not the handoff's 10^12.4. No VFT curve fits all three
   fixpoints within +-6 C at 12.4. This is the commonly cited value, not checked against ASTM C336.
 - **Working point.** 960 C at 10^3 Pa.s is a PROVISIONAL estimate. It sets every forming speed.
-- **Viscosity cap.** Harmonic, `1 / (1/eta + 1/cap)`, so it stays smooth for later gradients.
+- **Viscosity cap.** Harmonic, `1 / (1/eta + 1/cap)`, so it stays smooth for later gradients. The cap is
+  10^8 Pa.s for steps up to 0.1 s and grows in proportion for longer ones, so capped glass strains no more in a
+  long step than in a short one. With a fixed cap a cold vase hanging in an annealer crept 1 mm in 20 minutes.
 - **V4 reference.** `20 gamma / (19 eta R)`, the large viscosity-ratio limit of the small-deformation drop
   result usually credited to Rallison (1984). Quoted from memory; check it against the paper.
 - **V9 reference.** Slender theory without surface tension or a wall layer. Only the abstract of
@@ -139,7 +149,7 @@ each can be replaced alone:
 | Primitive | What to do and its regime of validity: "jack to 24 mm, 85% of the way up, glass between these viscosities" | `control/primitives.py` |
 | Controller | How: a pure function of the state, returning tool acceleration, breath and place for one interval | `control/primitives.py`, one or more per primitive |
 
-- **Primitives now:** marver, jack, paddle, blow, reheat, wait. Each has an open-loop and a closed-loop controller,
+- **Primitives now:** marver, jack, paddle, blow, reheat, wait, rest, crack off, kiln. Each has an open-loop and a closed-loop controller,
   except wait.
 - **Leaving a regime** is reported, not stopped, like the failure events.
 - **Goal error** is the largest distance from the goal curve to the outer face. A goal may also give the wall at
@@ -194,6 +204,50 @@ each can be replaced alone:
     shape, so it cannot judge a starting piece's temperature. As a measure of how well a result matches its
     goal it tracked both the miss and the wall error.
 - **Not written yet:** a grammar for composing primitives, or primitives such as tap-trim and paper-blow.
+
+### Off the pipe and into the annealer
+
+    uv run python studies/make_piece.py pieces/vase_annealed.toml OUT_DIR
+    uv run python studies/annealing.py run          # then: table, figure
+
+![Tension while the vase cools, and what nine ways of cooling leave](notebook/figures/annealing.png)
+
+`pieces/vase_annealed.toml` carries on after `vase.toml`: the vase stiffens on the bench, is cracked off at the
+neck, soaks 30 minutes at 510 C, ramps to 370 C in an hour and to room temperature in another. It ends with
+0.3 MPa of tension, against a goal of 2.
+
+- **Carrying on.** A problem file with `after = "other.toml"` has no gather; its stages follow that file's.
+- **New primitives.** `rest` keeps turning with the pipe open, so the bubble stays at the room's pressure
+  while its air cools (with the pipe capped, 60 s of cooling sucks the vase's base in by 5 mm). `crack off`
+  cuts the piece at a height and discards the pipe's side. `kiln` holds a temperature or ramps evenly to another.
+- **Cracking off** is a cut along a level line (`mesh/cut.py`): the outline below it is meshed afresh and the
+  fields are carried over. Each face must cross the line once. The rim is left as cut: no fire polish.
+  Its regime is stiff glass, 10^8 Pa.s or more on average over the surface. PROVISIONAL.
+- **Standing.** Off the pipe the piece stands on its base on a plate, under gravity, open at the top. The
+  plate is at the annealer's temperature, or the bench's, with a contact conductance of 100 W/m^2/K
+  (PROVISIONAL). The inner face stays a cavity face at the room's pressure. It still exchanges heat as an
+  enclosure does, which suits a narrow neck and overstates how well a wide bowl holds its heat inside.
+  Only `wait` and `kiln` are allowed from then on, and their inputs are held a minute at a time.
+- **A goal may be a stress**: `goal.stress = 2` judges the largest tension anywhere in the glass, in MPa, at the
+  end of the stage, with or without a curve. Temporary stress counts if the piece is still cooling.
+- **What the ways of cooling leave** (`studies/annealing.py`), largest tension in the cold glass:
+
+  | Way of cooling | Tension left, MPa | Shape |
+  | --- | --- | --- |
+  | Annealed | 0.3 | |
+  | Cold before the annealer (400 s on the bench), full soak | 0.3 | |
+  | Put away soft (15 s on the bench, 704 C) | 0.3 | 0.7 mm shorter |
+  | Annealer at 600 C | 0.3 | 0.7 mm shorter |
+  | Cold before the annealer, soak 3 minutes | 1.7 | |
+  | Ramp from 510 to 370 C in 3 minutes | 1.8 | |
+  | Taken out at 510 C | 6.1 | |
+  | Annealer at 420 C | 9.8 | |
+  | Left on the bench | 22.6 | |
+
+  The soak matters only for a piece that arrives with stress in it; the ramp and the annealer's own
+  temperature matter for every piece. None of these reaches a crack risk of 0.5 with the provisional strength.
+- **Cost.** Three hours of cooling take about 300 solver steps. A whole way of cooling runs in 40 to 100 s,
+  most of it the minute on the bench before the cut.
 
 ## A library of mistakes
 

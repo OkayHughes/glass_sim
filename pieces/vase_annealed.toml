@@ -1,0 +1,47 @@
+# The vase of vase.toml, taken off the pipe and annealed. Times in s, temperatures in deg C.
+#
+# The stages below follow that file's. The piece first stiffens on the bench with the pipe open, so the
+# cooling air in the bubble does not suck the base in. It is then cracked off at the neck and stands
+# on its base in the annealer: a soak for the piece to come to one temperature and for any stress to
+# relax, a slow ramp through the range where stress would otherwise be frozen in, and a faster one
+# down to room temperature. The goal of the last stage is the tension left in the cold glass, in MPa.
+name = "Annealed vase"
+after = "vase.toml"
+
+[[stage]]
+name = "stiffen"
+  [[stage.step]]
+  do = "rest"
+  seconds = 60
+
+[[stage]]
+name = "soak"
+  [[stage.step]]
+  do = "crack off"
+  seconds = 1
+  height = 0.87           # fraction of the way from the tip to the pipe: the neck
+  [[stage.step]]
+  do = "kiln"
+  seconds = 1800
+  temperature = 510
+
+[[stage]]
+name = "anneal"
+  [[stage.step]]
+  do = "kiln"
+  seconds = 3600
+  temperature = 510
+  to_temperature = 370
+
+[[stage]]
+name = "cool"
+goal.stress = 2
+  [[stage.step]]
+  do = "kiln"
+  seconds = 3600
+  temperature = 370
+  to_temperature = 30
+  [[stage.step]]
+  do = "kiln"
+  seconds = 3600
+  temperature = 30

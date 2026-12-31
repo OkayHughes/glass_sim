@@ -114,7 +114,7 @@ class _Problem:
         self.dt = float(controls.dt)
         Te = np.stack([state.T[:-1], state.T[1:]], 1)
         Tq = np.einsum("qa,eak,jk->eqj", K.LIN, Te, K.DEPTH_SHAPES)
-        self.eta = np.asarray(viscosity(g, state.glass[:, None, None], Tq))
+        self.eta = np.asarray(viscosity(g, state.glass[:, None, None], Tq, self.dt))
         self.data = [self.ds, self.W, self.eta, g.rho[state.glass], g.gamma[state.glass],
                      state.layered]
         self.body = (self.dt, float(controls.g_axial), float(controls.omega))

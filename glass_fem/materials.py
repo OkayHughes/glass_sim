@@ -80,10 +80,18 @@ def log10_viscosity(glasses, gid, T):
     return A + B / jnp.maximum(T - T0, B / (30.0 - A) + 1e-9)
 
 
-def viscosity(glasses, gid, T):
-    """Flow-solve viscosity: a smooth (harmonic) cap, always below eta_cap."""
+CAP_STEP = 0.1      # s: the time step for which eta_cap makes cold glass rigid enough
+
+
+def viscosity(glasses, gid, T, dt=CAP_STEP):
+    """Flow-solve viscosity: a smooth (harmonic) cap, always below the cap.
+
+    The cap is eta_cap for steps up to CAP_STEP and grows in proportion for longer ones, so capped glass
+    strains no more in a long step than in a short one. Without that a cold piece creeps under its own
+    weight through hours in an annealer: 12% in 20 minutes at 10^8 Pa.s.
+    """
     eta = 10.0 ** log10_viscosity(glasses, gid, T)
-    return eta / (1.0 + eta / jnp.asarray(glasses.eta_cap)[gid])
+    return eta / (1.0 + eta / (jnp.asarray(glasses.eta_cap)[gid] * max(1.0, dt / CAP_STEP)))
 
 
 def temperature_at(glasses, gid, log10_eta):

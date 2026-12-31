@@ -2,17 +2,25 @@
 
 Stress is accumulated step by step on the solid mesh and never feeds back on the flow:
 
-    s_new = f (s_old + C : (de - alpha dT)),      f = 1 / (1 + dt G / eta(T)),
+    s_k,new = f_k (s_k,old + w_k C : (de - alpha dT)),      f_k = 1 / (1 + dt / tau_k(T)),
 
-with static equilibrium against gravity, cavity pressure and tool pressure. f is the fraction of
-stress that survives viscous relaxation over the step. It is 1 in cold glass; in hot glass the
-update turns into viscous flow, so stress vanishes on reheating without any threshold. Strain is
-measured from when the glass froze, so cooling through the band leaves permanent stress, which a
-record of freeze-in temperature alone cannot do.
+summed over relaxation modes k, with static equilibrium against gravity, cavity pressure and tool
+pressure. f_k is the fraction of a mode's stress that survives viscous relaxation over the step.
+It is 1 in cold glass; in hot glass the update turns into viscous flow, so stress vanishes on
+reheating without any threshold. Strain is measured from when the glass froze, so cooling through
+the band leaves permanent stress, which a record of freeze-in temperature alone cannot do.
 
-Simplifications: one relaxation time (real glass relaxes over a spread of times), one expansion
-coefficient per glass (the liquid's is larger), no shear from twisting, and no force from the pipe
-other than holding the piece axially.
+Glass relaxes over a spread of times, and that spread sets how long an annealer must hold a piece.
+The modes share the stiffness by the weights w_k and have times tau_k = rho_k eta(T) / G. The
+weights and the ratios rho_k are those of soda-lime glass (SPECTRUM); their mean is 1, so the
+viscosity they imply is the flow model's own at every temperature. With one mode of weight 1 this
+is a single Maxwell element.
+
+Simplifications: the whole stress relaxes with the shear spectrum (the bulk response has its own
+and never relaxes fully), no structural relaxation (the glass's volume follows temperature at
+once, so this is not a model of temper stress), one expansion coefficient per glass (the liquid's
+is larger), no shear from twisting, and no force from the pipe other than holding the piece
+axially.
 """
 from typing import NamedTuple
 
@@ -23,9 +31,34 @@ from .. import tools as tl
 from ..energies import boundary, contact
 from ..energies import quadrature as Q
 from ..materials import SHEAR_MODULUS, log10_viscosity
-from ..state import BONDED, FREE, GRIP_A, GRIP_B, PIPE, SYMMETRY, bucket, pad
+from ..state import BONDED, FREE, GRIP_A, GRIP_B, PIPE, STRESS_MODES, SYMMETRY, bucket, pad
 
 RELAXED = 1e-2      # s; with every relaxation time below this, there is no stress to follow
+# Shear relaxation of soda-lime-silica glass as six Maxwell modes: (stiffness in GPa, time in s at 869 K), fastest
+# first. PROVISIONAL AND UNCHECKED: the tempering-model values of Carre and Daudeville (1999), which Nielsen et al.
+# (2010) also use, written down from memory because the papers could not be fetched. Check them against the paper
+# before relying on a kiln schedule. As written they sum to 28.7 GPa, give 2.9e10 Pa.s at 869 K, and are close to a
+# stretched exponential of exponent 0.39 (within 0.03). Only the shares and the ratios of the times are used.
+_SODA_LIME = np.array([[1.5845, 6.658e-5], [2.3539, 1.197e-3], [3.4857, 1.514e-2], [6.5582, 1.672e-1],
+                       [8.2049, 7.497e-1], [6.4980, 3.292]])
+
+
+def spectrum(stiffness, times):
+    """(weights, time ratios) of relaxation modes, scaled so that the weights sum to 1 and the mean ratio is 1."""
+    w = np.asarray(stiffness, float) / np.sum(stiffness)
+    return w, np.asarray(times, float) / np.sum(w * times)
+
+
+SPECTRUM = spectrum(*_SODA_LIME.T)
+SINGLE = spectrum([1.0], [1.0])
+MODES = len(SPECTRUM[0])
+assert MODES == STRESS_MODES
+
+
+def relaxation(t, spec=SPECTRUM):
+    """Share of a stress that is left after time t, in units of the mean relaxation time eta / G."""
+    w, rho = spec
+    return np.sum(w * np.exp(-np.multiply.outer(t, 1 / rho)), axis=-1)
 SOFTEST = 1e-9      # floor on f, for conditioning
 _W = np.diag(Q.W)
 FIT = np.linalg.solve(Q.L.T @ _W @ Q.L, Q.L.T @ _W)     # (3, 7) point values to corner values
@@ -96,20 +129,36 @@ def _surface_load(state, controls):
     return F
 
 
-def update_stress(state, T_old, controls, params, dt):
-    """Stress (m, 7, 4) at the quadrature points after a step. state has the new x and T."""
+def parts(state, spec=SPECTRUM):
+    """(m, 7, 4, k) stress carried by each mode, fastest first. The slowest carries what the others do not."""
+    k = len(spec[0])
+    fast = state.stress_fast[..., :k - 1] if k <= MODES else np.zeros(state.stress.shape + (k - 1,))
+    return np.concatenate([fast, (state.stress - fast.sum(-1))[..., None]], axis=-1)
+
+
+def update_stress(state, T_old, controls, params, dt, spec=SPECTRUM):
+    """(stress (m, 7, 4), its faster parts (m, 7, 4, MODES - 1)) at the quadrature points after a step.
+
+    state has the new x and T.
+    """
     from ..step import _assemble
     tri, gid = state.tri, state.glass
     tau = relaxation_time(params, gid[:, None], state.T[tri] @ Q.N.T)
     if tau.max() < RELAXED:
-        return np.zeros_like(state.stress)
-    f = np.maximum(1 / (1 + dt / tau), SOFTEST)
+        return np.zeros_like(state.stress), np.zeros_like(state.stress_fast)
+    weight, ratio = spec
+    fk = weight / (1 + dt / (tau[..., None] * ratio))                # (m, 7, k): share times survival
+    f = np.maximum(fk.sum(-1), SOFTEST)
+    keep = fk / weight                                                 # survival of each mode's old stress
     C = _elastic(params, gid)
     B, w = _strain_operator(state.x[tri])
     # Strains of P2 displacements are linear, so the thermal strain is made linear to match.
     dT = (state.T - T_old)[tri] @ (SMOOTH @ Q.N).T
     thermal = (params.glasses.alpha[gid][:, None] * dT)[..., None] * np.array([1.0, 1, 1, 0])
-    held = f[..., None] * (state.stress - np.einsum("eij,eqj->eqi", C, thermal))
+    old = parts(state, spec)
+    drive = np.einsum("eij,eqj->eqi", C, thermal)
+    held_k = keep[:, :, None, :] * old - fk[:, :, None, :] * drive[..., None]
+    held = held_k.sum(-1)
     CB = np.einsum("eij,eqjb->eqib", C, B)
     K = np.einsum("eq,eqia,eqib->eab", w * f, B, CB, optimize=True)
     dof = (2 * tri[:, :, None] + np.arange(2)).reshape(-1, 12)
@@ -125,16 +174,20 @@ def update_stress(state, T_old, controls, params, dt):
     fixed[state.x[:, 0] == 0, 0] = True
     # The ends are held axially but may shrink radially: the pipe's own contraction is unknown.
     fixed[(state.node_tag & (SYMMETRY | PIPE)) > 0, 1] = True
-    if not fixed[:, 1].any():
+    if not fixed[:, 1].any():       # a piece that stands free is held where its base meets the axis
         grip = np.flatnonzero(state.node_tag & (GRIP_A | GRIP_B))
-        fixed[grip[0] if len(grip) else 0, 1] = True
+        fixed[grip[0] if len(grip) else np.lexsort((state.x[:, 1], state.x[:, 0] != 0))[0], 1] = True
     free = np.flatnonzero(~fixed.ravel())
     A = _assemble([(dof, K)], nd)[free][:, free]
     s = 1 / np.sqrt(A.diagonal())
     du = np.zeros(nd)
     S = A.multiply(s[:, None]).multiply(s[None, :]).tocsc()
     du[free] = s * linalg.solve(S, s * rhs[free])
-    return held + f[..., None] * np.einsum("eqib,eb->eqi", CB, du[dof])
+    grown = np.einsum("eqib,eb->eqi", CB, du[dof])
+    new = held_k + fk[:, :, None, :] * grown[..., None]
+    fast = np.zeros_like(state.stress_fast)
+    fast[..., :len(weight) - 1] = new[..., :-1]
+    return held + f[..., None] * grown, fast
 
 
 def corner_stress(state):
@@ -174,5 +227,8 @@ def evaluate(state, params, strength=Strength()):
 
 
 def transfer(old, elem, tri_bary):
-    """Stress of an old state at points given by element and barycentric coordinates."""
-    return np.einsum("nc,nci->ni", tri_bary, corner_stress(old)[elem])
+    """(stress (n, 4), its faster parts (n, 4, MODES - 1)) of an old state at points given by element and
+    barycentric coordinates."""
+    fast = np.einsum("cq,eqik->ecik", FIT, old.stress_fast)
+    return (np.einsum("nc,nci->ni", tri_bary, corner_stress(old)[elem]),
+            np.einsum("nc,ncik->nik", tri_bary, fast[elem]))

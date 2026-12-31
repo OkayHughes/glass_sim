@@ -26,7 +26,8 @@ def at_points(s):
 
 def reheat(s, T, dt=1.0, controls=IDLE, params=P):
     new = replace(s, T=np.asarray(T, float))
-    return replace(new, stress=tier_b.update_stress(new, s.T, controls, params, dt))
+    stress, fast = tier_b.update_stress(new, s.T, controls, params, dt)
+    return replace(new, stress=stress, stress_fast=fast)
 
 
 # V7 -----------------------------------------------------------------------------------------
@@ -93,6 +94,38 @@ def test_uneven_cooling_leaves_permanent_stress_and_annealing_prevents_it():
     assert np.abs(calm).max() < 0.02 * np.abs(got).max()
     # Reheating above the band heals it.
     assert np.abs(reheat(s, np.full(len(s.x), 650.0)).stress).max() < 1e5
+
+
+def test_stress_relaxes_over_a_spread_of_times():
+    w, rho = tier_b.SPECTRUM
+    assert w.sum() == pytest.approx(1) and (w * rho).sum() == pytest.approx(1) and np.all(np.diff(rho) > 0)
+    assert tier_b.relaxation(0.0) == pytest.approx(1)
+    assert tier_b.relaxation(1.0, tier_b.SINGLE) == pytest.approx(np.exp(-1))
+    # The tail is what an annealer waits for: 1% is left after 10.3 mean times, not 4.6.
+    assert tier_b.relaxation(10.3) == pytest.approx(0.01, abs=5e-4)
+    # A cold plate with a hot core is stressed elastically, shared out by the weights.
+    s = make_state(cylinder(0.004, 0.03, 4, 10), T=20.0)
+    cold = reheat(s, 20.0 + 100 * (1 - (s.x[:, 0] / 0.004) ** 2))
+    assert np.abs(cold.stress).max() > 20e6
+    assert tier_b.parts(cold) == pytest.approx(cold.stress[..., None] * w, abs=1e-3)
+    one = tier_b.update_stress(replace(s, T=cold.T), s.T, IDLE, P, 1.0, tier_b.SINGLE)
+    assert one[0] == pytest.approx(cold.stress, abs=1e-3) and not one[1].any()
+    # Held evenly at a temperature where it relaxes, each part decays at its own rate, and their sum follows the
+    # spectrum. The stress balances itself, so nothing moves.
+    T = float(materials.temperature_at(G, 0, np.log10(60.0 * materials.SHEAR_MODULUS)))    # mean time 60 s
+    assert tier_b.relaxation_time(P, np.array([0]), T)[0] == pytest.approx(60.0, rel=1e-6)
+    warm, t, dt = replace(cold, T=np.full(len(s.x), T)), 0.0, 0.5
+    for target in (30.0, 180.0, 600.0):
+        while t < target - 1e-9:
+            warm, t = reheat(warm, warm.T, dt), t + dt
+        left = np.abs(warm.stress).max() / np.abs(cold.stress).max()
+        assert left == pytest.approx(tier_b.relaxation(t / 60.0), abs=0.004)
+        assert np.abs(tier_b.parts(warm)[..., 0]).max() < 1.0         # the fastest mode went at once
+    # One mode would have let go of it far sooner.
+    assert left > 5 * np.exp(-600.0 / 60.0)
+    # A state saved before there were modes holds all of its stress in the slowest.
+    bare = replace(cold, stress_fast=np.zeros_like(cold.stress_fast))
+    assert tier_b.parts(bare)[..., -1] == pytest.approx(cold.stress) and not tier_b.parts(bare)[..., :-1].any()
 
 
 # Loads --------------------------------------------------------------------------------------

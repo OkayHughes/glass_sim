@@ -8,12 +8,13 @@ import numpy as np
 from .. import materials
 from .. import tools as tl
 from ..failure import events, tier_b
+from ..mesh import cut
 from ..mesh.remesh import RemeshOptions, wall_samples
 from ..state import MAX_CAVITIES, PIPE, R_GAS, Controls, Params, boundary_condition, bucket, replace
 from ..step import advance
 from ..thermal import environment
 from . import shape
-from .primitives import P_ATM, PRIMITIVES, viscosity_window
+from .primitives import FIRM_GAP, P_ATM, PRIMITIVES, viscosity_window
 
 G = 9.81
 _RZ = [tl.FIELDS.index("r"), tl.FIELDS.index("z")]
@@ -138,6 +139,16 @@ def _breaches(state, active, slot, glasses, stage):
     return out
 
 
+STAND_HOLD = 60.0           # s, longest that inputs are held once the piece stands by itself
+SHELF_HALF = 0.003          # m, half the thickness of what it stands on
+SHELF_CONDUCTANCE = 100.0   # W/m^2/K into the shelf or bench. PROVISIONAL
+
+
+def _shelf_height(state):
+    """Height of the center of a plate that just carries the piece's base."""
+    return float(state.x[:, 1].min()) - SHELF_HALF - FIRM_GAP
+
+
 def _gather(g, h):
     s = shape.gather(g["diameter"], g["length"], g["bubble"], g["temperature"], h)
     a = 0.5 * g["bubble"]
@@ -173,6 +184,7 @@ def simulate(problem, h=0.003, interval=0.1, glasses=None, say: Callable = lambd
         last[:] = float(state.t), max(float(state.t) - last[0], 1e-4)
         monitor(state)
 
+    shelf = _shelf_height(s) if cut.standing(s) else None
     for stage in problem.stages:
         t0, end = float(s.t), float(s.t) + stage.seconds
         marks = sorted({t0 + x for t in stage.tasks for x in (t.start, t.start + t.seconds)})
@@ -182,28 +194,47 @@ def simulate(problem, h=0.003, interval=0.1, glasses=None, say: Callable = lambd
             for i, task in enumerate(stage.tasks):
                 begins = t0 + task.start
                 if i not in active and begins <= t + 1e-9 < begins + task.seconds:
+                    if shelf is not None and task.primitive not in ("wait", "kiln"):
+                        raise ValueError(f"stage {stage.name!r}, {task.primitive}: the piece is off the pipe")
                     try:
                         active[i] = _Active(task, s, glasses, begins)
                     except ValueError as err:
                         raise ValueError(f"stage {stage.name!r}, {task.primitive}: {err}") from err
             now = {i: x for i, x in active.items() if t + 1e-9 < x.t0 + x.task.seconds}
-            dt = min([interval] + [m - t for m in marks if m > t + 1e-9])
-            rows, slots, breath, inside = [], {}, 0.0, 0.0
+            # A piece that stands by itself has nothing to steer, so its inputs are held for longer.
+            dt = min([interval if shelf is None else STAND_HOLD] + [m - t for m in marks if m > t + 1e-9])
+            rows, slots, breath, inside, zone, vent = [], {}, 0.0, 0.0, None, False
             for i, x in now.items():
                 act, row = x.act(s, dt)
                 breath, inside = breath + act.breath, max(inside, act.inserted)
+                zone, vent = act.zone if act.zone is not None else zone, vent or act.vent
+                if act.cut is not None and shelf is None:
+                    s = cut.crack_off(s, shape.height(s, act.cut), options)
+                    shelf, last[1] = _shelf_height(s), 0.02
+                    say(f"  {t:6.1f} s  cracked off {1e3 * (shape.ends(s)[1] - shape.ends(s)[0]):.1f} mm above the "
+                        f"base, at {shape.surface(s)[1].mean():.0f} C")
                 if row is not None:
                     slots[i] = len(rows)
                     rows.append(row)
-            env = environment.uniform(environment.BENCH)
+            env = environment.uniform(environment.BENCH if zone is None else np.array(zone, float))
             if inside > 0:
                 env = environment.Environment(environment.GLORY_HOLE, environment.BENCH,
                                               z_edge=np.array(shape.height(s, inside)))
-            c = Controls(dt=np.array(min(dt, 1.5 * last[1])), bcs=hold,
-                         g_axial=np.array({"level": 0.0, "down": -G, "up": G}[stage.pipe]),
-                         omega=np.array(2 * np.pi * stage.rpm / 60), gauge=gauge,
-                         breath=np.array([breath, 0, 0, 0]), tools=tl.toolset(*rows), env=env)
+            if shelf is None:
+                c = Controls(dt=np.array(min(dt, 1.5 * last[1])), bcs=hold,
+                             g_axial=np.array({"level": 0.0, "down": -G, "up": G}[stage.pipe]),
+                             omega=np.array(2 * np.pi * stage.rpm / 60),
+                             gauge=np.zeros(MAX_CAVITIES) if vent else gauge,
+                             breath=np.array([breath, 0, 0, 0]), tools=tl.toolset(*rows), env=env)
+            else:       # standing on its base, open to the room: on the annealer's shelf, or on the bench
+                under = tl.paddle([0.0, shelf], length=0.4, thickness=2 * SHELF_HALF, T=float(env.tip[0]),
+                                  conductance=SHELF_CONDUCTANCE)
+                c = Controls(dt=np.array(min(dt, 1.5 * last[1])), bcs=np.zeros((0, 7)), g_axial=np.array(-G),
+                             gauge=np.zeros(MAX_CAVITIES), tools=tl.toolset(under), env=env)
             s = advance(s, c, params, t + dt, callback=after, remesh=options)
+            if vent:        # air came or went through the pipe: the bubble holds what the room's pressure allows
+                s = replace(s, gas_n=np.append(P_ATM * float(s.diag.cavity_volume[0]) / (R_GAS * float(s.gas_T[0])),
+                                               s.gas_n[1:]))
             for i, x in now.items():
                 for b in _breaches(s, x, slots.get(i), glasses, stage.name):
                     if (i, b.limit) not in seen:
@@ -216,11 +247,15 @@ def simulate(problem, h=0.003, interval=0.1, glasses=None, say: Callable = lambd
             log.append(dict(t=float(s.t), stage=stage.name, widest=2 * float(p[:, 0].max()),
                             length=pipe - tip, coldest=float(s.T.min()), hottest=float(s.T.max()),
                             gauge=float(s.diag.cavity_gauge[0]), load=float(np.sum(s.diag.tool_load)),
-                            inside=inside, breath=breath,
+                            inside=inside, breath=breath, tension=shape.tension(s),
+                            around=float(env.tip[0]), standing=shelf is not None,
                             tools=[(x.task.primitive, *x.q, *x.v) for x in now.values() if x.q is not None]))
-        err, score, at = stage.goal.error(s) if stage.goal else (np.nan, np.nan, np.nan)
+        outline = stage.goal is not None and stage.goal.points is not None
+        err, score, at = stage.goal.error(s) if outline else (np.nan, np.nan, np.nan)
         wall, turn, extra = np.nan, np.nan, ""
-        if stage.goal:
+        if stage.goal and not outline:
+            score = stage.goal.score(s)
+        if outline:
             turn, score = stage.goal.turning(s), stage.goal.score(s)
             extra = f", direction off by {np.rad2deg(turn):.1f} deg on average"
             if stage.goal.wall is not None:
@@ -229,7 +264,10 @@ def simulate(problem, h=0.003, interval=0.1, glasses=None, say: Callable = lambd
         done.append(StageResult(stage, s, err, score, wall, turn))
         say(f"{stage.name}: {stage.seconds:.0f} s, widest {2e3 * s.x[:, 0].max():.1f} mm, "
             f"length {1e3 * log[-1]['length']:.1f} mm, {s.T.min():.0f} to {s.T.max():.0f} C"
+            + ("" if not outline else
+               f"; off its curve by up to {1e3 * err:.1f} mm ({1e3 * at:.0f} mm below the pipe){extra}")
+            + ("" if stage.goal is None or stage.goal.stress is None else
+               f"; holds up to {shape.tension(s) / 1e6:.1f} MPa of tension, {stage.goal.stress / 1e6:.1f} allowed")
             + ("" if stage.goal is None else
-               f"; off its curve by up to {1e3 * err:.1f} mm ({1e3 * at:.0f} mm below the pipe){extra}; "
-               f"goal {'met' if score <= 1 else 'MISSED'} ({score:.2f} of tolerance)"))
+               f"; goal {'met' if score <= 1 else 'MISSED'} ({score:.2f} of tolerance)"))
     return Result(problem, start, done, breaches, monitor.events, monitor, log)

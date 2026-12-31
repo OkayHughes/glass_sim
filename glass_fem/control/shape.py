@@ -6,6 +6,7 @@ from scipy.interpolate import PchipInterpolator
 from scipy.spatial import cKDTree
 
 from ..energies import quadrature as Q
+from ..failure import tier_b
 from ..mesh.generate import Segment, line, mesh_region
 from ..state import AXIS, BONDED, CAVITY, FREE, PIPE, make_state
 
@@ -97,8 +98,9 @@ def area(points):
 
 
 def ends(state):
-    """Heights of the tip and of the pipe."""
-    return float(state.x[:, 1].min()), float(state.x[(state.node_tag & PIPE) > 0, 1].mean())
+    """Heights of the tip and of the pipe, or of the rim once the piece is off the pipe."""
+    on = (state.node_tag & PIPE) > 0
+    return float(state.x[:, 1].min()), float(state.x[on, 1].mean() if on.any() else state.x[:, 1].max())
 
 
 def height(state, fraction):
@@ -116,6 +118,11 @@ def radius_near(state, z, reach):
     return float(p[near, 0].min()), float(p[near, 0].max())
 
 
+def tension(state):
+    """Largest tensile principal stress anywhere in the glass, Pa."""
+    return float(max(tier_b.principal(tier_b.corner_stress(state)).max(), 0.0))
+
+
 @dataclass(frozen=True)
 class Goal:
     """An outer profile to reach. points: (k, 2) distance below the pipe and radius, in meters.
@@ -124,11 +131,12 @@ class Goal:
     deal in their walls. So a goal may also give the wall at its points, and a limit on how far the
     direction of the outline may differ from the curve's on average.
     """
-    points: np.ndarray
+    points: np.ndarray          # None: the outline is not judged
     tolerance: np.ndarray       # (k,) m, interpolated between the points
     wall: np.ndarray = None     # (k,) m at the points, NaN where it is not judged; None: not judged
     wall_tolerance: float = 0.2     # as a log ratio, so 0.2 is about 20%
     turning_tolerance: float = None     # rad; None: reported but not judged
+    stress: float = None        # Pa, the most tension the glass may hold anywhere; None: not judged
 
     @classmethod
     def of(cls, state, tolerance=2e-3, wall_tolerance=0.2, n=40, unjudged=0.08):
@@ -187,9 +195,13 @@ class Goal:
 
     def score(self, state):
         """Largest miss over its tolerance, of whatever the goal judges: at most 1 if it is met."""
-        parts = [self.error(state)[1]]
-        if self.wall is not None:
-            parts.append(self.wall_error(state)[1])
-        if self.turning_tolerance is not None:
-            parts.append(self.turning(state) / self.turning_tolerance)
+        parts = []
+        if self.points is not None:
+            parts.append(self.error(state)[1])
+            if self.wall is not None:
+                parts.append(self.wall_error(state)[1])
+            if self.turning_tolerance is not None:
+                parts.append(self.turning(state) / self.turning_tolerance)
+        if self.stress is not None:
+            parts.append(tension(state) / self.stress)
         return max(parts)

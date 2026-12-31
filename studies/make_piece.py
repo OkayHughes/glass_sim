@@ -11,7 +11,7 @@ import time
 import numpy as np
 
 from glass_fem.control import run, schedule
-from glass_fem.control.shape import ends
+from glass_fem.control.shape import ends, tension
 from glass_fem.refmap import outline
 from glass_fem.state import save_snapshot
 
@@ -34,11 +34,13 @@ def figure(result, path):
         p = 1e3 * (np.array([0, ends(s)[1]]) - outline(s)) * [-1, 1]
         for side in (1, -1):
             q.fill(side * p[:, 0], p[:, 1], color=blue, alpha=0.35, lw=0)
-            if goal is not None:
+            if goal is not None and goal.points is not None:
                 c, _ = goal.curve()
                 q.plot(side * 1e3 * c[:, 0], 1e3 * c[:, 1], color=orange, lw=1.4)
-        q.set_title(name if r is None or goal is None else
-                    f"{name}\noff by up to {1e3 * r.error:.1f} mm", fontsize=9)
+        note = "" if r is None or goal is None else \
+            f"\noff by up to {1e3 * r.error:.1f} mm" if goal.points is not None else \
+            f"\nholds {tension(s) / 1e6:.1f} MPa"
+        q.set_title(name + note, fontsize=9)
         q.set(aspect="equal", xlim=(-widest, widest))
         q.spines[:].set_visible(False)
     ax[0].invert_yaxis()
@@ -64,6 +66,10 @@ def figure(result, path):
                    rotation=25)
             at += r.stage.seconds
         q.set_xlim(start, at)
+        off = [e["t"] for e in result.log if e["standing"]]
+        if off:     # hours in the annealer after a minute at the bench: stretch the time before the cut
+            q.set_xscale("symlog", linthresh=off[0], linscale=2.5)
+            q.set_xlim(start, at)
     fig.savefig(path + ".png", dpi=110)
     fig.savefig(path + ".pdf")
 
