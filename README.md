@@ -26,7 +26,10 @@ processor unless `GLASS_FEM_PLATFORMS=cuda,cpu` is set; as it stands a graphics 
 
 Remeshing is on when `advance` gets `remesh=RemeshOptions(h_max=...)`. Without it, long runs end when
 elements degenerate. It raises `NotImplementedError` for several glasses or charts, and for closed
-bubbles that do not touch the axis. Self-contact is not detected.
+bubbles that do not touch the axis. A surface that crosses itself, or the face of the pipe, ends the run
+with `SelfContact`. Contact between two parts of the piece is not modeled, and the pipe has no body
+beyond its face. That is deliberate for now: glass that passes well beyond the moil early in blowing is
+a failed piece in practice, so the run ends there instead of draping the glass on the pipe.
 
 ## Decisions
 
@@ -224,7 +227,9 @@ applicability checks, controllers that must recover. Nothing else depends on it.
 - **What building it turned up in the simulator.**
   - Glass that runs off the pipe is not an event: the mesh grows without bound (a gather held pipe-down for 5 s
     is 370 mm long after 2.9 s). The build stops such runs itself, at 400 mm or 4 minutes.
-  - Carrying on from "held the gather pipe-up" fails inside the solver with a `KeyError`. Not yet looked into.
+  - Carrying on from "held the gather pipe-up" failed in the remesher with a `KeyError`. The glass had run over
+    the end of the pipe and its surface crossed the pipe's face, which the simulator did not notice. It now
+    stops with `SelfContact` when that happens.
 - Figures: `notebook/figures/mistakes.png` (every example against every norm) and `mistakes_gallery.png`.
 
 ## Open items

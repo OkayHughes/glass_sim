@@ -238,6 +238,28 @@ def needs_remesh(state, opt, size):
     return bool((length > opt.max_stretch * size(e[:, 2])).any())
 
 
+def crossing(state):
+    """Where the boundary crosses itself: ((r, z), tags of the two edges), or None if it does not.
+
+    Each quadratic edge is tested as its two chords. Glass that folds onto itself, or runs over
+    the end of the pipe and across its face, leaves no region to mesh.
+    """
+    E = state.edges
+    a = state.x[np.column_stack([E[:, 0], E[:, 2]]).ravel()]
+    b = state.x[np.column_stack([E[:, 2], E[:, 1]]).ravel()]
+    d, w = b - a, a[None] - a[:, None]                    # w[i, j] = a[j] - a[i]
+    den = d[:, None, 0] * d[None, :, 1] - d[:, None, 1] * d[None, :, 0]
+    with np.errstate(divide="ignore", invalid="ignore"):
+        t = (w[..., 0] * d[None, :, 1] - w[..., 1] * d[None, :, 0]) / den
+        u = (w[..., 0] * d[:, None, 1] - w[..., 1] * d[:, None, 0]) / den
+    eps = 1e-9
+    hit = (t > eps) & (t < 1 - eps) & (u > eps) & (u < 1 - eps)
+    if not hit.any():
+        return None
+    i, j = np.argwhere(hit)[0]
+    return a[i] + t[i, j] * d[i], (int(state.edge_tag[i // 2]), int(state.edge_tag[j // 2]))
+
+
 def _revolved(e):
     """pi * integral of r^2 dz over P2 edges (k, 3, 2). Over a closed loop this is the volume."""
     return np.pi * np.sum(Q.WS * (e[:, :, 0] @ Q.NE.T) ** 2 * (e[:, :, 1] @ Q.DNE.T))

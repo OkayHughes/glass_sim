@@ -2710,8 +2710,8 @@
  "held the gather pipe-up": {
   "built": true,
   "carried": {
-   "error": "KeyError: (np.int64(47), np.int64(48))",
-   "seconds": 32.1
+   "error": "SelfContact: the glass has run over the end of the pipe: its surface crosses at (r, z) = (0.01469, 0.046), t=7.22696",
+   "seconds": 23.3
   },
   "dropped": null,
   "kept": true,

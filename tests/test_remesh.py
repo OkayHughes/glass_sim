@@ -138,3 +138,35 @@ def test_a_good_mesh_survives_a_failed_rebuild(monkeypatch):
     assert kept is s and not fresh
     with pytest.raises(stepper.StepFailure, match="remeshing failed"):
         stepper._maintain(s, o, True, c)
+
+
+def test_a_surface_that_crosses_itself_or_the_pipe_is_a_named_failure():
+    from glass_fem import step as stepper
+    from glass_fem.control.shape import gather
+    from glass_fem.mesh.remesh import crossing
+    from glass_fem.state import PIPE
+    s = gather(0.030, 0.046, 0.010, 980.0, 0.003)
+    assert crossing(s) is None
+    outer = s.edges[s.edge_tag == FREE]
+    side = outer[np.isclose(s.x[outer[:, 2], 0], 0.015)]            # the straight side of the gather
+    hold = Controls(dt=np.array(0.01), bcs=boundary_condition(PIPE, vr=0, vz=0)[None])
+    options = RemeshOptions(h_max=0.003)
+
+    def moved(node, to):
+        x = s.x.copy()
+        x[node] = to
+        return replace(s, x=x)
+    # Pushed through the wall into the bubble: the glass has folded onto itself.
+    mid = side[np.abs(s.x[side[:, 2], 1] - 0.030).argmin(), 2]
+    folded = moved(mid, [0.002, s.x[mid, 1]])
+    where, tags = crossing(folded)
+    assert sorted(tags) == [FREE, CAVITY] and 0.004 < where[0] < 0.006
+    with pytest.raises(stepper.SelfContact, match="folded onto itself") as info:
+        stepper._maintain(folded, options, False, hold)
+    assert info.value.state is folded and np.allclose(info.value.where, where)
+    # Pushed over the end of the pipe: the surface crosses the pipe's face.
+    top = side[s.x[side[:, 2], 1].argmax(), 2]
+    over = moved(top, [0.010, 0.048])
+    assert BONDED in crossing(over)[1]
+    with pytest.raises(stepper.SelfContact, match="over the end of the pipe"):
+        stepper._maintain(over, options, False, hold)

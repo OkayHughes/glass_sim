@@ -17,7 +17,7 @@ from .energies import boundary, contact, solid
 from .failure import tier_a, tier_b
 from .materials import viscosity
 from .energies.quadrature import N as SHAPE
-from .mesh.remesh import RemeshError, needs_remesh, quality, size_field
+from .mesh.remesh import RemeshError, crossing, needs_remesh, quality, size_field
 from .mesh.remesh import remesh as rebuild
 from .thermal.solid import heat_step
 from .state import (BONDED, CAVITY, FREE, MAX_CAVITIES, R_GAS, Diagnostics, bucket, pad, replace)
@@ -45,6 +45,16 @@ class Rupture(StepFailure):
         super().__init__(f"thickness {thickness:.3g} m at (r, z) = ({where[0]:.4g}, {where[1]:.4g}), "
                          f"t={float(state.t):.6g}", state)
         self.thickness, self.where = thickness, where
+
+
+class SelfContact(StepFailure):
+    """The surface of the piece has crossed itself, or the face of the pipe."""
+
+    def __init__(self, state, where, tags):
+        self.where, self.tags = where, tags
+        what = "the glass has run over the end of the pipe" if BONDED in tags else "the glass has folded onto itself"
+        super().__init__(f"{what}: its surface crosses at (r, z) = ({where[0]:.4g}, {where[1]:.4g}), "
+                         f"t={float(state.t):.6g}", state)
 
 
 def _batched(kernel, arrays, *shared):
@@ -433,6 +443,9 @@ def _maintain(state, options, force, controls):
     size = size_field(state, options, tools=tools)
     if size.thickness < options.min_thickness:
         raise Rupture(state, size.thickness, size.where)
+    crossed = crossing(state)
+    if crossed is not None:
+        raise SelfContact(state, *crossed)
     if not (force or needs_remesh(state, options, size)):
         return state, False
     try:
